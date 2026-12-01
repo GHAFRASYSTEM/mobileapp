@@ -29,7 +29,6 @@ export function usePayDues() {
         label:             string;
         type:              string;
       }>('/dues/create-payment-intent', { type, amount, ...(type === 'dues' ? { months } : {}) });
-      console.log('intent response:', JSON.stringify(intent));
 
       // 2. Init Stripe Payment Sheet
       const { error: initError } = await initPaymentSheet({
@@ -53,11 +52,18 @@ export function usePayDues() {
         throw new Error(payError.message);
       }
 
-      // 4. Confirm with backend
-      await api.post('/dues/confirm', {
-        payment_intent_id: intent.payment_intent_id,
-        type,
-      });
+      // 4. Confirm with backend. The card is already charged here, so retry,
+      // and never report a failure: if every try fails, the server finds the
+      // payment in Stripe and records it on its own (dues screen / jobs).
+      for (let attempt = 0; attempt < 4; attempt++) {
+        try {
+          await api.post('/dues/confirm', { payment_intent_id: intent.payment_intent_id, type });
+          break;
+        } catch (confirmErr) {
+          console.warn('[dues] confirm attempt failed', attempt + 1);
+          if (attempt < 3) await new Promise(r => setTimeout(r, 1500 * (attempt + 1)));
+        }
+      }
 
       setSuccess(true);
     } catch (e: any) {
