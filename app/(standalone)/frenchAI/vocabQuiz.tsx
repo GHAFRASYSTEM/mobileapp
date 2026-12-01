@@ -20,6 +20,7 @@ import VocabQuizCard from '@/components/French/VocabQuizCard';
 import { useFrenchAIContext } from '@/context/FrenchAIContext';
 import { VOCAB_CATEGORIES, type VocabCategory, type VocabQuizQuestion, type VocabQuizQuestionType } from '@/hooks/useFrenchAI/types';
 import { useVocabQuiz } from '@/hooks/useFrenchAI/useVocabQuiz';
+import EmojiIcon, { stripEmoji } from '@/components/ui/EmojiIcon';
 
 const QUESTION_TYPE_FILTERS: { key: VocabQuizQuestionType | 'mixed'; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
   { key: 'mixed',               label: 'Mixed',                icon: 'shuffle' },
@@ -146,13 +147,13 @@ export default function VocabQuizScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: C.background }}>
-      <StatusBar barStyle="light-content" backgroundColor={C.header} />
+      <StatusBar barStyle="light-content" />
       <FrenchAIHeader
         paddingTop={insets.top}
         title="Vocab Quiz"
         subtitle={
           questions.length > 0 && !isQuizDone
-            ? `${selectedCategory?.emoji ?? ''} ${selectedCategory?.label ?? ''}`.trim()
+            ? (selectedCategory?.label ?? '')
             : 'Pick a topic, then listen and answer'
         }
         onBack={handleBack}
@@ -213,7 +214,7 @@ export default function VocabQuizScreen() {
                         <Ionicons name="checkmark-circle" size={16} color={C.primary} />
                       </View>
                     )}
-                    <Text style={{ fontSize: 20 }}>{cat.emoji}</Text>
+                    <EmojiIcon emoji={cat.emoji} size={22} color={C.primary} />
                     <Text
                       numberOfLines={2}
                       style={{ color: selected ? C.primary : C.textSecondary, fontSize: 11.5, fontWeight: '600', textAlign: 'center', lineHeight: 14 }}

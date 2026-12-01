@@ -50,7 +50,7 @@ export default function PaymentSuccessScreen() {
             ['Reference', 'GHF-' + Math.random().toString(36).slice(2, 8).toUpperCase()],
             ['Method', method === 'card' ? 'Card (Stripe)' : 'MoMo (Paystack)'],
             ['Amount', `${currency} ${amount}`],
-            ['Status', 'Paid ✓'],
+            ['Status', 'Paid'],
           ].map(([k, v]) => (
             <View key={k} style={[styles.row, { borderBottomColor: C.border }]}>
               <Text style={{ color: C.textMuted }}>{k}</Text>

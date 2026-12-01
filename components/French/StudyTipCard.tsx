@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useColors } from '@/constants/Colors';
+import { Ionicons } from '@expo/vector-icons';
 
 interface Props {
   tip: string;
@@ -11,7 +12,7 @@ export default function StudyTipCard({ tip }: Props) {
 
   return (
     <View style={[styles.card, { backgroundColor: C.goldSubtle, borderColor: C.gold }]}>
-      <Text style={styles.icon}>💡</Text>
+      <Ionicons name="bulb-outline" size={20} color="#B7791F" style={styles.icon} />
       <Text style={[styles.tip, { color: C.textWarning }]}>{tip}</Text>
     </View>
   );

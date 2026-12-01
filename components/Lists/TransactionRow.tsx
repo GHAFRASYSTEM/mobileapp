@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useColors } from '@/constants/Colors';
 import { Transaction } from '@/hooks/useTransactions';
+import { Ionicons } from '@expo/vector-icons';
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('en-GB', {
@@ -24,7 +25,7 @@ export default function TransactionRow({ tx }: { tx: Transaction }) {
     <View style={[styles.row, { backgroundColor: C.surface, borderBottomColor: C.border }]}>
 
       <View style={[styles.iconBox, { backgroundColor: typeBg }]}>
-        <Text style={styles.icon}>{isDues ? '🏷️' : '🤝'}</Text>
+        <Ionicons name={isDues ? 'pricetag-outline' : 'heart-outline'} size={18} color={C.primary} />
       </View>
 
       <View style={styles.info}>

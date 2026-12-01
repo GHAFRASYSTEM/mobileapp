@@ -2,7 +2,7 @@
   "expo": {
     "name": "ghafra",
     "slug": "ghafra",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "ghafra",
@@ -20,30 +20,36 @@
       "usesAppleSignIn": true,
       "supportsTablet": true,
       "infoPlist": {
-        "NSUserNotificationUsageDescription": "Allow GHAFRA to send you notifications.",
-        "NSMicrophoneUsageDescription": "Allow GHAFRA to access your microphone for voice recording and pronunciation practice for french practice.",
-        "ITSAppUsesNonExemptEncryption": false
+        "NSMicrophoneUsageDescription": "GHAFRA uses the microphone for voice conversations and pronunciation practice with your French tutor.",
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSLocationWhenInUseUsageDescription": "GHAFRA uses your location only when you sign meeting attendance, to confirm you are at the venue."
       }
     },
     "android": {
       "package": "com.ghafra.ghafra",
+      "googleServicesFile": "./google-services.json",
       "predictiveBackGestureEnabled": false,
       "permissions": [
         "android.permission.CAMERA",
-        "android.permission.READ_EXTERNAL_STORAGE",
-        "android.permission.WRITE_EXTERNAL_STORAGE",
         "android.permission.POST_NOTIFICATIONS",
-        "android.permission.RECORD_AUDIO"
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
       ],
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/icon.png",
         "monochromeImage": "./assets/images/icon.png"
-      }
+      },
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.ACCESS_BACKGROUND_LOCATION"
+      ]
     },
     "plugins": [
       "expo-router",
-      "@react-native-google-signin/google-signin",
       "expo-apple-authentication",
       [
         "expo-splash-screen",
@@ -68,26 +74,41 @@
         "expo-notifications",
         {
           "icon": "./assets/images/icon.png",
-          "color": "#ffffff"
+          "color": "#006B3F",
+          "defaultChannel": "default",
+          "enableBackgroundRemoteNotifications": false
         }
       ],
-      "expo-build-properties",
-      "expo-secure-store",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26,
+            "targetSdkVersion": 36,
+            "compileSdkVersion": 37,
+            "extraProguardRules": "# Stripe optional Google Pay push provisioning (not used by GHAFRA)\n-dontwarn com.stripe.android.pushProvisioning.**\n"
+          },
+          "ios": {
+            "deploymentTarget": "16.4"
+          }
+        }
+      ],
       [
         "@stripe/stripe-react-native",
         {}
-      ],
-      // Recommended: Add expo-av plugin for better microphone control
-      [
-        "expo-av",
-        {
-          "microphonePermission": "Allow GHAFRA to access your microphone for voice recording and pronunciation practice."
-        }
       ],
       [
         "expo-location",
         {
           "locationWhenInUsePermission": "Allow GHAFRA to use your location to confirm you are at the meeting."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "GHAFRA uses the microphone for voice conversations and pronunciation practice with your French tutor.",
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
         }
       ]
     ],

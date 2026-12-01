@@ -13,7 +13,7 @@ const UpcomingScreen = ({
       <View style={[styles.card, { backgroundColor: C.surface, borderColor: C.border }]}>
         
         <Text style={[styles.title, { color: C.textPrimary }]}>
-          🚧 {title}
+          {title}
         </Text>
 
         <Text style={[styles.message, { color: C.textSecondary }]}>

@@ -3,6 +3,7 @@
 // Uploads a recorded phrase plus the expected text and returns a
 // word-by-word pronunciation score. Used by the Pronounce tab.
 
+import { fileForUpload } from '@/utils/uploadFile';
 import { useCallback, useState } from 'react';
 import { api } from '@/services/api';
 import type { ScoreResult } from './types';
@@ -20,7 +21,7 @@ export function usePronunciationScore() {
     setError(null);
     try {
       const form = new FormData();
-      form.append('audio',        { uri, type: mimeType, name: 'audio.m4a' } as any);
+      form.append('audio',        fileForUpload(uri), 'audio.m4a');
       form.append('expectedText', expectedText);
       const data = await api.post<ScoreResult>('/french-ai/score-pronunciation', form as any);
       return data;

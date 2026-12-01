@@ -12,8 +12,9 @@ export function usePayDues() {
   /**
    * @param type    'dues' | 'donation'
    * @param amount  Euro amount (e.g. 20). Required for donations; ignored for dues.
+   * @param months  Dues only: how many months to pay (1–12), starting with the first unpaid month.
    */
-  const pay = async (type: 'dues' | 'donation', amount?: number) => {
+  const pay = async (type: 'dues' | 'donation', amount?: number, months = 1) => {
     try {
       setLoading(true);
       setError(null);
@@ -27,7 +28,7 @@ export function usePayDues() {
         currency:          string;
         label:             string;
         type:              string;
-      }>('/dues/create-payment-intent', { type, amount });
+      }>('/dues/create-payment-intent', { type, amount, ...(type === 'dues' ? { months } : {}) });
       console.log('intent response:', JSON.stringify(intent));
 
       // 2. Init Stripe Payment Sheet

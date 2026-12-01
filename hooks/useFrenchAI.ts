@@ -1,3 +1,4 @@
+import { fileForUpload } from '@/utils/uploadFile';
 import { useState, useCallback, useEffect } from 'react';
 import type { BubbleMessage } from '@/components/French/ConversationBubble';
 import { api } from '@/services/api';
@@ -83,7 +84,7 @@ export function useTranscribe() {
     setError(null);
     try {
       const form = new FormData();
-      form.append('audio', { uri, type: mimeType, name: 'audio.m4a' } as any);
+      form.append('audio', fileForUpload(uri), 'audio.m4a');
       const data = await api.post<TranscribeResult>('/french-ai/transcribe', form as any);
       return data;
     } catch (e: any) {
@@ -161,7 +162,7 @@ export function usePronunciationScore() {
     setError(null);
     try {
       const form = new FormData();
-      form.append('audio',        { uri, type: mimeType, name: 'audio.m4a' } as any);
+      form.append('audio',        fileForUpload(uri), 'audio.m4a');
       form.append('expectedText', expectedText);
       const data = await api.post<ScoreResult>('/french-ai/score-pronunciation', form as any);
       return data;

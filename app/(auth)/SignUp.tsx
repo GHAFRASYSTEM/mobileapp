@@ -12,6 +12,7 @@ import ScreenHeader             from '@/components/Headers/ScreenHeader';
 import AvatarPicker             from '@/components/ImagePickers/AvatarPicker';
 import ProfileFormSection       from '@/components/Sections/ProfileFormSection';
 import type { ProfileFormValues } from '@/components/Sections/ProfileFormSection';
+import { Ionicons } from '@expo/vector-icons';
 
 type GenderValue = 'male' | 'female' | "prefer_not_to_say";
 
@@ -143,7 +144,7 @@ export default function SignUpScreen() {
               backgroundColor: C.dangerSubtle,
               borderColor:     C.borderDanger,
             }]}>
-              <Text style={[styles.errorText, { color: C.textDanger }]}>⚠️ {error}</Text>
+              <Text style={[styles.errorText, { color: C.textDanger }]}><Ionicons name="alert-circle" size={13} /> {error}</Text>
             </View>
           )}
 

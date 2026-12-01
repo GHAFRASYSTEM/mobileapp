@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { useColors } from '@/constants/Colors';
 import type { Announcement, AnnouncementCategory } from '@/hooks/useAnnouncements';
+import EmojiIcon, { stripEmoji } from '@/components/ui/EmojiIcon';
 
 const CATEGORY_META: Record<AnnouncementCategory, { label: string; emoji: string; color: string; bg: string }> = {
   news:     { label: 'News',     emoji: '📰', color: '#002395', bg: '#E6EEFF' },
@@ -44,7 +45,7 @@ export default function AnnouncementCard({ item, onPress }: Props) {
         {/* Category pill + date */}
         <View style={styles.meta}>
           <View style={[styles.pill, { backgroundColor: meta.bg }]}>
-            <Text style={styles.pillEmoji}>{meta.emoji}</Text>
+            <EmojiIcon emoji={meta.emoji} size={12} color={meta.color} />
             <Text style={[styles.pillText, { color: meta.color }]}>{meta.label}</Text>
           </View>
           <Text style={[styles.date, { color: C.textMuted }]}>

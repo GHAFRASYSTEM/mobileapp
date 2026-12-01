@@ -18,7 +18,7 @@ export function AllCaughtUp({ nextMonth }: Props) {
       <IconSymbol name="checkmark.seal.fill" size={24} color={C.primary} />
       <View style={styles.text}>
         <Text style={[styles.title, { color: C.textSuccess }]}>
-          All caught up! 🎉
+          All caught up!
         </Text>
         <Text style={[styles.sub, { color: C.textSecondary }]}>
           Next dues due in {nextMonth}. Thank you for your support!

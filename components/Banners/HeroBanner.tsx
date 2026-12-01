@@ -50,7 +50,7 @@ export default function HeroBanner({ opacity, translateY, topInset }: Props) {
           {[
             { value: '300+', label: 'Members' },
             { value: '3+', label: 'Years' },
-            { value: '🇬🇭 🇫🇷', label: 'Two Nations' },
+            { value: 'GH · FR', label: 'Two Nations' },
           ].map(({ value, label }, i, arr) => (
             <React.Fragment key={label}>
               <View style={styles.statItem}>
@@ -69,8 +69,8 @@ export default function HeroBanner({ opacity, translateY, topInset }: Props) {
 
 const styles = StyleSheet.create({
   hero:        { alignItems: 'center', paddingBottom: 32 },
-  colorTint:   { ...StyleSheet.absoluteFillObject, opacity: 0.55 },
-  darkOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.38)' },
+  colorTint:   { ...StyleSheet.absoluteFill, opacity: 0.55 },
+  darkOverlay: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.38)' },
   content:     { alignItems: 'center', zIndex: 1, gap: 8 },
 
   logoBadge: { width: 84, height: 84, borderRadius: 24, borderWidth: 2, alignItems: 'center', justifyContent: 'center', marginBottom: 6, backgroundColor: 'rgba(255,255,255,0.08)' },

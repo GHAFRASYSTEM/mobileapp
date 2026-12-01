@@ -5,11 +5,25 @@
 // screen under app/(standalone)/frenchAI/ reads/writes level from here —
 // no more passing it via route params or props.
 
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { type CefrLevel, type TutorConfig } from '@/hooks/useFrenchAI/types';
 import {useConfig} from '@/hooks/useFrenchAI/useConfig';
 
-const LEVEL_ORDER: CefrLevel[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+export const LEVEL_ORDER: CefrLevel[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+export const LEVEL_STORAGE_KEY = 'ghafra.frenchLevel';
+
+/** Saved level, shared by the Learn tab and every tutor screen. */
+export async function loadSavedLevel(): Promise<CefrLevel> {
+  try {
+    const v = await AsyncStorage.getItem(LEVEL_STORAGE_KEY);
+    return LEVEL_ORDER.includes(v as CefrLevel) ? (v as CefrLevel) : 'A1';
+  } catch { return 'A1'; }
+}
+
+export function saveLevel(level: CefrLevel) {
+  AsyncStorage.setItem(LEVEL_STORAGE_KEY, level).catch(() => {});
+}
 
 interface FrenchAIContextValue {
   level: CefrLevel;
@@ -24,13 +38,18 @@ interface FrenchAIContextValue {
 const FrenchAIContext = createContext<FrenchAIContextValue | null>(null);
 
 export function FrenchAIProvider({ children }: { children: React.ReactNode }) {
-  const [level, setLevel] = useState<CefrLevel>('A1');
+  const [level, setLevelState] = useState<CefrLevel>('A1');
+
+  useEffect(() => { loadSavedLevel().then(setLevelState); }, []);
+
+  const setLevel = useCallback((l: CefrLevel) => { setLevelState(l); saveLevel(l); }, []);
   const { config, loading: configLoading, error: configError, reload: reloadConfig } = useConfig();
 
   const cycleLevel = useCallback(() => {
-    setLevel(prev => {
-      const i = LEVEL_ORDER.indexOf(prev);
-      return LEVEL_ORDER[(i + 1) % LEVEL_ORDER.length];
+    setLevelState(prev => {
+      const next = LEVEL_ORDER[(LEVEL_ORDER.indexOf(prev) + 1) % LEVEL_ORDER.length];
+      saveLevel(next);
+      return next;
     });
   }, []);
 

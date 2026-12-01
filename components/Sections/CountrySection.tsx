@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 // ─────────────────────────────────────────────
 //  CountrySection.tsx  –  Section header + stripe per country
 // ─────────────────────────────────────────────
@@ -42,7 +43,7 @@ export default function CountrySection({ country, placeCount }: Props) {
               <View
                 style={[styles.ghanaStripe, { backgroundColor: "#006B3F" }]}
               />
-              <Text style={styles.ghStar}>★</Text>
+              <Ionicons name="star" size={7} color="#000000" />
             </View>
           ) : (
             // France: vertical stripes (blue, white, red) — flexDirection row

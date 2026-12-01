@@ -7,6 +7,7 @@ import * as AppleAuthentication from 'expo-apple-authentication';
 import { useColors }    from '@/constants/Colors';
 import { useGoogleAuth } from '@/hooks/auth/useGoogleAuth';
 import { useAppleAuth }  from '@/hooks/auth/useAppleAuth';
+import { Ionicons } from '@expo/vector-icons';
 
 type Props = {
   opacity:    Animated.Value;
@@ -29,14 +30,14 @@ export default function SignInFooter({ opacity, translateY, loading, error, onPr
 
       {/* Google button — your existing one */}
       <TouchableOpacity
-        style={[styles.btn, { backgroundColor: C.card, borderColor: C.border }]}
+        style={[styles.btn, { backgroundColor: C.surface, borderColor: C.border }]}
         onPress={onPress}
         disabled={anyLoading}
         activeOpacity={0.8}
       >
         {loading
-          ? <ActivityIndicator color={C.text} />
-          : <Text style={[styles.btnText, { color: C.text }]}>Continue with Google</Text>
+          ? <ActivityIndicator color={C.textPrimary} />
+          : <Text style={[styles.btnText, { color: C.textPrimary }]}>Continue with Google</Text>
         }
       </TouchableOpacity>
 
@@ -52,7 +53,7 @@ export default function SignInFooter({ opacity, translateY, loading, error, onPr
       )}
 
       {anyError && (
-        <Text style={[styles.error, { color: C.textDanger }]}>⚠️ {anyError}</Text>
+        <Text style={[styles.error, { color: C.textDanger }]}><Ionicons name="alert-circle" size={13} /> {anyError}</Text>
       )}
     </Animated.View>
   );

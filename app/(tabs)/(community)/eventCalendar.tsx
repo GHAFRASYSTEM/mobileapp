@@ -2,6 +2,7 @@ import React, { useState, useMemo, useRef } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, StatusBar, TouchableOpacity,
 } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/constants/Colors';
 import ScreenHeader   from '@/components/Headers/ScreenHeader';
@@ -105,7 +106,7 @@ export default function EventCalendar() {
   );
 
   // Scroll to current month
-  const scrollRef  = useRef<ScrollView>(null);
+  const scrollRef  = useRef<ScrollViewInstance>(null);
   const offsetsRef = useRef<Record<string, number>>({});
 
   const scrollToMonth = (monthIndex: number) => {
@@ -130,7 +131,7 @@ export default function EventCalendar() {
 
   return (
     <View style={[styles.root, { backgroundColor: C.background }]}>
-      <StatusBar barStyle="light-content" backgroundColor={C.header} />
+      <StatusBar barStyle="light-content" />
 
 <ScreenHeader
   variant="page"

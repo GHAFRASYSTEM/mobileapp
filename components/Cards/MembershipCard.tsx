@@ -93,7 +93,7 @@ function GuillochePattern({ color }: { color: string }) {
     <Svg
       width="100%"
       height="100%"
-      style={StyleSheet.absoluteFillObject}
+      style={StyleSheet.absoluteFill}
       preserveAspectRatio="xMidYMid slice"
     >
       {linesA}
@@ -120,7 +120,7 @@ function DotMatrix({ color }: { color: string }) {
     }
   }
   return (
-    <Svg width="100%" height="100%" style={StyleSheet.absoluteFillObject}>
+    <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
       {dots}
     </Svg>
   );
@@ -428,7 +428,7 @@ const styles = StyleSheet.create({
   },
   photo: { width: 68, height: 68 },
   photoOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
     transform: [{ rotate: '-30deg' }],

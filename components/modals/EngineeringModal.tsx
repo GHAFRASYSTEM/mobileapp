@@ -13,6 +13,7 @@ import {
 import SocialIcon from '../icons/SocialIcons';
 import type { Engineer } from '@/assets/data/engineerData';
 import type { useColors } from '@/constants/Colors';
+import { Ionicons } from '@expo/vector-icons';
 
 type Props = {
   engineer: Engineer | null;
@@ -82,7 +83,7 @@ export default function EngineerModal({ engineer, visible, onClose, C }: Props) 
           {/* Close pill */}
           <Pressable style={styles.closeBtn} onPress={onClose} hitSlop={14}>
             <View style={styles.closePill}>
-              <Text style={styles.closeTxt}>✕  Close</Text>
+              <Text style={styles.closeTxt}><Ionicons name="close" size={14} />  Close</Text>
             </View>
           </Pressable>
 
@@ -183,7 +184,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   heroPattern: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     flexDirection: 'row',
   },
   diagonal: {

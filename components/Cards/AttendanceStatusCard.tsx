@@ -3,7 +3,6 @@ import { View, Text, StyleSheet, TouchableOpacity, Linking } from 'react-native'
 import { MaterialIcons } from '@expo/vector-icons';
 import { useColors } from '@/constants/Colors';
 import PrimaryButton from '@/components/Buttons/PrimaryButton';
-import { Input } from '@/components/Inputs/Input';
 import { formatMeetingDay, formatParisTime } from '@/utils/attendanceDate';
 import type {
   CurrentMeetingState,
@@ -13,8 +12,6 @@ import type {
 
 type Props = {
   current:      CurrentMeetingState;
-  code:         string;
-  onChangeCode: (code: string) => void;
   phase:        SubmitPhase;
   feedback:     AttendanceFeedback | null;
   onSubmit:     () => void;
@@ -24,10 +21,10 @@ type Props = {
 type IconName = React.ComponentProps<typeof MaterialIcons>['name'];
 
 export default function AttendanceStatusCard({
-  current, code, onChangeCode, phase, feedback, onSubmit, onDismiss,
+  current, phase, feedback, onSubmit, onDismiss,
 }: Props) {
   const C = useColors();
-  const { meeting, isToday, canCheckIn, alreadyCheckedIn } = current;
+  const { meeting, isToday, canCheckIn, alreadyCheckedIn, window } = current;
   const busy = phase !== 'idle';
 
   const dateStr  = formatMeetingDay(meeting.meeting_date);
@@ -40,23 +37,28 @@ export default function AttendanceStatusCard({
     ? { label: 'Checked in', bg: C.primarySubtle, fg: C.primary,     icon: 'check-circle' as IconName }
     : canCheckIn
     ? { label: 'Open now',   bg: C.goldSubtle,    fg: C.textWarning, icon: 'radio-button-checked' as IconName }
+    : isToday && window === 'closed'
+    ? { label: 'Closed',     bg: C.dangerSubtle,  fg: C.textDanger,  icon: 'lock' as IconName }
     : { label: 'Not open',   bg: C.border,        fg: C.textMuted,   icon: 'schedule' as IconName };
 
   const buttonText =
     phase === 'locating'     ? 'Getting your location...'
     : phase === 'submitting' ? 'Submitting...'
     : alreadyCheckedIn       ? 'Attendance recorded'
-    : 'Submit attendance';
+    : 'Sign attendance';
 
   const hint = alreadyCheckedIn
     ? null
     : canCheckIn
-    ? 'Enter the code announced in the room. Your location is checked once, when you submit.'
+    ? 'Tap below to sign in. GHAFRA checks your location once to confirm you are at the meeting.'
+    : isToday && window === 'closed'
+    ? `Check-in closed${end ? ` at ${end}` : ''}. Ask an organiser if you were there but couldn't sign in.`
+    : isToday && window === 'before'
+    ? `Check-in opens at ${start}. You'll get a notification when it does.`
     : isToday
-    ? "Check-in isn't open yet. It opens when the organisers start it during the meeting."
-    : 'Check-in opens on the day of the meeting.';
+    ? "Check-in isn't open yet. You'll get a notification as soon as the organisers open it."
+    : 'Check-in opens on the day of the meeting. You’ll get reminders before it.';
 
-  const showCodeInput = isToday && !alreadyCheckedIn;
 
   return (
     <View style={[styles.card, { backgroundColor: C.surface, borderColor: C.border }]}>
@@ -79,35 +81,6 @@ export default function AttendanceStatusCard({
 
         {hint && <Text style={[styles.hint, { color: C.textMuted }]}>{hint}</Text>}
 
-        {/* Code */}
-        {showCodeInput && (
-          <Input
-            label="Check-in code"
-            value={code}
-            onChangeText={onChangeCode}
-            placeholder="e.g. K7QX3M"
-            placeholderTextColor={C.textMuted}
-            autoCapitalize="characters"
-            autoCorrect={false}
-            autoComplete="off"
-            spellCheck={false}
-            textContentType="none"
-            returnKeyType="done"
-            maxLength={32}
-            editable={canCheckIn && !busy}
-            onSubmitEditing={onSubmit}
-            accessibilityLabel="Check-in code"
-            style={[
-              styles.codeInput,
-              {
-                backgroundColor: C.background,
-                color:           C.textPrimary,
-                borderColor:     C.border,
-                opacity:         canCheckIn ? 1 : 0.6,
-              },
-            ]}
-          />
-        )}
 
         {/* Feedback */}
         {feedback && <FeedbackBanner feedback={feedback} onRetry={onSubmit} onDismiss={onDismiss} />}
@@ -198,7 +171,6 @@ const styles = StyleSheet.create({
 
   hint:        { fontSize: 12, lineHeight: 17 },
 
-  codeInput:   { fontSize: 18, fontWeight: '700', letterSpacing: 3 },
 
   banner:           { flexDirection: 'row', gap: 10, padding: 12, borderRadius: 12 },
   bannerIcon:       { marginTop: 1 },

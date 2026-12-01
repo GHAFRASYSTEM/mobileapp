@@ -1,462 +1,959 @@
-// ghanaPlaces.ts
-import type { PlaceItem } from "@/assets/data/tourData/tourTypes";
+// ghanaPlaces.ts — generated from curated content + Wikipedia / Wikimedia Commons
+// (photos are freely licensed; credit: Wikimedia Commons contributors).
+// Prices are approximate — always check the official site before visiting.
+import type { PlaceItem } from './tourTypes';
 
 export const GHANA_PLACES: PlaceItem[] = [
   {
-    id: "akosombo",
-    name: "Akosombo Dam",
-    location: "Eastern Region",
-    type: "Nature",
-    emoji: "💧",
-    rating: 4.7,
-    reviews: 1240,
-    country: "ghana",
-    gradientColors: ["#1a4a2e", "#5BA380"],
-    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Akosombo_dam_ghana.jpg/1280px-Akosombo_dam_ghana.jpg",
-    desc: "One of the largest man-made lakes in the world, the Akosombo Dam forms Lake Volta and is a marvel of mid-century engineering. Built in 1965, it powers much of Ghana and West Africa. Cruise across the serene waters, spot eagles, and witness the scale of this incredible feat.",
-    gallery: [
-      {
-        caption: "Akosombo Dam from Volta Hotel",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Akosombo_dam_ghana.jpg/1280px-Akosombo_dam_ghana.jpg",
-      },
-      {
-        caption: "Dam structure and spillway",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Akosombo_Dam.jpg/1280px-Akosombo_Dam.jpg",
-      },
-      {
-        caption: "Lake Volta at Akosombo",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Overview_of_Akosombo_dam.jpg/1280px-Overview_of_Akosombo_dam.jpg",
-      },
-      {
-        caption: "Aerial view of the dam",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Akosombo_Dam.jpg/1280px-Akosombo_Dam.jpg",
-      },
+    "id": "akosombo",
+    "name": "Akosombo Dam & Volta Lake",
+    "location": "Akosombo, Eastern Region",
+    "type": "Landmark",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
     ],
-    chips: ["📍 Akosombo", "⏱ 3–5 hrs", "💰 GH₵ 30", "🚌 2h from Accra"],
-    tips: [
-      "Take the morning ferry for calm waters",
-      "Hire a local guide for dam tours",
-      "Visit the dam view point at sunset",
-      "Wear light clothing — it gets hot!",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Akosombo_Dam_from_the_Volta_Hotel.JPG/1280px-Akosombo_Dam_from_the_Volta_Hotel.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Completed in 1965, the Akosombo Dam holds back Lake Volta — one of the largest man-made lakes in the world by surface area — and supplies much of Ghana's electricity. Visitors tour the dam, cruise the lake and enjoy the green hills around Akosombo town.",
+    "gallery": [
+      {
+        "caption": "Akosombo Dam & Volta Lake",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Akosombo_Dam_from_the_Volta_Hotel.JPG/1280px-Akosombo_Dam_from_the_Volta_Hotel.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Akosombo Dam & Volta Lake",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Akosombo_Dam_from_the_Volta_Hotel.JPG/1280px-Akosombo_Dam_from_the_Volta_Hotel.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Akosombo dam with open spillways",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Akosombo_Dam_is_spilling_water%2C_Ghana.JPG/1280px-Akosombo_Dam_is_spilling_water%2C_Ghana.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Akosombo Dam on the reverse of a 2007 1 Cedi specimen banknote",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/1_Ghana_Cedi.png/330px-1_Ghana_Cedi.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "The hydroelectric power plant on Lake Volta",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Akosombo_Dam_hydroelectric_plant.jpg/500px-Akosombo_Dam_hydroelectric_plant.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Lake Volta from space",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Volta_lake.jpg/500px-Volta_lake.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
     ],
+    "duration": "Half day",
+    "entry": "Small fee for the dam tour",
+    "bestTime": "Nov–Mar (dry season)",
+    "hours": "Dam tours daily, about 9:00–16:00",
+    "gettingThere": "About 2 hours by road from Accra via the Tema–Akosombo road",
+    "tips": [
+      "Bring photo ID — it's needed for the dam tour",
+      "The Dodi Princess boat cruise to Dodi Island is a relaxing weekend trip",
+      "Try the fresh tilapia and banku at the lakeside spots"
+    ],
+    "coords": {
+      "lat": 6.29972,
+      "lon": 0.05944
+    }
   },
   {
-    id: "cape-coast",
-    name: "Cape Coast Castle",
-    location: "Central Region",
-    type: "History",
-    emoji: "🏰",
-    rating: 4.9,
-    reviews: 3280,
-    country: "ghana",
-    gradientColors: ["#4a3a1a", "#baa040"],
-    imageUrl: "https://lh3.googleusercontent.com/gps-cs-s/APNQkAEprWfLwVwKrFcyikxT79RfBpOGnN2oasyQyMUU6r0kF2G_4LVkbVdCOikxgW9Vjh-sOeeeRuZelUzGLF5X7hDvlFOSIr4BhrE8xv-0Yit4wsqE98286WOqko8ZmI5pDezir44K=s1360-w1360-h1020-rw",
-    desc: 'A UNESCO World Heritage site and poignant reminder of the transatlantic slave trade. The castle\'s "Door of No Return" is a deeply moving experience. Walk through the dungeons, hear the stories, and stand at the edge of the Atlantic where millions were shipped away.',
-    gallery: [
-      {
-        caption: "Castle exterior",
-        imageUrl: "https://lh3.googleusercontent.com/gps-cs-s/APNQkAG6_wLXD29Vr7zOCiNSb3ZarYl4O1VgpUHtZLCbCxseJFpSj_hM61kxeupWmR2woQfHteQL1qzoB428grcWGd89uYadFk2Ak-vGEvN2HUZ6JEO3tBmMchKKU9EwEIluDaHVEx8G=s1360-w1360-h1020-rw",
-      },
-      {
-        caption: "Door of No Return",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/%22Door_of_no_return%22_Cape_Coast_castle%2C_Ghana.jpg/1280px-%22Door_of_no_return%22_Cape_Coast_castle%2C_Ghana.jpg",
-      },
-      {
-        caption: "View from the sea",
-        imageUrl: "https://t4.ftcdn.net/jpg/02/11/59/15/360_F_211591506_wHH5v3dak8fnAgDiBAd30YZbhXyS8Lgu.jpg",
-      },
-      {
-        caption: "Interior of the castle",
-        imageUrl: "https://www.traveladventures.org/countries/ghana/images/cape-coast-castle11.jpg",
-      },
+    "id": "cape-coast",
+    "name": "Cape Coast Castle",
+    "location": "Cape Coast, Central Region",
+    "type": "History",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
     ],
-    chips: ["📍 Cape Coast", "⏱ 2–3 hrs", "💰 GH₵ 50", "🚌 3h from Accra"],
-    tips: [
-      "Book a guided tour — worth every pesewa",
-      "Visit the Kakum canopy walk next door",
-      "Mornings are less crowded",
-      "Bring water and sunscreen",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Cape_Coast_Castle%2C_Cape_Coast%2C_Ghana.JPG/1280px-Cape_Coast_Castle%2C_Cape_Coast%2C_Ghana.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "A UNESCO World Heritage Site, Cape Coast Castle was one of the main centres of the transatlantic slave trade. The guided tour through the dungeons and the 'Door of No Return' is a powerful, moving experience, and the museum tells the story of the region's past.",
+    "gallery": [
+      {
+        "caption": "Cape Coast Castle",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Cape_Coast_Castle%2C_Cape_Coast%2C_Ghana.JPG/1280px-Cape_Coast_Castle%2C_Cape_Coast%2C_Ghana.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Cape Coast Castle",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Cape_Coast_Castle%2C_Cape_Coast%2C_Ghana.JPG/1280px-Cape_Coast_Castle%2C_Cape_Coast%2C_Ghana.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Inside the dungeon of Cape Coast Castle, where hundreds of enslaved people were held in cr",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Cape_Coast_dungeon.JPG/500px-Cape_Coast_dungeon.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "U.S. President Barack Obama and his family inside one of the dungeons during a visit to th",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Obama_and_family_in_Cape_Coast_Castle.jpg/500px-Obama_and_family_in_Cape_Coast_Castle.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "The English Castle in 1682",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/CapeCoastCastle1682_300dpi_001.jpg/1280px-CapeCoastCastle1682_300dpi_001.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Cape Coast in 1747",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Vue_nord-ouest_du_Cap_Corse%2C_gravure_de_Jacques-Nicolas_Bellin_parue_en_1747_dans_le_tome_IV_de_Histoire_g%C3%A9n%C3%A9rale_des_voyages.jpg/1280px-Vue_nord-ouest_du_Cap_Corse%2C_gravure_de_Jacques-Nicolas_Bellin_parue_en_1747_dans_le_tome_IV_de_Histoire_g%C3%A9n%C3%A9rale_des_voyages.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
     ],
+    "duration": "2–3 hours",
+    "entry": "Fee, lower for Ghanaians; guided tour included",
+    "bestTime": "Year-round; mornings are cooler",
+    "hours": "Daily, about 9:00–17:00",
+    "gettingThere": "About 3 hours west of Accra by road; STC and VIP buses go to Cape Coast",
+    "tips": [
+      "Take the guided tour — the history is told best in person",
+      "Combine with Elmina Castle (15 minutes away) and Kakum National Park",
+      "Dress respectfully; the dungeons are a place of remembrance"
+    ],
+    "coords": {
+      "lat": 5.10361,
+      "lon": -1.24111
+    },
+    "website": "https://www.ghanamuseums.org"
   },
   {
-    id: "mole",
-    name: "Mole National Park",
-    location: "Savannah Region",
-    type: "Wildlife",
-    emoji: "🐘",
-    rating: 4.8,
-    reviews: 892,
-    country: "ghana",
-    gradientColors: ["#4a3a0a", "#aA9030"],
-    imageUrl: "https://molenationalpark.org/images/landscape/l1.jpg",
-    desc: "Ghana's largest national park is home to elephants, warthogs, baboons, and over 300 bird species. Morning walking safaris put you within metres of wild elephants — an unforgettable, intimate experience unlike anything in East Africa.",
-    gallery: [
-      {
-        caption: "Elephant herd at waterhole",
-        imageUrl: "https://akwaaba.app/wp-content/uploads/2025/01/zElephants_134.jpg.webp",
-      },
-      {
-        caption: "Elephants cooling in pond",
-        imageUrl: "https://molenationalpark.org/images/wildlife/w2.jpg",
-      },
-      {
-        caption: "Savanna landscape",
-        imageUrl: "https://dagbonkingdom.com/wp-content/uploads/2024/09/national-park-mole-national-park-tourism-ghana-safari.jpg",
-      },
-      {
-        caption: "Close encounter with elephant",
-        imageUrl: "https://i0.wp.com/thebftonline.com/wp-content/uploads/2024/06/d397051bcb8b5de0fec11cde6f1fd676-mole-national-park.jpg?fit=1360%2C888&ssl=1",
-      },
+    "id": "mole",
+    "name": "Mole National Park",
+    "location": "Larabanga, Savannah Region",
+    "type": "Wildlife",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
     ],
-    chips: ["📍 Damongo", "⏱ Full day", "💰 GH₵ 100", "✈️ 1h flight + drive"],
-    tips: [
-      "Walk safari at 6:30am for elephant sightings",
-      "Stay at Mole Motel for the best views",
-      "Rainy season (May–Oct) has lush scenery",
-      "Binoculars are essential",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Elefant_Ghana.jpg/1280px-Elefant_Ghana.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Ghana's largest wildlife refuge, Mole is home to elephants, antelopes, warthogs, baboons and over 300 bird species. Walking and jeep safaris with armed rangers bring you close to elephants, often seen at the waterholes below the park lodge.",
+    "gallery": [
+      {
+        "caption": "Mole National Park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Elefant_Ghana.jpg/1280px-Elefant_Ghana.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Mole National Park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Elefant_Ghana.jpg/1280px-Elefant_Ghana.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Burkea africana, a species common in tropical Africa including Mole National Park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Burkea_africana00.jpg/500px-Burkea_africana00.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Old World monkeys are common in the park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Affenmutter.jpg/500px-Affenmutter.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
     ],
+    "duration": "1–2 days",
+    "entry": "Park fee plus safari fee",
+    "bestTime": "Jan–Apr, when animals gather at waterholes",
+    "hours": "Safaris at about 7:00 and 15:30",
+    "gettingThere": "Fly or bus to Tamale, then about 3 hours by road west",
+    "tips": [
+      "Book the early-morning walking safari for the best elephant sightings",
+      "Stay overnight at the park lodge overlooking the waterhole",
+      "Bring a hat, sunscreen and plenty of water — it gets very hot"
+    ],
+    "coords": {
+      "lat": 9.7,
+      "lon": -1.83333
+    }
   },
   {
-    id: "labadi",
-    name: "Labadi Beach",
-    location: "Greater Accra",
-    type: "Lifestyle",
-    emoji: "🏖️",
-    rating: 4.3,
-    reviews: 5600,
-    country: "ghana",
-    gradientColors: ["#0a4a8a", "#2aaada"],
-    imageUrl: "https://images.trvl-media.com/lodging/1000000/10000/1600/1558/3dee1124.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill",
-    desc: "Accra's most iconic and vibrant beach pulses with highlife music, beach football, horse rides, and the best local food shacks. Weekends are electric as locals come out en masse for a true Ghanaian seaside celebration.",
-    gallery: [
-      {
-        caption: "Labadi Beach overview",
-        imageUrl: "https://ghanafixer.com/wp-content/uploads/2024/12/Facts-about-Labadi-Beach.jpg",
-      },
-      {
-        caption: "Beach scene with people",
-        imageUrl: "https://images.imagerenderer.com/images/artworkimages/mediumlarge/2/a-view-of-labadi-beach-in-accra-ghana-black-and-abroad.jpg",
-      },
-      {
-        caption: "Sunset at Labadi Beach",
-        imageUrl: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0c/ba/18/bb/dsc-0786-largejpg.jpg?w=1200&h=-1&s=1",
-      },
-      {
-        caption: "Local activity on the beach",
-        imageUrl: "https://res.cloudinary.com/dywx9brz8/image/upload/w_900/surfspots/eekokozugldysjncw1w6",
-      },
+    "id": "labadi",
+    "name": "Labadi Beach",
+    "location": "Labadi, Accra",
+    "type": "Lifestyle",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
     ],
-    chips: ["📍 Labadi, Accra", "⏱ Half day", "💰 GH₵ 20 entry", "🚕 20min from center"],
-    tips: [
-      "Go on a Saturday for the full vibe",
-      "Negotiate horse ride prices upfront",
-      "Try red-red from the beach shacks",
-      "Leave valuables at your hotel",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Solnedgang_p%C3%A5_Labadi_beach.jpg/1280px-Solnedgang_p%C3%A5_Labadi_beach.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Accra's best-known beach is the place to relax on weekends, with drumming, dancing, horse rides, fresh coconut and grilled fish. Beach bars and live music keep it lively into the evening.",
+    "gallery": [
+      {
+        "caption": "Labadi Beach",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Solnedgang_p%C3%A5_Labadi_beach.jpg/1280px-Solnedgang_p%C3%A5_Labadi_beach.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Labadi Beach",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Solnedgang_p%C3%A5_Labadi_beach.jpg/1280px-Solnedgang_p%C3%A5_Labadi_beach.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Labadi beach 1",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Labadi_beach-1.jpg/1280px-Labadi_beach-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "caption": "Labadi beach 2",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Labadi_beach-2.jpg/1280px-Labadi_beach-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "caption": "Labadi beach 3",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Labadi_beach_3.jpg/1280px-Labadi_beach_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "caption": "La Beach Accra (Labadi)",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/La-Beach_Accra_%28Labadi%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      }
     ],
-  },
-   {
-    id: "wli-falls",
-    name: "Wli Agumatsa Waterfalls",
-    location: "Volta Region",
-    type: "Nature",
-    emoji: "💦",
-    rating: 4.8,
-    reviews: 2140,
-    country: "ghana",
-    gradientColors: ["#0d3d2e", "#2d9e6b"],
-    imageUrl:
-      "https://tour.visitwli.com.gh/wp-content/uploads/2023/07/IMG_1557-scaled-1.jpg",
- 
-    desc: "The highest waterfall in West Africa at 80 metres, Wli (pronounced 'vlee') Agumatsa Falls thunder into a clear pool within the lush Volta Region forest. Thousands of fruit bats roost on the surrounding cliffs, creating an otherworldly spectacle. Two trails lead to the lower and the even more dramatic upper falls.",
- 
-    gallery: [
-      {
-        caption: "Wli lower falls and natural pool",
-        imageUrl:
-          "https://silvertraveladvisor.com/wp-content/uploads/2024/03/20240125_160959.jpg",
-      },
-      {
-        caption: "Rainforest trail through Agumatsa Wildlife Sanctuary",
-        imageUrl:
-          "https://d2exd72xrrp1s7.cloudfront.net/www/000/1k7/1s/1svps0jigv4lcyvz3p7gmk6314myrlv73-uhi62334657/0?width=768&height=576&crop=true",
-      },
-      {
-        caption: "Mount Afadjato — Ghana's highest peak, nearby",
-
-        imageUrl:
-          "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/ec/56/38/afadjato-mount-afadjato.jpg?w=1200&h=1200&s=1",
-      },
-      {
-        caption: "Fruit bats colony above the falls",
-        // Wikimedia Commons CC BY-SA – straw-coloured fruit bats
-        imageUrl:
-          "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Bats_at_Wli_Waterfall_2.JPG/330px-Bats_at_Wli_Waterfall_2.JPG",
-      },
+    "duration": "2–4 hours",
+    "entry": "Small entrance fee at most access points",
+    "bestTime": "Weekends and holidays for the atmosphere",
+    "hours": "Daily, from morning until late",
+    "gettingThere": "In Accra, about 15–20 minutes from Osu by taxi or ride-hailing",
+    "tips": [
+      "Swim only where others are swimming — the currents can be strong",
+      "Agree on prices before horse rides or buying from vendors",
+      "Sunday afternoons have the best music and dancing"
     ],
- 
- 
-    chips: ["📍 Hohoe, Volta Region", "⏱ Half–Full day", "💰 GH₵ 20", "🚗 4–5h from Accra"],
-    tips: [
-      "Arrive early — the lower falls trail takes only 30 minutes but gets crowded by 10am",
-      "The upper falls hike is 2–3 hours and requires a mandatory guide; book at the visitor centre",
-      "Visit April–October (rainy season) for the most powerful flow and fullest pool",
-      "Bring swimwear — the pool at the base is cold, clear, and absolutely worth it",
-    ],
+    "coords": {
+      "lat": 5.56222,
+      "lon": 0.13944
+    }
   },
   {
-    id: "kakum",
-    name: "Kakum Canopy Walkway",
-    location: "Central Region",
-    type: "Nature",
-    emoji: "🌿",
-    rating: 4.7,
-    reviews: 4820,
-    country: "ghana",
-    gradientColors: ["#1a3d1a", "#4caf50"],
-
-    imageUrl:
-      "https://akwaaba.app/wp-content/uploads/2025/01/Kakum-National-Park-3-1536x1024-1.jpeg",
- 
-    desc: "One of only three canopy walkways in Africa, Kakum's 350-metre bridge system floats 40 metres above the ancient rainforest floor. Seven suspension bridges connect centuries-old hardwood trees (ebony, mahogany) offering a bird's-eye view of one of West Africa's last intact coastal rainforests.",
- 
-    gallery: [
-      {
-        caption: "Kakum canopy walkway above the forest",
-        // Wikimedia Commons CC BY-SA
-        imageUrl:
-          "https://gubatours.com/wp-content/uploads/2025/01/kakum.webp",
-      },
-      {
-        caption: "Looking down through the Kakum rainforest canopy",
-        // Wikimedia Commons CC BY-SA
-        imageUrl:
-          "https://s.yimg.com/ny/api/res/1.2/F2Bd0bSF3dKRB5cAJAVVoQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTUzNTtjZj13ZWJw/https://media.zenfs.com/en/buzzfeed_articles_778/0e4101cb4592e7524173087005737fe5",
-      },
-      {
-        caption: "Suspension bridge at Kakum National Park",
-        // Wikimedia Commons CC BY-SA
-        imageUrl:
-          "https://us.images.westend61.de/0001951265pw/aerial-view-of-kakum-national-park-canopy-walk-central-region-ghana-AAEF27435.jpg",
-      },
-      {
-        caption: "Forest interior — Kakum tropical rainforest",
-        // Wikimedia Commons CC BY-SA
-        imageUrl:
-          "https://adventurertraveler.com/wp-content/uploads/2024/10/640px-Kakum.jpg",
-      },
+    "id": "wli-falls",
+    "name": "Wli Waterfalls",
+    "location": "Hohoe, Volta Region",
+    "type": "Nature",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
     ],
- 
-    chips: ["📍 Central Region", "⏱ 2–3 hrs", "💰 GH₵ 60", "🚌 3–4h from Accra"],
-    tips: [
-      "Arrive before 9am on weekdays — the walkway fills up fast with school groups by mid-morning",
-      "The walk is 40–60 minutes; guides are mandatory and very knowledgeable — tip generously",
-      "Night hikes are available for bat and nocturnal animal sightings — book ahead",
-      "Combine with Cape Coast Castle (32 km south) for a full Central Region day",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Wli_Lower_Fall-4.jpg/1280px-Wli_Lower_Fall-4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Among the highest waterfalls in West Africa, Wli tumbles down a forested cliff near the Togo border. An easy trail through the forest leads to the lower falls, home to thousands of fruit bats; a steep hike reaches the upper falls.",
+    "gallery": [
+      {
+        "caption": "Wli Waterfalls",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Wli_Lower_Fall-4.jpg/1280px-Wli_Lower_Fall-4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Wli Waterfalls",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Wli_Lower_Fall-4.jpg/1280px-Wli_Lower_Fall-4.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Wli Waterfalls",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Wli_tourists.jpg/960px-Wli_tourists.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "picture of the wli waterfalls",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Wli_falls_at_Volta_Region.jpg/500px-Wli_falls_at_Volta_Region.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Wli Waterfalls",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Bats_at_Wli_Waterfall_2.JPG/960px-Bats_at_Wli_Waterfall_2.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Wli Waterfalls",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Wli_Upper_Fall-2.jpg/500px-Wli_Upper_Fall-2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
     ],
+    "duration": "Half day",
+    "entry": "Fee including a guide",
+    "bestTime": "Jun–Oct for the strongest flow",
+    "hours": "Daily, about 8:00–17:00",
+    "gettingThere": "About 4 hours from Accra to Hohoe, then 20 km to Wli village",
+    "tips": [
+      "The lower falls walk is about 40 minutes and suitable for most people",
+      "The upper falls hike is steep — wear good shoes and start early",
+      "Bring a change of clothes if you want to swim in the pool"
+    ],
+    "coords": {
+      "lat": 7.1167,
+      "lon": 0.5939
+    }
   },
   {
-    id: "manhyia-palace",
-    name: "Manhyia Palace Museum",
-    location: "Ashanti Region",
-    type: "History",
-    emoji: "👑",
-    rating: 4.6,
-    reviews: 3150,
-    country: "ghana",
-    gradientColors: ["#5c3a00", "#d4aa00"],
- 
-  
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/3/39/Manhyia_Palace_Museum_%28Kumasi%2C_Ghana_2017%29.jpg",
- 
-    desc: "The living heart of the Ashanti Kingdom in Kumasi, Manhyia Palace was built in 1925 as the residence of Asantehene Prempeh I after his return from British-imposed exile. Now a museum, it holds royal thrones, golden artefacts looted by colonial forces, and life-sized wax effigies — all narrated through the Ashanti people's own voice.",
- 
-    gallery: [
-      {
-        caption: "Manhyia Palace exterior, Kumasi",
-        // Wikimedia Commons CC BY-SA
-        imageUrl:
-          "https://images.ghanatrvl.com/images/gh/articles/place-to-see_manhyia-palace-museum_manhyia-palace-museum-exterior-view_2024-02-19_968_1880-l.webp",
-      },
-      {
-        caption: "Kumasi city centre and cultural hub",
-        // Wikimedia Commons CC BY-SA
-        imageUrl:
-          "https://route-pricing-server-production-production.up.railway.app/media/railbucket-production-ofnqas/686dbc449cdd65113dc07225_photo_e6721db9c8.jpeg",
-      },
-      {
-        caption: "Kente Weaving demonstration at the palace",
-        // Wikimedia Commons CC BY-SA
-        imageUrl:
-          "https://app.advcollective.com/_next/image?url=https%3A%2F%2Fmedia-cdn.tripadvisor.com%2Fmedia%2Fattractions-splice-spp-720x480%2F0a%2F6b%2Fdc%2Fe9.jpg&w=3840&q=75",
-      },
-      {
-        caption: "Artifacts — Ashanti cultural symbol",
-        // Wikimedia Commons CC BY-SA
-        imageUrl:
-          "https://www.vam.ac.uk/blog/wp-content/uploads/Fig-2-1.jpg",
-      },
+    "id": "kakum",
+    "name": "Kakum National Park",
+    "location": "Near Cape Coast, Central Region",
+    "type": "Nature",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
     ],
- 
-    chips: ["📍 Kumasi, Ashanti Region", "⏱ 1–2 hrs", "💰 GH₵ 100", "✈️ 40min flight from Accra"],
-    tips: [
-      "Time your visit to coincide with the Akwasidae Festival (every 42 days) for royal pageantry",
-      "Photography inside is restricted — respect the rules and let the guide narrate the artefacts",
-      "Combine with Kejetia Market (2 km away) — West Africa's largest open-air market",
-      "Guided tour is 30–45 minutes; tip your guide for added context and stories",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Kakum.jpg/1280px-Kakum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "A protected tropical rainforest famous for its canopy walkway — seven rope bridges suspended up to 40 metres above the forest floor. Look out for colourful birds, butterflies and monkeys in the treetops.",
+    "gallery": [
+      {
+        "caption": "Kakum National Park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Kakum.jpg/1280px-Kakum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Kakum National Park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Kakum.jpg/500px-Kakum.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "The canopy walk",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Drone_shots_of_the_Kakum_Nationa_Park_07.jpg/1280px-Drone_shots_of_the_Kakum_Nationa_Park_07.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "the image consist of some monkeys at the kakum national park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Monkeys_at_Kakum_National_Park.jpg/500px-Monkeys_at_Kakum_National_Park.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Kakum National Park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Kakum_National_Park.jpg/1280px-Kakum_National_Park.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "the side view of the walk way for the kakum national park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Kakum_National_Park_Side_View.jpg/500px-Kakum_National_Park_Side_View.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
     ],
-  },
-
-  {
-    id: "ada-foah",
-    name: "Ada Foah Estuary",
-    location: "Greater Accra Region",
-    type: "Nature",
-    emoji: "⛵",
-    rating: 4.5,
-    reviews: 1870,
-    country: "ghana",
-    gradientColors: ["#003366", "#1e90ff"],
- 
-    imageUrl:
-      "https://visaliv.s3.ap-south-1.amazonaws.com/Ada-Foah-Ghana.jpg",
- 
-    desc: "Where the mighty Volta River dissolves into the Atlantic Ocean, Ada Foah is Ghana's most serene coastal escape. Palm-lined estuary beaches, sailing on the Volta, boat cruises to thousand-island communities, sea turtle nesting sites and fresh grilled tilapia from stilted riverside shacks make it the perfect weekend antidote to Accra.",
- 
-    gallery: [
-      {
-        caption: "Ada Foah estuary — Volta meets the Atlantic",
-        // Wikimedia Commons CC BY-SA
-        imageUrl:
-          "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Volta_River_Estuary.jpg/960px-Volta_River_Estuary.jpg",
-      },
-      {
-        caption: "Fishing boats on the Volta River at Ada",
-        // Wikimedia Commons CC BY-SA
-        imageUrl:
-          "https://media02.stockfood.com/largepreviews/MjIxNDIyMjg5NQ==/71426545-Ada-Foah-fishing-village-with-thatched-huts-and-brightly-painted-boats-on-the-banks-of-the-Volta-River-in-the.jpg",
-      },
-      {
-        caption: "Mangrove ecosystem at the Volta estuary",
-        // Wikimedia Commons CC BY-SA
-        imageUrl:
-          "https://live.staticflickr.com/1916/44892309304_0f3a42c48a_b.jpg",
-      },
-      {
-        caption: "Sunset over Ada Foah beach",
-        // Wikimedia Commons CC BY-SA
-        imageUrl:
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1uENcC8RwDsQRac72vh5CKmyotdkCJqfdqw&s",
-      },
+    "duration": "2–3 hours",
+    "entry": "Fee for the canopy walkway",
+    "bestTime": "Early morning, Nov–Mar",
+    "hours": "Daily, about 8:00–16:00",
+    "gettingThere": "About 30 minutes north of Cape Coast by car or taxi",
+    "tips": [
+      "Arrive early to avoid queues and see more wildlife",
+      "The walkway sways — hold the rope and take your time",
+      "Pair it with Cape Coast and Elmina castles for a full day"
     ],
- 
-    chips: ["📍 Ada East District, Greater Accra", "⏱ Full day / Weekend", "💰 Free beach", "🚗 ~1.5h from Accra"],
-    tips: [
-      "Rent a boat at the harbour to cruise among the Volta delta islands — worth every cedi",
-      "Book the Aqua Safari Resort or Maranatha Beach Camp for a full riverside stay",
-      "Visit in August for the spectacular Asafotufiami Festival — traditional warrior dances",
-      "Sea turtles nest on the beach Nov–Feb; ask locally for responsible turtle-watching tours",
-    ],
-  },
- 
-  {
-    id: "jamestown",
-    name: "Jamestown Lighthouse & Old Accra",
-    location: "Greater Accra",
-    type: "History",
-    emoji: "🏮",
-    rating: 4.4,
-    reviews: 2680,
-    country: "ghana",
-    gradientColors: ["#2c1a0e", "#c05a00"],
- 
-    imageUrl:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuimi87n9qITOke2QmNVv3wR43xrX2hEjUaQ&s",
- 
-    desc: "Accra's oldest neighbourhood pulses with colour and contradictions: Dutch colonial forts, a candy-striped lighthouse overlooking the Atlantic, world-famous boxing gyms, and explosion of street art during the Chale Wote Festival. Climb the Jamestown Lighthouse for the finest panorama of Accra's seafront — at sunrise it's breathtaking.",
- 
-    gallery: [
-{
-        caption: "Jamestown Lighthouse on the Accra seafront",
-        imageUrl: "https://i.ytimg.com/vi/XyYg8BaXhiA/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCcgcNqboYgx6BZLgaAmZQH9u06EQ", 
-      },
-      {
-        caption: "Ussher Fort in Jamestown, Accra",
-        imageUrl: "https://media.gettyimages.com/id/815849472/fr/photo/people-walk-by-the-jamestown-lighthouse-and-the-james-fort-prison-built-by-the-british-as-a.jpg?s=1024x1024&w=gi&k=20&c=oCw3iVk4bTSFz_3SvTBpl1NdyulTp7HASX68zCSWr7g=",
-      },
-      {
-        caption: "Fishing boats at James Town harbour",
-        imageUrl: "https://cdn.allafrica.com/download/pic/main/main/csiid/00530334:a12d5df6d7b9dedea5d0f868a3bb478b:arc614x376:w1200.jpg",
-      },
-      {
-        caption: "Chale Wote Street Art Festival, Jamestown",
-        imageUrl: "https://www.musicinafrica.net/sites/default/files/images/article/202303/chalewote-477.jpg",
-      },
-    ],
- 
-    chips: ["📍 Jamestown, Central Accra", "⏱ 2–3 hrs", "💰 GH₵ 10 lighthouse", "🚕 10–15 min from centre"],
-    tips: [
-      "Climb the lighthouse at sunrise for the most dramatic view over the Atlantic and old Accra",
-      "Visit during the Chale Wote Street Art Festival (typically August) for an unmissable experience",
-      "Ask a local guide to take you into the Bukom boxing gyms — Accra's legendary fight culture",
-      "Hire a local photographer for a portrait shoot — Jamestown's colours and textures are incredible",
-    ],
+    "coords": {
+      "lat": 5.3536,
+      "lon": -1.3833
+    }
   },
   {
-    id: "lake-bosomtwi",
-    name: "Lake Bosomtwi",
-    location: "Ashanti Region",
-    type: "History",
-    emoji: "🌊",
-    rating: 4.6,
-    reviews: 1340,
-    country: "ghana",
-    gradientColors: ["#0a2e5c", "#1e6fad"],
-    imageUrl:
-      "https://iugs-geoheritage.org/wp-content/uploads/2024/07/199-1-Lake-Bosumtwi-Impact-Crater.jpg",
- 
-    desc: "Formed by a meteorite strike 1.07 million years ago, Lake Bosumtwi sits inside a lush, forested crater 10.5 km wide. Sacred to the Ashanti, tradition forbids motorised boats — visitors paddle wooden plank-boards on the pristine water. Ten fish species exist nowhere else on Earth, and the rim hike reveals one of Ghana's most otherworldly panoramas.",
- 
-    gallery: [
-      {
-        caption: "Lake Bosumtwi from the crater rim",
-        // Wikimedia Commons CC BY-SA
-        imageUrl:
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHrBFynHrlwUFW_UXtgU91L5RC3s5jMb34Ag&s",
-      },
-      {
-        caption: "Traditional opadee paddleboards on the lake",
-        // Wikimedia Commons CC BY-SA
-        imageUrl:
-          "https://www.pelago.com/img/products/GH-Ghana/-lake-bosomtwe-boat-cruisely-and-kumasi-city-tours-/e05ab5d0-8c5a-4e24-8c32-f3bd7064c377_-lake-bosomtwe-boat-cruisely-and-kumasi-city-tours--large.jpg",
-      },
-      {
-        caption: "Forested crater walls surrounding the lake",
-        // Wikimedia Commons CC BY-SA
-        imageUrl:
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSQK158DFo3paVD4QOMHsofCeh7njB4yZPiA&s",
-      },
-      {
-        caption: "Fishing village on the lake shore",
-        // Wikimedia Commons CC BY-SA
-        imageUrl:
-          "https://ghana.arocha.org/wp-content/uploads/sites/42/2025/04/Picture7.jpg",
-      },
+    "id": "manhyia-palace",
+    "name": "Manhyia Palace Museum",
+    "location": "Kumasi, Ashanti Region",
+    "type": "Culture",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
     ],
- 
- 
-    chips: ["📍 Ashanti Region, near Kumasi", "⏱ Half–Full day", "💰 GH₵ 15", "🚗 ~5h from Accra via Kumasi"],
-    tips: [
-      "Hire an opadee (traditional plank-board) to paddle on the sacred lake — no motors allowed",
-      "The crater rim hike takes 2–3 hours with a guide and offers jaw-dropping views of the lake below",
-      "Best combined with Manhyia Palace Museum in Kumasi (35 km north) as a full Ashanti day",
-      "Early morning mist rising off the water turns the crater basin into a scene from a dream",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Manhyia_Palace_Museum.jpg/1280px-Manhyia_Palace_Museum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "The seat of the Asantehene, king of the Ashanti, Manhyia Palace includes a museum in the old palace with royal artefacts, life-size wax figures of past kings and queens, and the stories of the Golden Stool and the Ashanti kingdom.",
+    "gallery": [
+      {
+        "caption": "Manhyia Palace Museum",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Manhyia_Palace_Museum.jpg/1280px-Manhyia_Palace_Museum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Manhyia Palace Museum",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Manhyia_Palace_Museum.jpg/500px-Manhyia_Palace_Museum.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Manhyia Palace Ambassador Sullivan Kumasi Tour 1",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Manhyia_Palace_Ambassador_Sullivan_Kumasi_Tour_1.jpg/1280px-Manhyia_Palace_Ambassador_Sullivan_Kumasi_Tour_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "caption": "Manhyia Palace Ambassador Sullivan Kumasi Tour 4",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Manhyia_Palace_Ambassador_Sullivan_Kumasi_Tour_4.jpg/1280px-Manhyia_Palace_Ambassador_Sullivan_Kumasi_Tour_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "caption": "Manhyia Palace Ambassador Sullivan Kumasi Tour 3",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Manhyia_Palace_Ambassador_Sullivan_Kumasi_Tour_3.jpg/1280px-Manhyia_Palace_Ambassador_Sullivan_Kumasi_Tour_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "caption": "Manhyia Palace Ambassador Sullivan Kumasi Tour 5",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Manhyia_Palace_Ambassador_Sullivan_Kumasi_Tour_5.jpg/1280px-Manhyia_Palace_Ambassador_Sullivan_Kumasi_Tour_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
     ],
+    "duration": "1–2 hours",
+    "entry": "Fee; guided tour included",
+    "bestTime": "During an Akwasidae festival for royal ceremonies",
+    "hours": "Mon–Sat, about 9:00–17:00",
+    "gettingThere": "In Kumasi; about 4–5 hours from Accra by road or a short flight",
+    "tips": [
+      "Check dates for Akwasidae, held about every six weeks",
+      "Photography inside may be restricted — ask your guide",
+      "Visit Kejetia Market and the Kente villages nearby"
+    ],
+    "coords": {
+      "lat": 6.70361,
+      "lon": -1.61583
+    }
   },
-
-
-  //Keta Lagoon, Boti Falls, Nzulezu Stilt Village, Elmina Castle, W.E.B. Du Bois Centre (Accra), Cape Three Points (southernmost tip of Ghana), Aburi Botanical Gardens (near Accra), Paga Crocodile Pond (Upper East Region),Shai Hills Resource Reserve (Greater Accra),Tafi Atome Monkey Sanctuary (Volta Region) 
-  // History - Larabanga Mosque, Assin Manso Slave River ,Kwame Nkrumah Memorial Park (Accra)
-  //Food - Osu Night Market (Accra), Chorkor Fish Market (Accra), kejetia Market (Kumasi), 
-  // Culture - National Museum of Ghana (Accra), Panafest (biennial cultural festival in Cape Coast), Homowo Festival (Accra, Ga people), Akwasidae Festival (Ashanti Kingdom, Kumasi),Okomfo Anokye Sword Site (Kumasi),Tongo Hills (Upper East)
+  {
+    "id": "ada-foah",
+    "name": "Ada Foah",
+    "location": "Ada, Greater Accra",
+    "type": "Nature",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Ada_Foah_Fort.jpg/1280px-Ada_Foah_Fort.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Where the Volta River meets the Atlantic, Ada Foah is a peaceful getaway of sandbars, islands and riverside resorts. Boat rides, kayaking, jet-skiing and turtle-nesting beaches make it a favourite weekend escape from Accra.",
+    "gallery": [
+      {
+        "caption": "Ada Foah",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Ada_Foah_Fort.jpg/1280px-Ada_Foah_Fort.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Ada Foah",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Ada_Foah_Fort.jpg/330px-Ada_Foah_Fort.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Beach in Ada Foah",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Beach_in_Ada_Foah.jpg/500px-Beach_in_Ada_Foah.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Remains of Fort Kongenstein",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Remains_of_Fort_Kongenstein_%28A%29.jpg/1280px-Remains_of_Fort_Kongenstein_%28A%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Ada Foah",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/A_Tree_At_Ada.JPG/500px-A_Tree_At_Ada.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Ada Foah",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Maranatha_Beach_Resort.jpg/960px-Maranatha_Beach_Resort.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "1–2 days",
+    "entry": "Free; activities paid",
+    "bestTime": "Nov–Apr; turtle season roughly Sep–Mar",
+    "hours": "Open all the time",
+    "gettingThere": "About 2 hours east of Accra by road",
+    "tips": [
+      "Take a boat to a river island resort for a quiet stay",
+      "Ask locally about turtle-watching walks in season",
+      "Bring insect repellent for the evenings"
+    ],
+    "coords": {
+      "lat": 5.78333,
+      "lon": 0.63333
+    }
+  },
+  {
+    "id": "jamestown",
+    "name": "Jamestown, Accra",
+    "location": "Old Accra, Greater Accra",
+    "type": "Culture",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Jamestown_Light_House%2C_Accra.jpg/1280px-Jamestown_Light_House%2C_Accra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "One of Accra's oldest neighbourhoods, Jamestown is known for its red-and-white lighthouse, fishing harbour, colonial-era buildings and vibrant street art. It's the home of the Chale Wote street art festival every August.",
+    "gallery": [
+      {
+        "caption": "Jamestown, Accra",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Jamestown_Light_House%2C_Accra.jpg/1280px-Jamestown_Light_House%2C_Accra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Jamestown, Accra",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Jamestown_Light_House%2C_Accra.jpg/1280px-Jamestown_Light_House%2C_Accra.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Houses in Jamestown",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Houses_in_Jamestown_2.jpg/1280px-Houses_in_Jamestown_2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "People around Jamestown lighthouse tower during Chale Wote festival",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Jamestown_tower_chalewote_festival_.jpg/1280px-Jamestown_tower_chalewote_festival_.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Jamestown lighthouse in Accra's Jamestown",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Jamestown_lighthouse.jpg/500px-Jamestown_lighthouse.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Jamestown Beach",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/James_Town_Beach.jpg/1280px-James_Town_Beach.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "2–3 hours",
+    "entry": "Free; small fee to climb the lighthouse",
+    "bestTime": "August for the Chale Wote festival",
+    "hours": "Best explored in daylight",
+    "gettingThere": "In central Accra, about 10 minutes from Makola Market",
+    "tips": [
+      "Take a local guided walking tour to understand the history",
+      "Climb the lighthouse for views over the harbour",
+      "Ask before photographing people"
+    ],
+    "coords": {
+      "lat": 5.5333,
+      "lon": -0.2133
+    }
+  },
+  {
+    "id": "lake-bosomtwi",
+    "name": "Lake Bosomtwe",
+    "location": "Near Kumasi, Ashanti Region",
+    "type": "Nature",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/An_Explosive_Beginning_for_Lake_Bosumtwi_%28154739_-_151229_lrg%29.jpg/1280px-An_Explosive_Beginning_for_Lake_Bosumtwi_%28154739_-_151229_lrg%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Ghana's only natural lake fills an ancient meteorite crater surrounded by forested hills. Considered sacred by the Ashanti, it's a calm place for swimming, canoeing, hiking and cycling around lakeside villages.",
+    "gallery": [
+      {
+        "caption": "Lake Bosomtwe",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/An_Explosive_Beginning_for_Lake_Bosumtwi_%28154739_-_151229_lrg%29.jpg/1280px-An_Explosive_Beginning_for_Lake_Bosumtwi_%28154739_-_151229_lrg%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Lake Bosomtwe",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/An_Explosive_Beginning_for_Lake_Bosumtwi_%28154739_-_151229_lrg%29.jpg/1280px-An_Explosive_Beginning_for_Lake_Bosumtwi_%28154739_-_151229_lrg%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Oblique view with 3x vertical exaggeration",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Bosumtwi_Worldwind_SW.jpg/500px-Bosumtwi_Worldwind_SW.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Planar deformation features from the Bosumtwi impact crater visible under the optical and",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Figure_2_PX_of_PDFs.jpg/1280px-Figure_2_PX_of_PDFs.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Lake Bosomtwe",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Lake_Bosumtwi_Panorama.jpg/500px-Lake_Bosumtwi_Panorama.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "Half to full day",
+    "entry": "Small fee at the main access point",
+    "bestTime": "Nov–Mar",
+    "hours": "Daily during daylight",
+    "gettingThere": "About 1 hour south-east of Kumasi by road",
+    "tips": [
+      "Stay overnight at a lakeside lodge for sunrise over the water",
+      "Fishing traditionally uses padua planks, not boats",
+      "Combine with a day in Kumasi"
+    ],
+    "coords": {
+      "lat": 6.50556,
+      "lon": -1.40917
+    }
+  },
+  {
+    "id": "nkrumah-park",
+    "name": "Kwame Nkrumah Memorial Park",
+    "location": "Central Accra",
+    "type": "History",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Kwame_Nkrumah_Memorial_Park.jpg/1280px-Kwame_Nkrumah_Memorial_Park.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Built where Kwame Nkrumah declared Ghana's independence in 1957, this landscaped park holds the mausoleum of Ghana's first president, his statue, and a museum with personal belongings and photographs from the independence era.",
+    "gallery": [
+      {
+        "caption": "Kwame Nkrumah Memorial Park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Kwame_Nkrumah_Memorial_Park.jpg/1280px-Kwame_Nkrumah_Memorial_Park.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Kwame Nkrumah Memorial Park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Kwame_Nkrumah_Memorial_Park.jpg/500px-Kwame_Nkrumah_Memorial_Park.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Kwame Nkrumah Memorial Park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Kwame_nkrumah_grave_accra_ghana.jpg/1280px-Kwame_nkrumah_grave_accra_ghana.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "1–2 hours",
+    "entry": "Fee, lower for Ghanaians",
+    "bestTime": "Year-round; around 6 March, Independence Day",
+    "hours": "Daily, about 9:00–17:00",
+    "gettingThere": "In central Accra near the Old Parliament House",
+    "tips": [
+      "Visit the museum to see Nkrumah's personal items",
+      "Independence Square (Black Star Gate) is a short drive away",
+      "Great first stop to understand Ghana's history"
+    ],
+    "coords": {
+      "lat": 5.54444,
+      "lon": -0.20278
+    }
+  },
+  {
+    "id": "elmina-castle",
+    "name": "Elmina Castle",
+    "location": "Elmina, Central Region",
+    "type": "History",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Elmina_Castle_-_Ghana.jpg/1280px-Elmina_Castle_-_Ghana.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Built by the Portuguese in 1482, St George's Castle at Elmina is the oldest European building in sub-Saharan Africa and a UNESCO World Heritage Site. Guided tours explain its role in the gold and slave trades.",
+    "gallery": [
+      {
+        "caption": "Elmina Castle",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Elmina_Castle_-_Ghana.jpg/1280px-Elmina_Castle_-_Ghana.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Elmina Castle",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Elmina_Castle_-_Ghana.jpg/1280px-Elmina_Castle_-_Ghana.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "St. George Castle",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Elmina_slave_castle.jpg/500px-Elmina_slave_castle.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Elmina Castle",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Amina.jpg/500px-Amina.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Elmina Castle",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/L%C3%A1zaro_Luis_1563.jpg/1280px-L%C3%A1zaro_Luis_1563.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Elmina Castle viewed from the sea in 1572, by Georg Braun. Notice Portuguese ships in the",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Braun_Elmina_UBHD.jpg/500px-Braun_Elmina_UBHD.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "1–2 hours",
+    "entry": "Fee, lower for Ghanaians; guided tour included",
+    "bestTime": "Morning, before the heat",
+    "hours": "Daily, about 9:00–16:30",
+    "gettingThere": "About 15 minutes west of Cape Coast",
+    "tips": [
+      "Walk through the busy fishing harbour beside the castle",
+      "Fort St Jago on the hill opposite gives great views",
+      "Visit with Cape Coast Castle on the same day"
+    ],
+    "coords": {
+      "lat": 5.0826,
+      "lon": -1.3481
+    }
+  },
+  {
+    "id": "nzulezo",
+    "name": "Nzulezo Stilt Village",
+    "location": "Beyin, Western Region",
+    "type": "Culture",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Nzulezo1.jpg/1280px-Nzulezo1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "An entire village built on stilts over Lake Amansuri, reached by canoe through raffia palm swamp and water lilies. Residents have lived on the water for centuries, with a school, church and homes all on stilts.",
+    "gallery": [
+      {
+        "caption": "Nzulezo Stilt Village",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Nzulezo1.jpg/1280px-Nzulezo1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Nzulezo village",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Nzulezo1.jpg/500px-Nzulezo1.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Nzulezo village",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Nzulezo_20.jpg/1280px-Nzulezo_20.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "A house built over Lake Tadane.",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/A_house_built_on_water.jpg/1280px-A_house_built_on_water.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Nzulezo Canoe Transport",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Nzulezo_Ghana%27s_only_stilt_village.jpg/1280px-Nzulezo_Ghana%27s_only_stilt_village.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Nzulezo Stilt Village",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Nzulenzu_bamboo_house_community.jpg/250px-Nzulenzu_bamboo_house_community.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "Half day",
+    "entry": "Fee including canoe and guide",
+    "bestTime": "Nov–Apr",
+    "hours": "Daily, about 8:00–16:00",
+    "gettingThere": "Start at Beyin, about 1.5 hours west of Takoradi",
+    "tips": [
+      "The canoe ride takes about an hour each way — bring water",
+      "Wear a hat and sunscreen; there is little shade",
+      "Combine with Fort Apollonia in Beyin"
+    ],
+    "coords": {
+      "lat": 5.02056,
+      "lon": -2.59778
+    }
+  },
+  {
+    "id": "paga-crocodiles",
+    "name": "Paga Crocodile Pond",
+    "location": "Paga, Upper East Region",
+    "type": "Wildlife",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Friendly_Paga_Crocodile_I.jpg/1280px-Friendly_Paga_Crocodile_I.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Near the Burkina Faso border, the people of Paga believe crocodiles hold the souls of their ancestors. The sacred crocodiles are calm enough that visitors can touch them and take photos under the guidance of the caretakers.",
+    "gallery": [
+      {
+        "caption": "Paga Crocodile Pond",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Friendly_Paga_Crocodile_I.jpg/1280px-Friendly_Paga_Crocodile_I.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Paga Crocodile Pond",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Friendly_Paga_Crocodile_I.jpg/1280px-Friendly_Paga_Crocodile_I.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "A man tapping on a crocodile at Paga crocodile pond",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Tapping_of_crocodile_at_Paga_crocodile_pond.jpg/1280px-Tapping_of_crocodile_at_Paga_crocodile_pond.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Friendly crocodiles at Zenga, Paga",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Friendly_crocodiles_at_Zenga%2CPaga.jpg/500px-Friendly_crocodiles_at_Zenga%2CPaga.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Pikworo Slave Camp",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Pikworo_slave_camp_6.jpg/1280px-Pikworo_slave_camp_6.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Paga Crocodile Pond",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/A_Crocodile_found_at_Paga.jpg/250px-A_Crocodile_found_at_Paga.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "1–2 hours",
+    "entry": "Fee; extra for a chicken to feed the crocodiles",
+    "bestTime": "Nov–Apr",
+    "hours": "Daily during daylight",
+    "gettingThere": "About 3–4 hours north of Tamale by road",
+    "tips": [
+      "Always follow the guide's instructions near the crocodiles",
+      "Visit the Pikworo slave camp nearby",
+      "Bring cash — fees are paid on site"
+    ],
+    "coords": {
+      "lat": 10.98512,
+      "lon": -1.10928
+    }
+  },
+  {
+    "id": "larabanga-mosque",
+    "name": "Larabanga Mosque",
+    "location": "Larabanga, Savannah Region",
+    "type": "History",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Larabanga_Mosque_Ghana.jpg/1280px-Larabanga_Mosque_Ghana.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Built in the Sudano-Sahelian mud-and-timber style, Larabanga Mosque is believed to be one of the oldest mosques in West Africa. Its white-washed walls and wooden beams make it one of Ghana's most photographed buildings.",
+    "gallery": [
+      {
+        "caption": "Larabanga Mosque",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Larabanga_Mosque_Ghana.jpg/1280px-Larabanga_Mosque_Ghana.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Larabanga Mosque",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Larabanga_Mosque_Ghana.jpg/1280px-Larabanga_Mosque_Ghana.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Larabangba Mosque in 2011",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Larabanga_Mosque.JPG/1280px-Larabanga_Mosque.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Larabangba Mosque on the reverse of a 1977 5 Cedis banknote",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/5_cedis_%281973%29.jpg/330px-5_cedis_%281973%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "1 hour",
+    "entry": "Donation or small fee",
+    "bestTime": "Nov–Apr",
+    "hours": "Daily; non-Muslims view from outside",
+    "gettingThere": "On the road to Mole National Park, about 2.5 hours from Tamale",
+    "tips": [
+      "Easy stop on the way to Mole",
+      "Dress modestly and ask before taking photos",
+      "Hire a local guide to learn the mosque's legends"
+    ],
+    "coords": {
+      "lat": 9.2203,
+      "lon": -1.8599
+    }
+  },
+  {
+    "id": "kintampo-falls",
+    "name": "Kintampo Waterfalls",
+    "location": "Kintampo, Bono East Region",
+    "type": "Nature",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Kintempo_Water_Falls_II.jpg/1280px-Kintempo_Water_Falls_II.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "The Pumpum River drops over a series of rocky steps through the forest at Kintampo, one of Ghana's most beautiful waterfalls. Stairs lead down to the falls, where visitors can swim in the pool below.",
+    "gallery": [
+      {
+        "caption": "Kintampo Waterfalls",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Kintempo_Water_Falls_II.jpg/1280px-Kintempo_Water_Falls_II.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Kintampo Waterfalls",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Kintempo_Water_Falls_II.jpg/1280px-Kintempo_Water_Falls_II.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Kintampo Waterfalls",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Kintampo_waterfalls_3.jpg/250px-Kintampo_waterfalls_3.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "water falls (front view)",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/The_Kintampo_water_falls.jpg/500px-The_Kintampo_water_falls.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "kintampo waterfalls walkway",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Kintampo_Water_Falls.jpg/500px-Kintampo_Water_Falls.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Kintampo Waterfalls",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Kintampo_waterfalls.jpg/250px-Kintampo_waterfalls.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "1–2 hours",
+    "entry": "Small fee",
+    "bestTime": "Jul–Oct for full flow",
+    "hours": "Daily, about 8:00–17:00",
+    "gettingThere": "On the Kumasi–Tamale highway, a good stop on a road trip north",
+    "tips": [
+      "Stop at Fuller Falls nearby too",
+      "Swim only in the calm pool areas",
+      "Ideal break on a long drive between Kumasi and Tamale"
+    ],
+    "coords": {
+      "lat": 8.08965,
+      "lon": -1.69739
+    }
+  },
+  {
+    "id": "aburi-gardens",
+    "name": "Aburi Botanical Gardens",
+    "location": "Aburi, Eastern Region",
+    "type": "Nature",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Aburi_garden_2.jpg/1280px-Aburi_garden_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Opened in 1890 in the cool Akuapem hills, the Aburi Botanical Gardens have old trees, spice plants and palms on peaceful paths. It's a refreshing escape from the heat of Accra, with craft villages nearby.",
+    "gallery": [
+      {
+        "caption": "Aburi Botanical Gardens",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Aburi_garden_2.jpg/1280px-Aburi_garden_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Aburi Botanical Gardens",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Aburi_garden_2.jpg/1280px-Aburi_garden_2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Aburi Botanical Gardens",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Ghana_Aburi_Botanical_gardens_%287%29.jpg/250px-Ghana_Aburi_Botanical_gardens_%287%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Aburi Botanical Gardens",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Ghana_Aburi_Botanical_gardens_%288%29.jpg/250px-Ghana_Aburi_Botanical_gardens_%288%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Aburi Botanical Gardens",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Ghana_Aburi_Botanical_gardens_%289%29.jpg/250px-Ghana_Aburi_Botanical_gardens_%289%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Aburi Botanical Gardens",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Ghana_Aburi_Botanical_gardens_%2810%29.jpg/250px-Ghana_Aburi_Botanical_gardens_%2810%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "2–3 hours",
+    "entry": "Small fee",
+    "bestTime": "Year-round; it's cooler than Accra",
+    "hours": "Daily, about 8:00–18:00",
+    "gettingThere": "About 45 minutes north of Accra by road",
+    "tips": [
+      "Shop for carvings in the Aburi craft village",
+      "Try the canopy walk and hiking trails in the hills",
+      "Bring a light jacket on cool mornings"
+    ],
+    "coords": {
+      "lat": 5.85361,
+      "lon": -0.17583
+    }
+  },
+  {
+    "id": "afadjato",
+    "name": "Mount Afadja",
+    "location": "Gbledi, Volta Region",
+    "type": "Nature",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Mountain_Afadja.jpg/1280px-Mountain_Afadja.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "At about 885 metres, Mount Afadja is one of Ghana's highest peaks. A short but steep hike through forest leads to a summit with sweeping views over the Volta hills and into Togo, with the Tagbo Falls nearby.",
+    "gallery": [
+      {
+        "caption": "Mount Afadja",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Mountain_Afadja.jpg/1280px-Mountain_Afadja.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "An image of Mount Afadja",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Mountain_Afadja.jpg/1280px-Mountain_Afadja.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "View from nearby Aduadu looking down to the peak of Afadja",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Afadja_from_Aduadu.JPG/1280px-Afadja_from_Aduadu.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "Half day",
+    "entry": "Fee including a guide",
+    "bestTime": "Nov–Mar for clear views",
+    "hours": "Daily, start in the morning",
+    "gettingThere": "About 4 hours from Accra via Hohoe, near Liati Wote village",
+    "tips": [
+      "The climb takes about 1 hour — wear good shoes",
+      "Visit Tagbo Falls on the same trip",
+      "Start early for the clearest views"
+    ],
+    "coords": {
+      "lat": 7.02694,
+      "lon": 0.60333
+    }
+  },
+  {
+    "id": "boti-falls",
+    "name": "Boti Falls",
+    "location": "Huhunya, Eastern Region",
+    "type": "Nature",
+    "country": "ghana",
+    "gradientColors": [
+      "#0B3D2E",
+      "#1E6B4E"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Boti_Falls%2C_Eastern_Region.JPG/1280px-Boti_Falls%2C_Eastern_Region.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Twin waterfalls known locally as the 'male' and 'female' falls, Boti drops into a forest pool. Nearby trails lead to the 'umbrella rock' and a three-headed palm tree, making it an easy day trip.",
+    "gallery": [
+      {
+        "caption": "Boti Falls",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Boti_Falls%2C_Eastern_Region.JPG/1280px-Boti_Falls%2C_Eastern_Region.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Boti Falls",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Boti_Falls%2C_Eastern_Region.JPG/1280px-Boti_Falls%2C_Eastern_Region.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Umbrella rock at Boti falls",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Umbrella_Rock_at_Boti_Falls_2.jpg/1280px-Umbrella_Rock_at_Boti_Falls_2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "Half day",
+    "entry": "Small fee",
+    "bestTime": "Jun–Oct",
+    "hours": "Daily, about 8:00–17:00",
+    "gettingThere": "About 1.5 hours from Accra via Koforidua",
+    "tips": [
+      "There are about 250 steps down to the falls",
+      "Climb Umbrella Rock for the view",
+      "Pack a picnic — there are few food options"
+    ],
+    "coords": {
+      "lat": 6.19295,
+      "lon": -0.21875
+    }
+  }
 ];

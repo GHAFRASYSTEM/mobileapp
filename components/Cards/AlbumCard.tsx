@@ -49,10 +49,10 @@ const styles = StyleSheet.create({
     borderRadius: 16,
   },
   cover: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   overlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(0,0,0,0.40)',
   },
   meta: {

@@ -76,7 +76,7 @@ export default function ProfileFormSection({ values, email, onChange }: Props) {
         <Text style={[styles.groupLabel, { color: C.textMuted }]}>PHONE NUMBERS (Optional)</Text>
 
         <PhoneInputRow
-          flag="🇬🇭"
+          flag="GH"
           code="+233"
           dialCode="233"
           label="Ghana number"
@@ -90,7 +90,7 @@ export default function ProfileFormSection({ values, email, onChange }: Props) {
         />
 
         <PhoneInputRow
-          flag="🇫🇷"
+          flag="FR"
           code="+33"
           dialCode="33"
           label="France number"

@@ -159,7 +159,7 @@ const handleDelete = async () => {
   confirmColor={C.primary}
   onConfirm={async () => {
     setShowDeleteSuccess(false);
-    await onSignOut(); // ✅ NOW sign out happens AFTER modal
+    await onSignOut(); // NOW sign out happens AFTER modal
   }}
   onCancel={() => {}}
   loading={false}

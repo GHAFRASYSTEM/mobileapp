@@ -1,3 +1,4 @@
+import { useNotificationNudge } from '@/hooks/useNotificationNudge';
 import React from 'react';
 import {
   View, Text, StyleSheet, TouchableOpacity, ScrollView, Dimensions,
@@ -16,6 +17,7 @@ const CARD_W   = (width - PADDING * 2 - CARD_GAP) / 2;
 
 
 export default function CommunityScreen() {
+  useNotificationNudge('explore');
   const C      = useColors();
   const router = useRouter();
   const insets = useSafeAreaInsets(); 

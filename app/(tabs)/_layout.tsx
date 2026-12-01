@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { HapticTab } from '@/components/haptic-tab';
 import { useColors } from '@/constants/Colors';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useAppConfig } from '@/context/AppConfigContext';
 
 type TabIconProps = { focused: boolean; icon: string; label: string };
 
@@ -45,6 +46,7 @@ function TabItem({ focused, icon, label }: TabIconProps) {
 
 export default function TabLayout() {
   const C = useColors();
+  const { card_section_enabled } = useAppConfig();
   const insets = useSafeAreaInsets();
 
   const bottomMargin = Platform.OS === 'android'
@@ -94,6 +96,8 @@ export default function TabLayout() {
         name="(card)/index"
         options={{
           title: 'My Card',
+          // Switched off from Dashboard → App Settings: the tab disappears
+          href: card_section_enabled ? undefined : null,
           tabBarIcon: ({ focused }) => (
             <TabItem focused={focused} icon="card" label="My Card" />
           ),

@@ -20,7 +20,7 @@ import {
   ActivityIndicator,
   LayoutChangeEvent,
 } from 'react-native';
-import { Audio } from 'expo-av';
+import { playUri as playAudioUri, type PlayHandle } from '@/utils/audio';
 import { Ionicons } from '@expo/vector-icons';
 import { useColors } from '@/constants/Colors';
 
@@ -85,19 +85,6 @@ function generateWaveform(seed: string, count: number): number[] {
   return values;
 }
 
-// ── Shared helper: reset audio session before every play ──────────────────────
-// Without this, iOS ducks the session after the first sound finishes,
-// causing all subsequent plays to be significantly quieter.
-async function prepareAudioSession() {
-  await Audio.setAudioModeAsync({
-    allowsRecordingIOS:         false,
-    playsInSilentModeIOS:       true,   // respect the ringer switch
-    staysActiveInBackground:    false,
-    shouldDuckAndroid:          false,  // don't let other apps lower our volume
-    playThroughEarpieceAndroid: false,
-  });
-}
-
 export default function ConversationBubble({
   message,
   onPlay,
@@ -113,7 +100,7 @@ export default function ConversationBubble({
   const [progress,        setProgress]        = useState(0); // 0..1 playback position
   const [waveformWidth,   setWaveformWidth]   = useState(0);
 
-  const soundRef      = useRef<Audio.Sound | null>(null);
+  const soundRef      = useRef<PlayHandle | null>(null);
   const hasAutoPlayed = useRef(false);
   const isAssistant   = message.role === 'assistant';
 
@@ -131,27 +118,18 @@ export default function ConversationBubble({
 
   // ── Shared playback logic ─────────────────────────────────────────────────
   const playUri = async (uri: string) => {
-    // Always reset the audio session right before creating the sound.
-    // This is what prevents the volume drop on the 2nd+ plays.
-    await prepareAudioSession();
-
-    const { sound } = await Audio.Sound.createAsync(
-      { uri },
-      { shouldPlay: true, isLooping: false, volume: 1.0 },
-    );
-    soundRef.current = sound;
     setIsPlaying(true);
     setProgress(0);
-    sound.setOnPlaybackStatusUpdate(status => {
-      if (!status.isLoaded) return;
-      if (status.durationMillis) {
-        setProgress(status.positionMillis / status.durationMillis);
-      }
-      if (status.didJustFinish) {
-        setIsPlaying(false);
-        setProgress(1);
-      }
+    const handle = playAudioUri(uri, {
+      onStatus: status => {
+        if (status.duration > 0) setProgress(Math.min(1, status.currentTime / status.duration));
+      },
     });
+    soundRef.current = handle;
+    await handle.finished;
+    if (soundRef.current === handle) soundRef.current = null;
+    setIsPlaying(false);
+    setProgress(1);
   };
 
   // ── Auto-play latest assistant message ────────────────────────────────────
@@ -162,12 +140,11 @@ export default function ConversationBubble({
       hasAutoPlayed.current = true;
       setAudioLoading(true);
       try {
-        if (soundRef.current) {
-          await soundRef.current.unloadAsync();
-          soundRef.current = null;
-        }
+        soundRef.current?.stop();
+        soundRef.current = null;
         const uri = await onPlay(message.text);
         if (!uri) return;
+        setAudioLoading(false);
         await playUri(uri);
       } catch (e) {
         console.error('Auto-play error:', e);
@@ -182,15 +159,16 @@ export default function ConversationBubble({
 
   // ── Manual play ───────────────────────────────────────────────────────────
   const handleManualPlay = async () => {
-    if (!onPlay || audioLoading || isPlaying) return;
+    if (!onPlay || audioLoading) return;
+    // Tapping while playing stops it
+    if (isPlaying) { soundRef.current?.stop(); return; }
     setAudioLoading(true);
     try {
-      if (soundRef.current) {
-        await soundRef.current.unloadAsync();
-        soundRef.current = null;
-      }
+      soundRef.current?.stop();
+      soundRef.current = null;
       const uri = await onPlay(message.text);
       if (!uri) return;
+      setAudioLoading(false);
       await playUri(uri);
     } catch (e) {
       console.error('Manual playback error', e);
@@ -200,7 +178,7 @@ export default function ConversationBubble({
   };
 
   useEffect(() => {
-    return () => { soundRef.current?.unloadAsync(); };
+    return () => { soundRef.current?.stop(); };
   }, []);
 
   // ── User bubble ───────────────────────────────────────────────────────────

@@ -30,7 +30,7 @@ export default function PronunciationScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: C.background }}>
-      <StatusBar barStyle="light-content" backgroundColor={C.header} />
+      <StatusBar barStyle="light-content" />
       <FrenchAIHeader paddingTop={insets.top} title="Pronounce" subtitle="Record & get scored" onBack={() => router.back()} />
 
       <PronunciationPanel

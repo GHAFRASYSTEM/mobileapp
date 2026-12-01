@@ -2,6 +2,8 @@ import { StyleSheet, Text, View, ScrollView, TouchableOpacity } from 'react-nati
 import React from 'react'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useColors } from '@/constants/Colors'
+import EmojiIcon, { stripEmoji } from '@/components/ui/EmojiIcon';
+import { Ionicons } from '@expo/vector-icons';
 
 const services = [
   {
@@ -42,7 +44,7 @@ const ghafra_care = () => {
       {/* Header */}
       <View style={styles.header}>
         <View style={[styles.iconCircle, { backgroundColor: C.dangerSubtle }]}>
-          <Text style={styles.headerIcon}>❤️</Text>
+          <Ionicons name="heart" size={28} color={C.danger} />
         </View>
         <Text style={[styles.title, { color: C.textPrimary }]}>GhaFra Care</Text>
         <Text style={[styles.subtitle, { color: C.textSecondary }]}>
@@ -65,7 +67,7 @@ const ghafra_care = () => {
               },
             ]}
           >
-            <Text style={styles.serviceIcon}>{service.icon}</Text>
+            <EmojiIcon emoji={service.icon} size={26} color={C.primary} style={{ marginBottom: 6 }} />
             <Text style={[styles.serviceTitle, { color: C.textPrimary }]}>
               {service.title}
             </Text>

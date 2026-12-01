@@ -94,7 +94,7 @@ function RequestModal({ visible, onClose, onSubmit, submitting }: RequestModalPr
 
 const STATUS_CONFIG: Record<NonNullable<RequestStatus>, { label: string; bg: string; text: string }> = {
   pending:   { label: 'Request pending',  bg: '#FFF7ED', text: '#C2410C' },
-  approved:  { label: 'Request approved ✓', bg: '#F0FDF4', text: '#15803D' },
+  approved:  { label: 'Request approved', bg: '#F0FDF4', text: '#15803D' },
   rejected:  { label: 'Request declined', bg: '#FEF2F2', text: '#DC2626' },
   withdrawn: { label: 'Request withdrawn', bg: '#F3F4F6', text: '#6B7280' },
 };

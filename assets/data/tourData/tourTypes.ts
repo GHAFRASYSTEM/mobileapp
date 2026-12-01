@@ -4,10 +4,7 @@ export type CategoryTag = 'Nature' | 'History' | 'Wildlife' | 'Lifestyle' | 'Lan
 
 export interface GalleryItem {
   caption: string;
-  /** Real photo URL - recommended for production */
   imageUrl: string;
-  emoji?: string;                    // optional now
-  gradientColors?: [string, string]; // fallback for loading state
 }
 
 export interface PlaceItem {
@@ -15,20 +12,22 @@ export interface PlaceItem {
   name: string;
   location: string;
   type: CategoryTag;
-  emoji: string;
-  rating: number;
-  reviews: number | string;
   country: Country;
+  /** Shown behind the photo while it loads */
   gradientColors: [string, string];
-  
-  /** Main hero image used in PlaceCard */
+  /** Hero photo */
   imageUrl: string;
-
   desc: string;
   gallery: GalleryItem[];
-  chips: string[];
+  /** Visitor information */
+  duration: string;
+  entry: string;
+  bestTime: string;
+  hours: string;
+  gettingThere: string;
   tips: string[];
-  pretitle?: string;
+  coords?: { lat: number; lon: number };
+  website?: string;
 }
 
-export type FilterTag = 'all' | 'ghana' | 'france' | 'culture' | 'nature' | 'food';
+export type FilterTag = 'all' | 'ghana' | 'france' | 'culture' | 'nature';

@@ -132,10 +132,10 @@ const JobInternshipScreen = () => {
           ListHeaderComponent={
             items.length > 0 ? (
               <Text style={[styles.countText, { color: C.textMuted }]}>{countLabel}</Text>
-            ) : null
+            ) : undefined
           }
           ListEmptyComponent={
-            isEmpty ? <EmptyState activeTab={activeTab} search={search} /> : null
+            isEmpty ? <EmptyState activeTab={activeTab} search={search} /> : undefined
           }
           renderItem={({ item }) => (
             <JobCard opportunity={item} onPress={handleCardPress} />
@@ -145,7 +145,7 @@ const JobInternshipScreen = () => {
           ListFooterComponent={
             loadingMore ? (
               <ActivityIndicator style={styles.footerSpinner} color={C.primary} />
-            ) : null
+            ) : undefined
           }
         />
       )}

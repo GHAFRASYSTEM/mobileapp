@@ -6,6 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { useColors } from '@/constants/Colors';
 import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { useNotifications } from '@/context/NotificationContext';
 import { useProfile } from '@/context/AuthContext';
 import type { SFSymbol } from 'expo-symbols';
 
@@ -25,7 +27,7 @@ function getGreeting(): string {
   const hour = new Date().getHours();
   if (hour < 12) return 'Good morning';
   if (hour < 18) return 'Good afternoon';
-  return 'Good evening 👋';
+  return 'Good evening';
 }
 
 export default function AppHeader({
@@ -43,6 +45,7 @@ export default function AppHeader({
   const insets  = useSafeAreaInsets();
   const router  = useRouter();
   const profile = useProfile();
+  const { unread } = useNotifications();
 
   const firstName    = profile?.name?.split(' ')[1] ?? 'Member';
   const initials     = profile?.name
@@ -72,7 +75,7 @@ export default function AppHeader({
   if (showBack) {
     return (
       <View style={{ backgroundColor: headerBg }}>
-        <StatusBar barStyle="light-content" backgroundColor={headerBg} translucent />
+        <StatusBar barStyle="light-content" />
         <View style={{ height: insets.top, backgroundColor: headerBg }} />
         <View style={styles.backRow}>
           <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
@@ -96,7 +99,7 @@ export default function AppHeader({
   if (variant === 'home') {
     return (
       <View style={{ backgroundColor: headerBg }}>
-        <StatusBar barStyle="light-content" backgroundColor={headerBg} translucent />
+        <StatusBar barStyle="light-content" />
         <View style={{ height: insets.top, backgroundColor: headerBg }} />
 
         {/* Brand row */}
@@ -105,7 +108,7 @@ export default function AppHeader({
             <View style={styles.flag}>
               <View style={[styles.flagStripe, { backgroundColor: '#CE1126' }]} />
               <View style={[styles.flagStripe, { backgroundColor: '#FCD116', alignItems: 'center', justifyContent: 'center' }]}>
-                <Text style={styles.flagStar}>★</Text>
+                <Ionicons name="star" size={7} color="#000000" />
               </View>
               <View style={[styles.flagStripe, { backgroundColor: '#006B3F' }]} />
             </View>
@@ -115,6 +118,18 @@ export default function AppHeader({
             </View>
           </View>
           <View style={styles.homeActions}>
+            <TouchableOpacity
+              style={styles.bellBtn}
+              onPress={onNotificationPress ?? (() => router.push('/(standalone)/notifications' as any))}
+              accessibilityLabel={unread ? `Notifications, ${unread} unread` : 'Notifications'}
+            >
+              <Ionicons name={unread ? 'notifications' : 'notifications-outline'} size={22} color="#FFFFFF" />
+              {unread > 0 && (
+                <View style={styles.bellBadge}>
+                  <Text style={styles.bellBadgeText}>{unread > 99 ? '99+' : unread}</Text>
+                </View>
+              )}
+            </TouchableOpacity>
             <Avatar />
           </View>
         </View>
@@ -133,7 +148,7 @@ export default function AppHeader({
   // ── Default variant ──────────────────────────────────────────────────────
   return (
     <View style={{ backgroundColor: headerBg }}>
-      <StatusBar barStyle="light-content" backgroundColor={headerBg} translucent />
+      <StatusBar barStyle="light-content" />
       <View style={{ height: insets.top, backgroundColor: headerBg }} />
 
       <View style={styles.defaultRow}>
@@ -149,6 +164,16 @@ export default function AppHeader({
 }
 
 const styles = StyleSheet.create({
+  bellBtn: {
+    width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center',
+    backgroundColor: 'rgba(255,255,255,0.14)', marginRight: 8,
+  },
+  bellBadge: {
+    position: 'absolute', top: 4, right: 3, minWidth: 18, height: 18, borderRadius: 9,
+    paddingHorizontal: 4, backgroundColor: '#CE1126', alignItems: 'center', justifyContent: 'center',
+    borderWidth: 1.5, borderColor: '#006B3F',
+  },
+  bellBadgeText: { color: '#FFFFFF', fontSize: 10, fontWeight: '800' },
   // ── Back
   backRow:           { height: 50, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, gap: 4 },
   backBtn:           { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },

@@ -49,7 +49,7 @@ export default function FrenchLessonScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: C.background }]}>
-      <StatusBar barStyle="light-content" backgroundColor="#000" />
+      <StatusBar barStyle="light-content" />
 
       {/* ── YouTube player ── */}
      <View style={[styles.playerWrap, { paddingTop: insets.top }]}>

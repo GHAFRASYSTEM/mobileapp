@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/constants/Colors';
+import { Ionicons } from '@expo/vector-icons';
 
 type Props = {
   label: string;
@@ -116,7 +117,7 @@ export default function SelectDropdown({
                 >
                   <Text style={[styles.itemText, { color: C.textPrimary }]}>{item}</Text>
                   {item === value && (
-                    <Text style={[styles.checkmark, { color: C.primary }]}>✓</Text>
+                    <Ionicons name="checkmark" size={18} color={C.primary} />
                   )}
                 </TouchableOpacity>
               )}
@@ -136,7 +137,7 @@ const styles = StyleSheet.create({
   chevron:     { fontSize: 22, lineHeight: 26 },
 
   overlay:     { flex: 1, justifyContent: 'flex-end' },
-  backdrop:    { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.45)' },
+  backdrop:    { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.45)' },
   sheet:       { borderTopLeftRadius: 22, borderTopRightRadius: 22, overflow: 'hidden', maxHeight: '80%' },
   handle:      { width: 36, height: 4, borderRadius: 2, alignSelf: 'center', marginTop: 10, marginBottom: 4 },
 

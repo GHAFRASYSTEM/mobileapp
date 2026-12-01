@@ -6,6 +6,7 @@ import { useColors } from '@/constants/Colors';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import MiniCalendar from '../Selectors/MiniCalendar';
 import type { MeetingDay } from '@/types/calendar';
+import EmojiIcon, { stripEmoji } from '@/components/ui/EmojiIcon';
 
 const MONTH_NAMES = [
   'January','February','March','April','May','June',
@@ -67,9 +68,7 @@ export default function MonthCard({ meeting, expanded, onToggle }: Props) {
               { backgroundColor: accent + '1A' },
               isPast && { backgroundColor: C.border + '80' },
             ]}>
-              <Text style={[styles.emoji, isPast && styles.emojiPast]}>
-                {meeting.special?.emoji ?? '📅'}
-              </Text>
+              <EmojiIcon emoji={meeting.special?.emoji ?? '📅'} size={20} color={isPast ? C.textMuted : (meeting.special?.accent ?? C.primary)} />
             </View>
 
             <View style={styles.headerText}>

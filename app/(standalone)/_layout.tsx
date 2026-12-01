@@ -20,6 +20,7 @@ export default function StandaloneLayout() {
         name="frenchLesson/[id]"
         options={{ presentation: "modal", headerShown: false }}
       />
+      <Stack.Screen name="frenchResources/index" options={{ headerShown: false }} />
       <Stack.Screen
         name="frenchAI"
         options={{ presentation: "modal", headerShown: false }}
@@ -29,7 +30,7 @@ export default function StandaloneLayout() {
         options={{ presentation: 'modal', headerShown: false }}
       /> 
         <Stack.Screen
-        name="JobInternship/summit"
+        name="JobInternship/Summit"
         options={{ presentation: 'modal', headerShown: false }}
       />  
     </Stack>

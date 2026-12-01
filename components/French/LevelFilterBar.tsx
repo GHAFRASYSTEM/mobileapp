@@ -57,18 +57,18 @@ export default function LevelFilterBar({ value, onChange }: Props) {
 
 const styles = StyleSheet.create({
   wrapper: {
-    height: 44,              // ✅ keeps it compact ALWAYS
+    height: 44,              // keeps it compact ALWAYS
     justifyContent: 'center',
   },
 
   row: {
     paddingHorizontal: 16,
-    alignItems: 'center',    // ✅ vertical alignment fix
+    alignItems: 'center',    // vertical alignment fix
     gap: 8,
   },
 
   pill: {
-    minHeight: 30,           // ✅ prevents weird stretching
+    minHeight: 30,           // prevents weird stretching
     paddingHorizontal: 12,
     paddingVertical: 4,
     borderRadius: 20,

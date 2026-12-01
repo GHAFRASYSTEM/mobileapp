@@ -4,6 +4,7 @@ import {
   TextInput, Animated, ScrollView,
   KeyboardAvoidingView, Platform,
 } from 'react-native';
+import type { TextInputInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors }         from '@/constants/Colors';
 import { useEntrance }       from '@/hooks/animation/useEntrance';
@@ -14,6 +15,8 @@ import { EmailInput }        from '@/components/Inputs/EmailInput';
 import { PasswordInput }     from '@/components/Inputs/PasswordInput';
 import { EmailButton, Divider, GoogleButton } from '@/components/Buttons/AuthButtons';
 import { AdinkraHeader } from '@/components/Headers/SectionHeaders/AdinkraHeader';
+import * as AppleAuthentication from 'expo-apple-authentication';
+import { ActivityIndicator, useColorScheme } from 'react-native';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const isValidEmail    = (v: string) => EMAIL_RE.test(v.trim());
@@ -27,12 +30,13 @@ export default function SignInScreen() {
   const google = useGoogleAuth();
   const apple  = useAppleAuth();
   const email  = useEmailAuth();
+  const scheme = useColorScheme();
 
   const [emailVal,    setEmailVal]    = useState('');
   const [passwordVal, setPasswordVal] = useState('');
   const [touched,     setTouched]     = useState({ email: false, password: false });
 
-  const passwordRef = useRef<TextInput>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
 
   const emailError =
     touched.email && !isValidEmail(emailVal) ? 'Enter a valid email address' : null;
@@ -78,6 +82,27 @@ export default function SignInScreen() {
 
             {google.error && (
               <Text style={[styles.apiError, { color: C.danger }]}>{google.error}</Text>
+            )}
+
+            {/* Sign in with Apple — iOS only, Apple's own button per App Store guidelines */}
+            {Platform.OS === 'ios' && apple.available && (
+              <View>
+                <AppleAuthentication.AppleAuthenticationButton
+                  buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
+                  buttonStyle={scheme === 'dark'
+                    ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE
+                    : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
+                  cornerRadius={14}
+                  style={styles.appleBtn}
+                  onPress={apple.signIn}
+                />
+                {apple.loading && (
+                  <View style={styles.appleLoading}><ActivityIndicator color="#fff" /></View>
+                )}
+              </View>
+            )}
+            {apple.error && (
+              <Text style={[styles.apiError, { color: C.danger }]}>{apple.error}</Text>
             )}
           </Animated.View>
 
@@ -147,5 +172,7 @@ const styles = StyleSheet.create({
   fields:        { gap: 16 },
   socialSection: { gap: 12 },
   apiError:      { fontSize: 12, textAlign: 'center' },
+  appleBtn:      { width: '100%', height: 50 },
+  appleLoading:  { ...StyleSheet.absoluteFill, borderRadius: 14, backgroundColor: 'rgba(0,0,0,0.55)', alignItems: 'center', justifyContent: 'center' },
   legal:         { fontSize: 11, textAlign: 'center', lineHeight: 16 },
 });

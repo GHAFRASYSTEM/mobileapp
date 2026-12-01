@@ -23,6 +23,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ConversationBubble, { BubbleMessage } from './ConversationBubble';
 import { useColors } from '@/constants/Colors';
+import { Ionicons } from '@expo/vector-icons';
 
 interface Props {
   onSubmit:   (text: string) => void;
@@ -68,7 +69,7 @@ export default function CorrectionPanel({
     >
       {/* Hint */}
       <View style={[styles.hint, { backgroundColor: C.primarySubtle, borderColor: C.borderFocus }]}>
-        <Text style={styles.hintIcon}>✏️</Text>
+        <Ionicons name="create-outline" size={16} color="#9A9890" style={styles.hintIcon} />
         <Text style={[styles.hintText, { color: C.textSuccess }]}>
           Write anything in French — a sentence, a paragraph, anything. I'll correct it.
         </Text>

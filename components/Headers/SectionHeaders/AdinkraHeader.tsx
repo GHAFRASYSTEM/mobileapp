@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
 symbolsRow: {
   flexDirection: 'row',
   justifyContent: 'space-between',
-  alignItems: 'center', // ✅ center vertically
+  alignItems: 'center', // center vertically
 },
 
 symbolCard: {
@@ -166,7 +166,7 @@ diamondContainer: {
   height: 60,
   justifyContent: 'center',
   alignItems: 'center',
-  marginBottom: 10, // ✅ space before text
+  marginBottom: 10, // space before text
 },
 
 diamondFrame: {

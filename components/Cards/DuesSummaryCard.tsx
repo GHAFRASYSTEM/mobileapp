@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useColors } from '@/constants/Colors';
+import { Ionicons } from '@expo/vector-icons';
 
 type Props = {
   paid:     boolean;
@@ -28,7 +29,7 @@ export function DuesSummaryCard({ paid, amount, currency, label }: Props) {
           </Text>
           {paid && (
             <View style={[styles.pill, { backgroundColor: C.primarySubtle }]}>
-              <Text style={[styles.pillText, { color: C.primary }]}>✓ Paid</Text>
+              <Text style={[styles.pillText, { color: C.primary }]}><Ionicons name="checkmark-circle" size={11} /> Paid</Text>
             </View>
           )}
         </View>

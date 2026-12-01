@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useColors } from '@/constants/Colors';
 import type { MeetingDay } from '@/types/calendar';
+import EmojiIcon, { stripEmoji } from '@/components/ui/EmojiIcon';
 
 
 
@@ -43,7 +44,7 @@ export default function UpcomingBanner({ meeting }: Props) {
 
         <View style={styles.right}>
           {meeting.isSpecial && (
-            <Text style={styles.emoji}>{meeting.special!.emoji}</Text>
+            <EmojiIcon emoji={meeting.special!.emoji} size={22} color="#FFFFFF" />
           )}
           <View style={[styles.countdownPill, { backgroundColor: 'rgba(0,0,0,0.2)' }]}>
             <Text style={styles.countdown}>{countdown}</Text>

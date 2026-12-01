@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Animated } from 'react-native';
 import { useColors } from '@/constants/Colors';
+import EmojiIcon, { stripEmoji } from '@/components/ui/EmojiIcon';
 
 const FEATURES = [
   { icon: '🪪', text: 'Digital membership card, always in your pocket', color: '#006B3F' },
@@ -29,7 +30,7 @@ export default function FeatureList({ opacity, translateY }: Props) {
             style={[styles.row, { backgroundColor: C.surface, borderColor: C.border }]}
           >
             <View style={[styles.iconBox, { backgroundColor: color + '18' }]}>
-              <Text style={styles.icon}>{icon}</Text>
+              <EmojiIcon emoji={icon} size={18} color={color} />
             </View>
             <Text style={[styles.text, { color: C.textSecondary }]}>{text}</Text>
           </View>

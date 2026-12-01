@@ -1,3 +1,4 @@
+import { useNotificationNudge } from '@/hooks/useNotificationNudge';
 import React from 'react';
 import {
   View, Text, Image, ScrollView, StyleSheet, TouchableOpacity,
@@ -7,6 +8,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/constants/Colors';
 import { useAnnouncements, AnnouncementCategory } from '@/hooks/useAnnouncements';
 import AnnouncementLoadingScreen from '@/components/Screens/AnnouncementLoadingScreen';
+import EmojiIcon, { stripEmoji } from '@/components/ui/EmojiIcon';
+import { Ionicons } from '@expo/vector-icons';
 
 const CATEGORY_META: Record<AnnouncementCategory, { label: string; emoji: string; color: string; bg: string }> = {
   news:     { label: 'News',     emoji: '📰', color: '#002395', bg: '#E6EEFF' },
@@ -17,6 +20,7 @@ const CATEGORY_META: Record<AnnouncementCategory, { label: string; emoji: string
 };
 
 export default function AnnouncementDetail() {
+  useNotificationNudge('news');
   const { id }  = useLocalSearchParams<{ id: string }>();
   const router  = useRouter();
   const insets  = useSafeAreaInsets();
@@ -25,7 +29,7 @@ export default function AnnouncementDetail() {
 
   const item = data.find(a => a.id === id);
   if (loading) {
-  return <AnnouncementLoadingScreen message="Fetching announcement..." />;
+  return <AnnouncementLoadingScreen />;
 }
 
 if (error) {
@@ -60,7 +64,7 @@ if (!item) {
         style={[styles.closeBtn, { top: insets.top + 12, backgroundColor: C.surface }]}
         onPress={() => router.back()}
       >
-        <Text style={[styles.closeText, { color: C.textPrimary }]}>✕</Text>
+        <Ionicons name="close" size={20} color={C.textPrimary} />
       </TouchableOpacity>
 
       <ScrollView
@@ -77,7 +81,7 @@ if (!item) {
           {/* Category + date */}
           <View style={styles.metaRow}>
             <View style={[styles.pill, { backgroundColor: meta.bg }]}>
-              <Text style={styles.pillEmoji}>{meta.emoji}</Text>
+              <EmojiIcon emoji={meta.emoji} size={13} color={meta.color} />
               <Text style={[styles.pillText, { color: meta.color }]}>{meta.label}</Text>
             </View>
             <Text style={[styles.date, { color: C.textMuted }]}>{date}</Text>

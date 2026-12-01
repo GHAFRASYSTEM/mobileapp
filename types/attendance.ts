@@ -1,7 +1,7 @@
 // ─── Attendance types ─────────────────────────────────────────────────────────
 // Shapes match the backend spec (Attendance API, base path /attendance).
-// Check-in happens in the app: members type the code announced in the room and
-// the phone's location is sent with it.
+// Check-in happens in the app: the phone sends its location and the server
+// decides (meeting open, time window, within the radius, GPS accuracy).
 
 // ── Meetings ─────────────────────────────────────────────────────────────────
 
@@ -10,7 +10,6 @@ export type MeetingStatus = 'upcoming' | 'completed' | 'cancelled';
 
 /**
  * GET /attendance/meetings, GET /attendance/meetings/:id
- * Members never receive check_in_code.
  */
 export type Meeting = {
   id:            string;
@@ -61,7 +60,6 @@ export type MyAttendance = {
 
 export type CheckInRequest = {
   meeting_id:    string;
-  check_in_code: string;   // case-insensitive on the server
   latitude:      number;   // -90..90
   longitude:     number;   // -180..180
   accuracy:      number;   // metres, > 0
@@ -81,8 +79,10 @@ export type CheckInResponse = {
 export type CurrentMeetingState = {
   meeting:          Meeting;
   isToday:          boolean;   // meeting_date is today in Europe/Paris
-  canCheckIn:       boolean;   // isToday && is_active && !alreadyCheckedIn
+  canCheckIn:       boolean;   // isToday && is_active && window open && !alreadyCheckedIn
   alreadyCheckedIn: boolean;   // meeting_id is "Attended" in /attendance/me
+  /** Where "now" sits relative to the check-in window (starts_at / ends_at) */
+  window:           'before' | 'open' | 'closed';
 };
 
 /** Which step of the submit flow is running. */
@@ -91,7 +91,7 @@ export type SubmitPhase = 'idle' | 'locating' | 'submitting';
 // ── Errors and feedback ──────────────────────────────────────────────────────
 
 export type AttendanceErrorKind =
-  | 'BAD_REQUEST'    // 400: closed, wrong code, too far, weak accuracy...
+  | 'BAD_REQUEST'    // 400: closed, too far, weak accuracy...
   | 'UNAUTHORIZED'   // 401
   | 'NOT_FOUND'      // 404
   | 'CONFLICT'       // 409: already checked in

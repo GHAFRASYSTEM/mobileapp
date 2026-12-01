@@ -51,7 +51,6 @@ export default function ProfessorLoading() {
     <View style={[styles.root, { backgroundColor: C.background }]}>
       <StatusBar
         barStyle={isDark ? 'light-content' : 'dark-content'}
-        backgroundColor={C.background}
       />
 
       <Animated.View style={[styles.iconWrap, { backgroundColor: C.primarySubtle, transform: [{ rotate }] }]}>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, TextInput, StyleSheet } from 'react-native';
+import type { TextInputInstance } from 'react-native';
 import { useColors } from '@/constants/Colors';
 
 interface Props {
@@ -8,7 +9,7 @@ interface Props {
   onBlur: () => void;
   onSubmitEditing: () => void;
   error?: string | null;
-  inputRef?: React.RefObject<TextInput>;
+  inputRef?: React.Ref<TextInputInstance>;
 }
 
 export function EmailInput({ value, onChangeText, onBlur, onSubmitEditing, error, inputRef }: Props) {

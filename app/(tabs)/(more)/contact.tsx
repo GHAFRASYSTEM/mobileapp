@@ -7,6 +7,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors }         from '@/constants/Colors';
 import ScreenHeader          from '@/components/Headers/ScreenHeader';
+import EmojiIcon, { stripEmoji } from '@/components/ui/EmojiIcon';
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 
@@ -86,7 +87,7 @@ function ContactCard({
       >
         {/* Icon circle */}
         <View style={[styles.iconCircle, { backgroundColor: accent }]}>
-          <Text style={styles.iconText}>{icon}</Text>
+          <EmojiIcon emoji={icon} size={20} color="#FFFFFF" />
         </View>
 
         {/* Text */}
@@ -112,7 +113,7 @@ export default function ContactScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: C.background }]}>
-      <StatusBar barStyle="light-content" backgroundColor={C.header} />
+      <StatusBar barStyle="light-content" />
 
       <ScreenHeader
         variant="page"

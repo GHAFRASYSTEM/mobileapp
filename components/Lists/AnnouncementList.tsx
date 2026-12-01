@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import { useColors } from '@/constants/Colors';
 import type { Announcement } from '@/hooks/useAnnouncements';
 import AnnouncementCard from '../Cards/AnnouncementCard';
+import { Ionicons } from '@expo/vector-icons';
 
 type Props = {
   data:    Announcement[];
@@ -24,14 +25,14 @@ export default function AnnouncementList({ data, loading, error }: Props) {
 
   if (error) return (
     <View style={styles.centered}>
-      <Text style={styles.emoji}>⚠️</Text>
+      <Ionicons name="alert-circle-outline" size={36} color={C.textDanger} />
       <Text style={[styles.msg, { color: C.textDanger }]}>{error}</Text>
     </View>
   );
 
   if (!data.length) return (
     <View style={styles.centered}>
-      <Text style={styles.emoji}>📭</Text>
+      <Ionicons name="mail-open-outline" size={36} color={C.textMuted} />
       <Text style={[styles.msg, { color: C.textMuted }]}>No announcements yet</Text>
     </View>
   );

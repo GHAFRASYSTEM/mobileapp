@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Animated, Easing, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Audio } from 'expo-av';
+import { playUri } from '@/utils/audio';
 import * as LegacyFS from 'expo-file-system/legacy';
 import { useColors } from '@/constants/Colors';
 import type { VocabQuizQuestion } from '@/hooks/useFrenchAI/types';
@@ -67,14 +67,8 @@ export default function VocabQuizCard({ question, onAnswered }: VocabQuizCardPro
       await LegacyFS.writeAsStringAsync(fileUri, question.audioBase64, {
         encoding: LegacyFS.EncodingType.Base64,
       });
-      const { sound } = await Audio.Sound.createAsync({ uri: fileUri });
-      sound.setOnPlaybackStatusUpdate(status => {
-        if ('didJustFinish' in status && status.didJustFinish) {
-          setPlaying(false);
-          sound.unloadAsync();
-        }
-      });
-      await sound.playAsync();
+      await playUri(fileUri).finished;
+      setPlaying(false);
     } catch (e) {
       console.error('Vocab quiz audio playback error:', e);
       setPlaying(false);

@@ -1,306 +1,117 @@
-// ─────────────────────────────────────────────
-//  Tour.tsx  –  Tour & Explore main screen
-// ─────────────────────────────────────────────
-import { useColors } from "@/constants/Colors";
-import React, { useMemo, useState } from "react";
-import {
-  FlatList,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from "react-native";
+// Tour & explore: wonder places in Ghana and France.
+import React, { useMemo, useState } from 'react';
+import { FlatList, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useColors } from '@/constants/Colors';
+import ScreenHeader from '@/components/Headers/ScreenHeader';
+import PlaceCard from '@/components/Cards/PlaceCard';
+import PlaceModal from '@/components/modals/PlaceModal';
+import { ALL_PLACES, FILTER_PILLS, type FilterTag, type PlaceItem } from '@/assets/data/tourData/tourData';
+import { GHANA_PLACES } from '@/assets/data/tourData/ghanaPlaces';
+import { FRANCE_PLACES } from '@/assets/data/tourData/francePlaces';
 
-import PlaceCard from "@/components/Cards/PlaceCard";
-import ScreenHeader from "@/components/Headers/ScreenHeader";
-import PlaceModal from "@/components/modals/PlaceModal";
-import CountrySection from "@/components/Sections/CountrySection";
+const FEATURED = ['cape-coast', 'eiffel-tower', 'kakum', 'mont-saint-michel', 'nzulezo', 'pont-du-gard', 'wli-falls', 'louvre'];
 
-import {
-  ALL_PLACES,
-  FILTER_PILLS,
-  type FilterTag,
-  type PlaceItem,
-} from "@/assets/data/tourData/tourData";
-
-import { GHANA_PLACES } from "@/assets/data/tourData/ghanaPlaces";
-import { FRANCE_PLACES } from "@/assets/data/tourData/francePlaces";
-
-// ── Filter logic ──────────────────────────────
-function applyFilter(
-  places: PlaceItem[],
-  filter: FilterTag,
-  query: string
-): PlaceItem[] {
-  let filtered = [...places];
-
-  // Country & Category filters
-  if (filter === "ghana") {
-    filtered = filtered.filter((p) => p.country === "ghana");
-  }
-  if (filter === "france") {
-    filtered = filtered.filter((p) => p.country === "france");
-  }
-  if (filter === "culture") {
-    filtered = filtered.filter((p) =>
-      ["Culture", "History", "Landmark"].includes(p.type)
-    );
-  }
-  if (filter === "nature") {
-    filtered = filtered.filter((p) =>
-      ["Nature", "Wildlife"].includes(p.type)
-    );
-  }
-  if (filter === "food") {
-    filtered = filtered.filter((p) => p.type === "Food");
-  }
-
-  // Search query
-  if (query.trim()) {
-    const q = query.toLowerCase().trim();
-    filtered = filtered.filter(
-      (p) =>
-        p.name.toLowerCase().includes(q) ||
-        p.location.toLowerCase().includes(q) ||
-        p.type.toLowerCase().includes(q) ||
-        p.desc.toLowerCase().includes(q)
-    );
-  }
-
-  return filtered;
+function matches(p: PlaceItem, filter: FilterTag, q: string) {
+  if (filter === 'ghana' && p.country !== 'ghana') return false;
+  if (filter === 'france' && p.country !== 'france') return false;
+  if (filter === 'culture' && !['Culture', 'History', 'Landmark'].includes(p.type)) return false;
+  if (filter === 'nature' && !['Nature', 'Wildlife'].includes(p.type)) return false;
+  if (!q) return true;
+  return [p.name, p.location, p.type, p.desc].some(s => s.toLowerCase().includes(q));
 }
 
-// ─────────────────────────────────────────────
 export default function Tour() {
   const C = useColors();
-
-  const [activeFilter, setActiveFilter] = useState<FilterTag>("all");
-  const [query, setQuery] = useState("");
+  const insets = useSafeAreaInsets();
+  const [filter, setFilter] = useState<FilterTag>('all');
+  const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const selectedPlace = selectedId ? ALL_PLACES[selectedId] ?? null : null;
+  const q = query.toLowerCase().trim();
+  const ghana = useMemo(() => GHANA_PLACES.filter(p => matches(p, filter, q)), [filter, q]);
+  const france = useMemo(() => FRANCE_PLACES.filter(p => matches(p, filter, q)), [filter, q]);
+  const featured = FEATURED.map(id => ALL_PLACES[id]).filter(Boolean);
+  const showFeatured = filter === 'all' && !q;
 
-  // Filtered lists
-  const ghanaPlaces = useMemo(
-    () => applyFilter(GHANA_PLACES, activeFilter, query),
-    [activeFilter, query]
-  );
-
-  const francePlaces = useMemo(
-    () => applyFilter(FRANCE_PLACES, activeFilter, query),
-    [activeFilter, query]
-  );
-
-  // Control section visibility
-  const showGhana = activeFilter !== "france" && activeFilter !== "food";
-  const showFrance = activeFilter !== "ghana" && activeFilter !== "food";
-
-  // Pill styling
-  const getPillStyle = (id: FilterTag) => {
-    const isActive = id === activeFilter;
-
-    if (!isActive) {
-      return { bg: C.surface, text: C.textSecondary, border: C.border };
-    }
-    if (id === "ghana") {
-      return { bg: "#E67E22", text: "#fff", border: "#E67E22" }; // Ghana orange
-    }
-    if (id === "france") {
-      return { bg: "#2980B9", text: "#fff", border: "#2980B9" }; // France blue
-    }
-    return { bg: C.primary, text: "#fff", border: C.primary };
-  };
+  const sections = [
+    { key: 'ghana', title: 'Ghana', sub: 'Castles, rainforests, waterfalls and wildlife', items: ghana, color: '#006B3F' },
+    { key: 'france', title: 'France', sub: 'Monuments, villages, coastlines and the Alps', items: france, color: '#002395' },
+  ].filter(s => s.items.length);
 
   return (
     <View style={[styles.root, { backgroundColor: C.background }]}>
-      {/* Header */}
-      <ScreenHeader
-        variant="page"
-        icon="airplane"
-        subtitle="Travel across France and Ghana, experience local culture, and uncover amazing places"
-        title="Tour & Explore"
-      />
+      <ScreenHeader title="Explore Ghana & France" />
 
-      <ScrollView showsVerticalScrollIndicator={false} bounces>
-        {/* Search Bar */}
-        <View style={styles.searchWrap}>
-          <View
-            style={[
-              styles.searchBox,
-              { backgroundColor: C.surface, borderColor: C.border },
-            ]}
-          >
-            <Text style={styles.searchIcon}>🔍</Text>
-            <TextInput
-              style={[styles.searchInput, { color: C.textPrimary }]}
-              placeholder="Search places, locations..."
-              placeholderTextColor={C.textMuted}
-              value={query}
-              onChangeText={setQuery}
-              returnKeyType="search"
-            />
-            {query.length > 0 && (
-              <TouchableOpacity onPress={() => setQuery("")}>
-                <Text style={{ color: C.textMuted, fontSize: 18 }}>✕</Text>
-              </TouchableOpacity>
-            )}
-          </View>
+      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 110 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+        <View style={[styles.search, { backgroundColor: C.surface, borderColor: C.border }]}>
+          <Ionicons name="search" size={16} color={C.textMuted} />
+          <TextInput value={query} onChangeText={setQuery} placeholder="Search places, cities, regions…" placeholderTextColor={C.textMuted}
+            style={[styles.input, { color: C.textPrimary }]} returnKeyType="search" />
+          {query.length > 0 && <TouchableOpacity onPress={() => setQuery('')}><Ionicons name="close-circle" size={18} color={C.textMuted} /></TouchableOpacity>}
         </View>
 
-        {/* Filter Pills */}
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.pillsRow}
-        >
-          {FILTER_PILLS.map((pill) => {
-            const ps = getPillStyle(pill.id);
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.pills}>
+          {FILTER_PILLS.map(p => {
+            const active = p.id === filter;
+            const bg = active ? (p.id === 'ghana' ? '#006B3F' : p.id === 'france' ? '#002395' : C.primary) : C.surface;
             return (
-              <TouchableOpacity
-                key={pill.id}
-                style={[
-                  styles.pill,
-                  { backgroundColor: ps.bg, borderColor: ps.border },
-                ]}
-                onPress={() => setActiveFilter(pill.id)}
-                activeOpacity={0.8}
-              >
-                <Text style={[styles.pillText, { color: ps.text }]}>
-                  {pill.label}
-                </Text>
+              <TouchableOpacity key={p.id} onPress={() => setFilter(p.id)} style={[styles.pill, { backgroundColor: bg, borderColor: active ? bg : C.border }]}>
+                <Ionicons name={p.icon as any} size={14} color={active ? '#fff' : C.textSecondary} />
+                <Text style={[styles.pillText, { color: active ? '#fff' : C.textPrimary }]}>{p.label}</Text>
               </TouchableOpacity>
             );
           })}
         </ScrollView>
 
-        {/* Ghana Section */}
-        {showGhana && (
-          <>
-            <CountrySection country="ghana" placeCount={ghanaPlaces.length} />
-
-            {ghanaPlaces.length > 0 ? (
-              <FlatList
-                data={ghanaPlaces}
-                horizontal
-                keyExtractor={(item) => item.id}
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.cardsRow}
-                renderItem={({ item }) => (
-                  <PlaceCard item={item} onPress={setSelectedId} />
-                )}
-              />
-            ) : (
-              <Text style={[styles.emptyMsg, { color: C.textMuted }]}>
-                No Ghana destinations match your search.
-              </Text>
-            )}
-
-            <View style={[styles.divider, { backgroundColor: C.border }]} />
-          </>
+        {showFeatured && (
+          <View style={{ gap: 10, marginBottom: 8 }}>
+            <Text style={[styles.h2, { color: C.textPrimary }]}>Must-see</Text>
+            <FlatList horizontal data={featured} keyExtractor={p => p.id} showsHorizontalScrollIndicator={false}
+              contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }} snapToInterval={262} decelerationRate="fast"
+              renderItem={({ item }) => <PlaceCard item={item} onPress={setSelectedId} variant="featured" />} />
+          </View>
         )}
 
-        {/* France Section */}
-        {showFrance && (
-          <>
-            <CountrySection country="france" placeCount={francePlaces.length} />
+        {sections.map(s => (
+          <View key={s.key} style={{ marginTop: 18, gap: 12 }}>
+            <View style={styles.sectionHead}>
+              <View style={[styles.sectionBar, { backgroundColor: s.color }]} />
+              <View style={{ flex: 1 }}>
+                <Text style={[styles.h2, { color: C.textPrimary, paddingHorizontal: 0 }]}>{s.title}</Text>
+                <Text style={{ color: C.textMuted, fontSize: 12.5 }}>{s.sub}</Text>
+              </View>
+              <Text style={{ color: C.textMuted, fontSize: 12, fontWeight: '700' }}>{s.items.length} places</Text>
+            </View>
+            <View style={{ paddingHorizontal: 16, gap: 14 }}>
+              {s.items.map(p => <PlaceCard key={p.id} item={p} onPress={setSelectedId} />)}
+            </View>
+          </View>
+        ))}
 
-            {francePlaces.length > 0 ? (
-              <FlatList
-                data={francePlaces}
-                horizontal
-                keyExtractor={(item) => item.id}
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.cardsRow}
-                renderItem={({ item }) => (
-                  <PlaceCard item={item} onPress={setSelectedId} />
-                )}
-              />
-            ) : (
-              <Text style={[styles.emptyMsg, { color: C.textMuted }]}>
-                No French destinations match your search.
-              </Text>
-            )}
-          </>
+        {!sections.length && (
+          <View style={styles.empty}>
+            <Ionicons name="map-outline" size={40} color={C.textMuted} />
+            <Text style={{ color: C.textMuted, textAlign: 'center' }}>No places match your search.</Text>
+          </View>
         )}
-
-        {/* Bottom spacing */}
-        <View style={{ height: 60 }} />
       </ScrollView>
 
-      {/* Place Detail Modal */}
-      <PlaceModal
-        place={selectedPlace}
-        visible={!!selectedId}
-        onClose={() => setSelectedId(null)}
-      />
+      <PlaceModal place={selectedId ? ALL_PLACES[selectedId] ?? null : null} visible={!!selectedId} onClose={() => setSelectedId(null)} />
     </View>
   );
 }
 
-// ─────────────────────────────────────────────
 const styles = StyleSheet.create({
-  root: { flex: 1 },
-
-  searchWrap: {
-    paddingHorizontal: 20,
-    paddingTop: 16,
-    paddingBottom: 8,
-  },
-  searchBox: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    borderWidth: 1.5,
-    borderRadius: 14,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 3,
-  },
-  searchIcon: { fontSize: 18 },
-  searchInput: {
-    flex: 1,
-    fontFamily: "DMSans-Regular",
-    fontSize: 15,
-  },
-
-  pillsRow: {
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    gap: 10,
-  },
-  pill: {
-    paddingHorizontal: 16,
-    paddingVertical: 7,
-    borderRadius: 20,
-    borderWidth: 1.5,
-  },
-  pillText: {
-    fontSize: 13.5,
-    fontWeight: "600",
-  },
-
-  cardsRow: {
-    paddingHorizontal: 20,
-    paddingBottom: 20,
-    gap: 16,
-  },
-
-  emptyMsg: {
-    paddingHorizontal: 20,
-    paddingVertical: 20,
-    fontSize: 14,
-    fontStyle: "italic",
-  },
-
-  divider: {
-    height: 1,
-    marginHorizontal: 20,
-    marginVertical: 12,
-  },
+  root:        { flex: 1 },
+  search:      { flexDirection: 'row', alignItems: 'center', gap: 8, margin: 16, marginBottom: 10, borderWidth: 1, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 11 },
+  input:       { flex: 1, fontSize: 14.5, paddingVertical: 0 },
+  pills:       { paddingHorizontal: 16, gap: 8, paddingBottom: 14 },
+  pill:        { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 18, paddingHorizontal: 13, paddingVertical: 8 },
+  pillText:    { fontSize: 13, fontWeight: '600' },
+  h2:          { fontSize: 18, fontWeight: '900', paddingHorizontal: 16, letterSpacing: -0.3 },
+  sectionHead: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16 },
+  sectionBar:  { width: 4, height: 34, borderRadius: 2 },
+  empty:       { alignItems: 'center', gap: 10, marginTop: 60, paddingHorizontal: 32 },
 });

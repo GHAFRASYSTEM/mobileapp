@@ -7,13 +7,14 @@ import {
   TextInputProps,
   useColorScheme,
 } from 'react-native';
+import type { TextInputInstance } from 'react-native';
 
 type Props = TextInputProps & {
   label: string;
   required?: boolean;
 };
 
-export const Input = forwardRef<TextInput, Props>(
+export const Input = forwardRef<TextInputInstance, Props>(
   ({ label, required, style, ...props }, ref) => {
     const scheme = useColorScheme();
     const isDark = scheme === 'dark';

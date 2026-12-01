@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 import { useColors } from '@/constants/Colors'
 import type { Tab } from '../Tabs/JobTabs'
+import { Ionicons } from '@expo/vector-icons';
 
 interface EmptyStateProps {
   activeTab: Tab
@@ -22,7 +23,7 @@ const JobEmptyState = ({ activeTab, search }: EmptyStateProps) => {
 
   return (
     <View style={[styles.card, { backgroundColor: C.surface, borderColor: C.border }]}>
-      <Text style={styles.illustration}>{query ? '🔍' : '📭'}</Text>
+      <Ionicons name={query ? 'search-outline' : 'file-tray-outline'} size={44} color={C.textMuted} style={{ marginBottom: 8 }} />
       <Text style={[styles.title, { color: C.textPrimary }]}>
         {query ? 'No Matches Found' : `No ${label.title} Available`}
       </Text>

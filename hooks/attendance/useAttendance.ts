@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
-import { Keyboard } from 'react-native';
+import { AppState, DeviceEventEmitter, Keyboard } from 'react-native';
+import { NOTIFICATION_EVENT } from '@/context/NotificationContext';
 import { attendanceApi, toAttendanceError, AttendanceError } from '@/services/attendanceApi';
 import { getCurrentLocation, type LocationFailureReason } from '@/utils/getCurrentLocation';
 import { parisDateString, parisYear } from '@/utils/attendanceDate';
@@ -11,20 +12,14 @@ import type {
   AttendanceFeedback,
 } from '@/types/attendance';
 
-// Check-in happens in the app (members only): the member types the code
+// Check-in happens in the app (members only): the phone sends its location
 // announced in the room, and the phone's location is sent with it.
-// Never log the code, the coordinates or tokens.
+// Never log the coordinates or tokens.
 
 /** The server rejects anything worse than this (metres). */
 const MAX_ACCURACY_M = 100;
 
 // ── Feedback copy ────────────────────────────────────────────────────────────
-
-const EMPTY_CODE: AttendanceFeedback = {
-  tone: 'warning',
-  title: 'Enter the check-in code',
-  message: 'Type the code announced in the room, then submit.',
-};
 
 const LOCATION_FEEDBACK: Record<LocationFailureReason, AttendanceFeedback> = {
   services_off: {
@@ -63,7 +58,7 @@ const WEAK_ACCURACY: AttendanceFeedback = {
 function submitErrorFeedback(e: AttendanceError): AttendanceFeedback {
   switch (e.kind) {
     case 'BAD_REQUEST':
-      // Closed, wrong code, too far and weak accuracy all share 400. Only
+      // Closed, too far and weak accuracy all share 400. Only
       // known check-in messages arrive here (toCheckInError filters the rest).
       return {
         tone: 'error',
@@ -92,7 +87,7 @@ function submitErrorFeedback(e: AttendanceError): AttendanceFeedback {
       return {
         tone: 'error',
         title: "Couldn't submit",
-        message: 'Something in your check-in was not valid. Check the code and try again.',
+        message: 'Something in your check-in was not valid. Please try again.',
       };
     case 'NETWORK':
       return {
@@ -164,7 +159,6 @@ export function useAttendance() {
   const [historyError, setHistoryError] = useState<AttendanceFeedback | null>(null);
   const [today,        setToday]        = useState(() => parisDateString());
 
-  const [code,     setCode]     = useState('');
   const [phase,    setPhase]    = useState<SubmitPhase>('idle');
   const [feedback, setFeedback] = useState<AttendanceFeedback | null>(null);
 
@@ -217,29 +211,51 @@ export function useAttendance() {
 
   useEffect(() => { sync('initial'); }, [sync]);
 
+  // Ticks so the check-in window opens/closes on screen without a refresh
+  const [now, setNow] = useState(() => Date.now());
+
   const current: CurrentMeetingState | null = useMemo(() => {
     if (!meetings) return null;
     const meeting = pickCurrentMeeting(meetings, today);
     if (!meeting) return null;
     const isToday          = meeting.meeting_date === today;
     const alreadyCheckedIn = isAttended(history, meeting.id);
+    const window: CurrentMeetingState['window'] =
+      meeting.starts_at && now < Date.parse(meeting.starts_at) ? 'before'
+      : meeting.ends_at && now > Date.parse(meeting.ends_at)   ? 'closed'
+      : 'open';
     return {
       meeting,
       isToday,
       alreadyCheckedIn,
-      canCheckIn: isToday && meeting.is_active && !alreadyCheckedIn,
+      window,
+      canCheckIn: isToday && meeting.is_active && window === 'open' && !alreadyCheckedIn,
     };
-  }, [meetings, history, today]);
+  }, [meetings, history, today, now]);
+
+  // On meeting day, poll quietly so the screen notices when the organisers
+  // open check-in (and the window clock keeps moving)
+  const pollWanted = !!current?.isToday && !current.alreadyCheckedIn;
+  useEffect(() => {
+    if (!pollWanted) return;
+    const tick = setInterval(() => setNow(Date.now()), 15_000);
+    const poll = setInterval(() => { if (!submitLock.current) sync('quiet'); }, 30_000);
+    return () => { clearInterval(tick); clearInterval(poll); };
+  }, [pollWanted, sync]);
+
+  // Refresh right away when an attendance/meeting push arrives, or the app returns
+  useEffect(() => {
+    const push = DeviceEventEmitter.addListener(NOTIFICATION_EVENT, (data: Record<string, string>) => {
+      if (data?.category === 'attendance' || data?.category === 'meetings') sync('quiet');
+    });
+    const app = AppState.addEventListener('change', s => { if (s === 'active') { setNow(Date.now()); sync('quiet'); } });
+    return () => { push.remove(); app.remove(); };
+  }, [sync]);
 
   const submit = useCallback(async () => {
     if (submitLock.current) return;           // block double taps
     if (!current || !current.canCheckIn) return;
 
-    const trimmed = code.trim();              // server is case-insensitive
-    if (!trimmed) {
-      setFeedback(EMPTY_CODE);
-      return;
-    }
 
     submitLock.current = true;
     Keyboard.dismiss();
@@ -262,14 +278,12 @@ export function useAttendance() {
       setPhase('submitting');
       await attendanceApi.checkIn({
         meeting_id:    current.meeting.id,
-        check_in_code: trimmed,
         latitude:      loc.coords.latitude,
         longitude:     loc.coords.longitude,
         accuracy:      loc.coords.accuracy,
       });
       if (!mounted.current) return;
 
-      setCode('');
       setFeedback({
         tone: 'success',
         title: 'Attendance recorded',
@@ -282,14 +296,13 @@ export function useAttendance() {
       if (!mounted.current) return;
       setFeedback(submitErrorFeedback(e));
       if (e.kind === 'CONFLICT' || e.kind === 'NOT_FOUND') {
-        if (e.kind === 'CONFLICT') setCode('');
         await sync('quiet');
       }
     } finally {
       submitLock.current = false;
       if (mounted.current) setPhase('idle');
     }
-  }, [current, code, sync]);
+  }, [current, sync]);
 
   return {
     year,
@@ -299,8 +312,6 @@ export function useAttendance() {
     refreshing,
     meetingError,
     historyError,
-    code,
-    setCode,
     phase,
     feedback,
     submit,

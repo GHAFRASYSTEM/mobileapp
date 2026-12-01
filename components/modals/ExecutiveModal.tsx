@@ -13,6 +13,7 @@ import {
 import type { Executive } from '@/assets/data/executivesData';
 import type { useColors } from '@/constants/Colors';
 import { getExecutiveAccent } from '@/utils/executiveAccent';
+import { Ionicons } from '@expo/vector-icons';
 
 type Props = {
   executive: Executive | null;
@@ -90,7 +91,7 @@ export default function ExecutiveModal({ executive, visible, onClose, C }: Props
           {/* Close pill */}
           <Pressable style={styles.closeBtn} onPress={onClose} hitSlop={14}>
             <View style={[styles.closePill, { backgroundColor: `${textOnAccent}30` }]}>
-              <Text style={[styles.closeTxt, { color: textOnAccent }]}>✕  Close</Text>
+              <Text style={[styles.closeTxt, { color: textOnAccent }]}><Ionicons name="close" size={14} />  Close</Text>
             </View>
           </Pressable>
 
@@ -146,7 +147,7 @@ export default function ExecutiveModal({ executive, visible, onClose, C }: Props
               {executive.phone && (
                 <View style={styles.bullet}>
                   <View style={[styles.bulletBadge, { backgroundColor: accent + '22' }]}>
-                    <Text style={[styles.bulletNum, { color: accent }]}>☎</Text>
+                    <Ionicons name="call-outline" size={14} color={accent} style={styles.bulletNum} />
                   </View>
                   <Text
                     style={[styles.bulletTxt, { color: C.textPrimary }]}
@@ -165,7 +166,7 @@ export default function ExecutiveModal({ executive, visible, onClose, C }: Props
               <SectionHeading label="Tenure" C={C} accent={accent} />
               <View style={styles.bullet}>
                 <View style={[styles.bulletBadge, { backgroundColor: accent + '22' }]}>
-                  <Text style={[styles.bulletNum, { color: accent }]}>★</Text>
+                  <Ionicons name="star" size={13} color={accent} style={styles.bulletNum} />
                 </View>
                 <Text style={[styles.bulletTxt, { color: C.textPrimary }]}>
                   Member since {executive.since} · GHAFRA
@@ -195,7 +196,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   heroPattern: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     flexDirection: 'row',
   },
   diagonal: {

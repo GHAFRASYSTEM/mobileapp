@@ -1,6 +1,22 @@
 import { supabase } from "@/constants/supabase";
+import Constants from "expo-constants";
+import { fileForUpload } from "@/utils/uploadFile";
 
-const BASE_URL = process.env.EXPO_PUBLIC_API_URL ? process.env.EXPO_PUBLIC_API_URL : 'https://backend-016i.onrender.com';
+const PRODUCTION_API = 'https://backend-016i.onrender.com';
+const LOCAL_API_PORT = 3000;   // backend/.env PORT
+
+// Dev (expo start): the local backend on the same machine as Metro, reached
+// via the computer's LAN IP so real phones work too. Release builds: Render.
+// EXPO_PUBLIC_API_URL overrides both.
+function resolveBaseUrl(): string {
+  if (process.env.EXPO_PUBLIC_API_URL) return process.env.EXPO_PUBLIC_API_URL;
+  if (!__DEV__) return PRODUCTION_API;
+  const host = Constants.expoConfig?.hostUri?.split(':')[0];
+  return host ? `http://${host}:${LOCAL_API_PORT}` : `http://localhost:${LOCAL_API_PORT}`;
+}
+
+export const BASE_URL = resolveBaseUrl();
+console.log('[API] base URL:', BASE_URL);
 
 if (!BASE_URL) {
   throw new Error(
@@ -141,11 +157,7 @@ export const api = {
     transcribe: async (audioUri: string): Promise<{ text: string }> => {
       const token = await getToken();
       const formData = new FormData();
-      formData.append("audio", {
-        uri: audioUri,
-        name: "recording.m4a",
-        type: "audio/m4a",
-      } as any);
+      formData.append("audio", fileForUpload(audioUri), "recording.m4a");
       console.log(`[API] → POST /interview/transcribe`);
       const res = await fetch(`${BASE_URL}/interview/transcribe`, {
         method: "POST",

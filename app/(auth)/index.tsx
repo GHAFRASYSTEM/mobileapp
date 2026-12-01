@@ -9,6 +9,7 @@ import { useRouter }         from 'expo-router';
 import { useColors }         from '@/constants/Colors';
 import HeroBanner            from '@/components/Banners/HeroBanner';
 import { useEntrance }       from '@/hooks/animation/useEntrance';
+import EmojiIcon, { stripEmoji } from '@/components/ui/EmojiIcon';
 
 
 const BENEFITS = [
@@ -48,7 +49,7 @@ export default function WelcomeScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: C.background }]}>
-      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+      <StatusBar barStyle="light-content" />
             <HeroBanner
               opacity={anim.opacity1}
               translateY={anim.translate1}
@@ -72,7 +73,7 @@ export default function WelcomeScreen() {
                 key={i}
                 style={[styles.card, { backgroundColor: C.surface ?? '#1c1c1e' }]}
               >
-                <Text style={styles.emoji}>{b.emoji}</Text>
+                <EmojiIcon emoji={b.emoji} size={26} color={C.primary} style={{ width: 34 }} />
                 <View style={styles.cardText}>
                   <Text style={[styles.cardTitle, { color: C.textPrimary ?? '#fff' }]}>{b.title}</Text>
                   <Text style={[styles.cardBody,  { color: C.textMuted ?? '#999' }]}>{b.body}</Text>

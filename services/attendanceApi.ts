@@ -34,10 +34,8 @@ const MOCK_NO_MEETINGS        = false as boolean;
 const MOCK_EMPTY_HISTORY      = false as boolean;
 /** Force loading (meetings + history) to fail. */
 const MOCK_LOAD_FAIL          = null  as MockFailure | null;
-/** Force check-in to fail. null = server rules decide (code, accuracy...). */
+/** Force check-in to fail. null = server rules decide (window, distance, accuracy). */
 const MOCK_CHECKIN_FAIL       = null  as MockFailure | null;
-/** The code "announced in the room" for the mock meeting (case-insensitive). */
-const MOCK_CODE               = 'K7QX3M';
 const MOCK_DELAY_MS           = 700;
 
 type MockFailure =
@@ -46,7 +44,6 @@ type MockFailure =
   | 'not_today'       // 400 Check-in is only open on the day of the meeting
   | 'not_started'     // 400 Check-in has not opened yet (before starts_at)
   | 'ended'           // 400 Check-in has closed (after ends_at)
-  | 'wrong_code'      // 400 Invalid check-in code
   | 'weak_accuracy'   // 400 Your location is not precise enough
   | 'too_far'         // 400 You are <n> m from the meeting...
   | 'unknown_400'     // 400 with a message we don't recognise -> generic
@@ -121,7 +118,6 @@ const KNOWN_CHECK_IN_PREFIXES = [
   'check-in is only open on the day of the meeting',
   'check-in has not opened yet',
   'check-in has closed',
-  'invalid check-in code',
   'your location is not precise enough',
 ];
 // "You are 340 m from the meeting. Check-in requires being within 100 m"
@@ -268,7 +264,6 @@ function throwMockFailure(f: MockFailure): never {
     case 'not_today':     throw bad('Check-in is only open on the day of the meeting');
     case 'not_started':   throw bad('Check-in has not opened yet');
     case 'ended':         throw bad('Check-in has closed');
-    case 'wrong_code':    throw bad('Invalid check-in code');
     case 'weak_accuracy': throw bad('Your location is not precise enough');
     case 'too_far':       throw bad('You are 340 m from the meeting. Check-in requires being within 100 m');
     case 'unknown_400':   throw bad('Request failed: 400');
@@ -338,7 +333,6 @@ async function mockCheckIn(body: CheckInRequest): Promise<CheckInResponse> {
   if (meeting.meeting_date !== parisDateString())                    throwMockFailure('not_today');
   if (meeting.starts_at && now < Date.parse(meeting.starts_at))      throwMockFailure('not_started');
   if (meeting.ends_at && now > Date.parse(meeting.ends_at))          throwMockFailure('ended');
-  if (body.check_in_code.trim().toUpperCase() !== MOCK_CODE)         throwMockFailure('wrong_code');
   if (body.accuracy > 100)                                           throwMockFailure('weak_accuracy');
   if (mockCheckedIn)                                                 throwMockFailure('conflict');
 

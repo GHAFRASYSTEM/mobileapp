@@ -4,9 +4,23 @@ import {
   ScrollView, Switch, Linking, Platform,
 } from 'react-native';
 import { useColors } from '@/constants/Colors';
-import { IconSymbol } from '@/components/ui/icon-symbol';
 import AppHeader from '@/components/Headers/AppHeader';
 import { useNotifications } from '@/context/NotificationContext';
+import { Ionicons } from '@expo/vector-icons';
+import { api } from '@/services/api';
+
+type PrefKey = 'meetings' | 'attendance' | 'dues' | 'announcements' | 'french_practice' | 'opportunities' | 'general' | 'email_enabled';
+
+const CATEGORY_ROWS: { key: PrefKey; label: string; sub: string; icon: React.ComponentProps<typeof Ionicons>['name'] }[] = [
+  { key: 'meetings',        label: 'Meeting countdown',      sub: 'Daily reminders the week before, and on the day', icon: 'calendar-outline' },
+  { key: 'attendance',      label: 'Attendance',             sub: 'When check-in opens, and if you forget to sign',  icon: 'location-outline' },
+  { key: 'dues',            label: 'Dues reminders',         sub: 'The last 3 days of the month, if unpaid',         icon: 'card-outline' },
+  { key: 'announcements',   label: 'News & updates',         sub: 'New GHAFRA announcements',                        icon: 'megaphone-outline' },
+  { key: 'french_practice', label: 'Daily French practice',  sub: 'An evening nudge if you haven’t practised',       icon: 'chatbubbles-outline' },
+  { key: 'opportunities',   label: 'Jobs & internships',     sub: 'New opportunities posted',                        icon: 'briefcase-outline' },
+  { key: 'general',         label: 'Messages from GHAFRA',   sub: 'Other messages from the executives',              icon: 'notifications-outline' },
+  { key: 'email_enabled',   label: 'Also send by email',     sub: 'Important notices to your inbox too',             icon: 'mail-outline' },
+];
 
 export default function PreferenceScreen() {
   const C = useColors();
@@ -16,6 +30,22 @@ export default function PreferenceScreen() {
     requestPermission,
     disableNotifications,
   } = useNotifications();
+
+  const [prefs, setPrefs] = React.useState<Record<PrefKey, boolean> | null>(null);
+
+  React.useEffect(() => {
+    api.get<Record<PrefKey, boolean>>('/notifications/preferences').then(setPrefs).catch(() => {});
+  }, []);
+
+  const updatePref = async (key: PrefKey, value: boolean) => {
+    const prev = prefs;
+    setPrefs(p => (p ? { ...p, [key]: value } : p));
+    try {
+      setPrefs(await api.patch<Record<PrefKey, boolean>>('/notifications/preferences', { [key]: value }));
+    } catch {
+      setPrefs(prev);
+    }
+  };
 
   const handleToggle = async (value: boolean) => {
     if (value) {
@@ -34,7 +64,7 @@ export default function PreferenceScreen() {
       case 'granted':       return 'Active';
       case 'denied':        return 'Blocked — tap to open settings';
       case 'undetermined':  return 'Not enabled';
-      case 'unavailable':   return 'Not available on this device';
+      case 'unavailable':   return 'Could not register this device — try again later';
       case 'loading':       return 'Checking…';
     }
   };
@@ -64,7 +94,7 @@ export default function PreferenceScreen() {
           {/* Main toggle */}
           <View style={styles.row}>
             <View style={[styles.iconWrap, { backgroundColor: C.primarySubtle }]}>
-              <IconSymbol name="bell.fill" size={18} color={C.primary} />
+              <Ionicons name="notifications" size={18} color={C.primary} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={[styles.rowLabel, { color: C.textPrimary }]}>
@@ -90,7 +120,7 @@ export default function PreferenceScreen() {
               <View style={[styles.divider, { backgroundColor: C.border }]} />
               <TouchableOpacity style={styles.row} onPress={() => Linking.openSettings()}>
                 <View style={[styles.iconWrap, { backgroundColor: C.dangerSubtle }]}>
-                  <IconSymbol name="gear" size={18} color={C.danger} />
+                  <Ionicons name="settings-outline" size={18} color={C.danger} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.rowLabel, { color: C.textPrimary }]}>
@@ -100,43 +130,43 @@ export default function PreferenceScreen() {
                     Enable notifications for GHAFRA
                   </Text>
                 </View>
-                <IconSymbol size={15} name="arrow.up.right.square" color={C.textMuted} />
+                <Ionicons size={15} name="open-outline" color={C.textMuted} />
               </TouchableOpacity>
             </>
           )}
         </View>
 
-        {/* What you'll receive */}
-        {isEnabled && (
-          <>
-            <Text style={[styles.sectionLabel, { color: C.textMuted }]}>
-              YOU WILL RECEIVE
-            </Text>
-            <View style={[styles.card, { backgroundColor: C.surface, borderColor: C.border }]}>
-              {[
-                { icon: 'calendar',          label: 'Event reminders'          },
-                { icon: 'megaphone.fill',    label: 'GHAFRA announcements'     },
-                { icon: 'creditcard',        label: 'Dues & payment reminders' },
-                { icon: 'person.2.fill',     label: 'Community activity'       },
-              ].map((item, i, arr) => (
-                <React.Fragment key={item.label}>
-                  <View style={styles.row}>
-                    <View style={[styles.iconWrap, { backgroundColor: C.primarySubtle }]}>
-                      <IconSymbol size={16} name={item.icon} color={C.primary} />
-                    </View>
-                    <Text style={[styles.rowLabel, { color: C.textSecondary }]}>
-                      {item.label}
-                    </Text>
-                    <IconSymbol size={14} name="checkmark.circle.fill" color={C.statusValid} />
-                  </View>
-                  {i < arr.length - 1 && (
-                    <View style={[styles.divider, { backgroundColor: C.border }]} />
-                  )}
-                </React.Fragment>
-              ))}
-            </View>
-          </>
-        )}
+        {/* Per-category switches (saved on the server, apply to push + email) */}
+        <Text style={[styles.sectionLabel, { color: C.textMuted }]}>
+          WHAT TO NOTIFY ME ABOUT
+        </Text>
+        <View style={[styles.card, { backgroundColor: C.surface, borderColor: C.border, opacity: isEnabled ? 1 : 0.6 }]}>
+          {CATEGORY_ROWS.map((item, i, arr) => (
+            <React.Fragment key={item.key}>
+              <View style={styles.row}>
+                <View style={[styles.iconWrap, { backgroundColor: C.primarySubtle }]}>
+                  <Ionicons size={17} name={item.icon} color={C.primary} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.rowLabel, { color: C.textPrimary }]}>{item.label}</Text>
+                  <Text style={[styles.rowSub, { color: C.textMuted }]}>{item.sub}</Text>
+                </View>
+                <Switch
+                  value={prefs ? prefs[item.key] !== false : true}
+                  onValueChange={v => updatePref(item.key, v)}
+                  disabled={!prefs}
+                  trackColor={{ false: C.border, true: C.primary }}
+                  thumbColor="#fff"
+                  ios_backgroundColor={C.border}
+                />
+              </View>
+              {i < arr.length - 1 && <View style={[styles.divider, { backgroundColor: C.border }]} />}
+            </React.Fragment>
+          ))}
+        </View>
+        <Text style={[styles.footnote, { color: C.textMuted }]}>
+          Everything still appears in your in-app notification inbox, even when switched off here.
+        </Text>
 
         <View style={{ height: 60 }} />
       </ScrollView>
@@ -154,4 +184,5 @@ const styles = StyleSheet.create({
   rowLabel:     { fontSize: 14, fontWeight: '600', marginBottom: 1 },
   rowSub:       { fontSize: 12 },
   divider:      { height: 1, marginLeft: 62 },
+  footnote:     { fontSize: 12, marginHorizontal: 6, lineHeight: 17 },
 });

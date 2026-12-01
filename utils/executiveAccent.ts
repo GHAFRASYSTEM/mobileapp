@@ -1,4 +1,4 @@
-// Ghana 🇬🇭 + France 🇫🇷 palette
+// Ghana + France palette
 export const ACCENT_COLORS = [
   '#CE1126', // Red
   '#FCD116', // Yellow

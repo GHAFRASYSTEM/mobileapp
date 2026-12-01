@@ -6,7 +6,7 @@ export default function EnBadge() {
   const C = useColors();
   return (
     <View style={[styles.badge, { backgroundColor: C.goldSubtle }]}>
-      <Text style={[styles.label, { color: C.textWarning }]}>EN ✓</Text>
+      <Text style={[styles.label, { color: C.textWarning }]}>EN</Text>
     </View>
   );
 }

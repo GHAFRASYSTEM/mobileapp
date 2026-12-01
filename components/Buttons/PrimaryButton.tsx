@@ -8,7 +8,7 @@ type Props = {
   onPress: () => void;
   loading?: boolean;
   disabled?: boolean;
-  icon?: string; // optional 👈
+  icon?: string; // optional
 };
 
 export default function PrimaryButton({

@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { useColors }  from '@/constants/Colors';
 import { IconSymbol } from '@/components/ui/icon-symbol';
+import { Ionicons } from '@expo/vector-icons';
 
 type Props = {
   label:    string;
@@ -50,7 +51,7 @@ export function PayButton({ label, onPress, loading, error, disabled }: Props) {
       </TouchableOpacity>
 
       <Text style={[styles.secure, { color: C.textMuted }]}>
-        🔒 Secured by Stripe
+        <Ionicons name="lock-closed" size={11} /> Secured by Stripe
       </Text>
     </View>
   );

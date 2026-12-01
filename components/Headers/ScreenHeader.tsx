@@ -121,7 +121,7 @@ export default function ScreenHeader(props: Props) {
 
   return (
     <>
-      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+      <StatusBar barStyle="light-content" />
 
       <ImageBackground
         source={require('@/assets/images/kente.png')}
@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
 
   // Tint overlay — rgba so the kente pattern bleeds through subtly
   overlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     opacity: 0.82,
   },
 

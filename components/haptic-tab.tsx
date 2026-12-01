@@ -1,14 +1,17 @@
-import { BottomTabBarButtonProps } from '@react-navigation/bottom-tabs';
-import { PlatformPressable } from '@react-navigation/elements';
+import type { ComponentProps, ReactNode } from 'react';
+import { PlatformPressable } from 'expo-router/react-navigation';
 import * as Haptics from 'expo-haptics';
 
-export function HapticTab(props: BottomTabBarButtonProps) {
+// expo-router (SDK 58+) bundles its own React Navigation, so props come from it
+type TabButtonProps = ComponentProps<typeof PlatformPressable>;
+
+export function HapticTab(props: TabButtonProps): ReactNode {
   return (
     <PlatformPressable
       {...props}
       onPressIn={(ev) => {
         if (process.env.EXPO_OS === 'ios') {
-          // Add a soft haptic feedback when pressing down on the tabs.
+          // Soft haptic feedback when pressing down on a tab
           Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
         }
         props.onPressIn?.(ev);

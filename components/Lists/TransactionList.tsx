@@ -7,6 +7,7 @@ import TransactionRow from './TransactionRow';
 import TransactionSectionHeader from '../Headers/SectionHeaders/TransactionSectionHeader';
 import TransactionListHeader from '../Headers/TransactionListHeader';
 import TransactionListSkeleton from '../Loading/TransactionListSkeleton';
+import { Ionicons } from '@expo/vector-icons';
 
 type ListItem =
   | { kind: 'header'; title: string }
@@ -42,7 +43,7 @@ export default function TransactionList({ transactions, loading, error }: Props)
   if (error) {
     return (
       <View style={styles.centered}>
-        <Text style={{ fontSize: 32 }}>⚠️</Text>
+        <Ionicons name="alert-circle-outline" size={34} color={C.textDanger} />
         <Text style={[styles.loadingText, { color: C.textDanger }]}>{error}</Text>
       </View>
     );
@@ -61,7 +62,7 @@ export default function TransactionList({ transactions, loading, error }: Props)
       }
       ListEmptyComponent={
         <View style={styles.centered}>
-          <Text style={{ fontSize: 32 }}>🧾</Text>
+          <Ionicons name="receipt-outline" size={34} color={C.textMuted} />
           <Text style={[styles.loadingText, { color: C.textMuted }]}>No transactions yet</Text>
         </View>
       }

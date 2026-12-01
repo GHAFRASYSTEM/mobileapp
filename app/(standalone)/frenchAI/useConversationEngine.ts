@@ -6,7 +6,7 @@
 // (no message thread, so it's simple enough to inline in its own screen).
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Audio } from 'expo-av';
+import { ensureMicPermission, RecordingPresets, setPlaybackSession, setVoiceChatSession, stopPlayback, useAudioRecorder } from '@/utils/audio';
 
 import { useChat, useTranscribe, useTTS, type Mode, type RoleplayScene } from '@/hooks/useFrenchAI';
 import type { BubbleMessage } from '@/components/French/ConversationBubble';
@@ -36,7 +36,7 @@ export function useConversationEngine(mode: Mode, scene?: RoleplayScene) {
   );
   const [textInput, setTextInput] = useState('');
   const [recording, setRecording] = useState(false);
-  const recordingRef = useRef<Audio.Recording | null>(null);
+  const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
 
   const { send, loading: chatLoading, suggestions, clearSuggestions } = useChat();
   const { transcribe, loading: transcLoading } = useTranscribe();
@@ -49,18 +49,10 @@ export function useConversationEngine(mode: Mode, scene?: RoleplayScene) {
     sceneKeyRef.current = scene.scene;
     setMessages([makeOpenerMessage(scene)]);
     clearSuggestions();
-    speak(scene.aiOpener);
   }, [scene?.scene]);
 
-  // Speak the very first opener/welcome once, on mount only.
-  const spokenInitial = useRef(false);
-  useEffect(() => {
-    if (spokenInitial.current) return;
-    spokenInitial.current = true;
-    const first = messages[0];
-    if (first) speak(first.text);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // Stop any tutor audio when leaving the screen
+  useEffect(() => () => stopPlayback(), []);
 
   const sendText = useCallback(async (text: string) => {
     if (!text.trim()) return;
@@ -78,40 +70,36 @@ export function useConversationEngine(mode: Mode, scene?: RoleplayScene) {
       roleplayScene: mode === 'roleplay' ? scene?.scene : undefined,
     });
 
-    if (reply) {
-      setMessages(prev => [...prev, reply]);
-      if ((mode === 'conversation' || mode === 'roleplay') && reply.text) {
-        speak(reply.text);
-      }
-    }
-  }, [messages, mode, level, scene, send, speak]);
+    // The new assistant bubble auto-plays its own audio
+    if (reply) setMessages(prev => [...prev, reply]);
+  }, [messages, mode, level, scene, send]);
 
   const startRecording = useCallback(async () => {
     try {
-      const { granted } = await Audio.requestPermissionsAsync();
-      if (!granted) return;
-      await Audio.setAudioModeAsync({ allowsRecordingIOS: true, playsInSilentModeIOS: true });
-      const { recording: rec } = await Audio.Recording.createAsync(Audio.RecordingOptionsPresets.HIGH_QUALITY);
-      recordingRef.current = rec;
+      if (!(await ensureMicPermission())) return;
+      stopPlayback();                      // talking over the tutor stops it
+      await setVoiceChatSession();
+      await recorder.prepareToRecordAsync();
+      recorder.record();
       setRecording(true);
     } catch (e) {
       console.error('Start recording error', e);
     }
-  }, []);
+  }, [recorder]);
 
   const stopRecordingAndTranscribe = useCallback(async () => {
     try {
       setRecording(false);
-      await recordingRef.current?.stopAndUnloadAsync();
-      const uri = recordingRef.current?.getURI();
-      recordingRef.current = null;
+      await recorder.stop();
+      const uri = recorder.uri;
+      await setPlaybackSession();
       if (!uri) return;
       const result = await transcribe(uri);
       if (result?.text) sendText(result.text);
     } catch (e) {
       console.error('Stop recording error', e);
     }
-  }, [transcribe, sendText]);
+  }, [transcribe, sendText, recorder]);
 
   return {
     messages, textInput, setTextInput, recording,

@@ -4,6 +4,7 @@ import { useColors } from '@/constants/Colors';
 import { FrenchResource } from '@/types/french.types';
 import LevelBadge from './LevelBadge';
 import EnBadge   from './EnBadge';
+import EmojiIcon, { stripEmoji } from '@/components/ui/EmojiIcon';
 
 interface Props {
   resource: FrenchResource;
@@ -28,7 +29,7 @@ export default function ResourceHero({ resource, topInset, onBack }: Props) {
 
       {/* Emoji icon */}
       <View style={[styles.emojiBox, { backgroundColor: C.primarySubtle }]}>
-        <Text style={styles.emoji}>{resource.emoji}</Text>
+        <EmojiIcon emoji={resource.emoji} size={30} color={C.primary} />
       </View>
 
       {/* Title */}

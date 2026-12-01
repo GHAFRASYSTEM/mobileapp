@@ -15,7 +15,7 @@ import {
   Animated,
   ScrollView,
 } from 'react-native';
-import { Audio } from 'expo-av';
+import { ensureMicPermission, playUri, RecordingPresets, setPlaybackSession, setVoiceChatSession, useAudioRecorder } from '@/utils/audio';
 import { Ionicons } from '@expo/vector-icons';
 import { useColors } from '@/constants/Colors';
 import type { ScoreResult } from '@/hooks/useFrenchAI';
@@ -96,7 +96,7 @@ export default function PronunciationPanel({
   const [idx,         setIdx]         = useState(0);
   const [recordState, setRecordState] = useState<RecordState>('idle');
   const [scoreResult, setScoreResult] = useState<ScoreResult | null>(null);
-  const recordingRef = useRef<Audio.Recording | null>(null);
+  const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
 
   useEffect(() => {
     setIdx(0);
@@ -114,27 +114,23 @@ export default function PronunciationPanel({
 
   const startRecording = useCallback(async () => {
     try {
-      const { granted } = await Audio.requestPermissionsAsync();
-      if (!granted) return;
-      await Audio.setAudioModeAsync({ allowsRecordingIOS: true, playsInSilentModeIOS: true });
-      const { recording } = await Audio.Recording.createAsync(
-        Audio.RecordingOptionsPresets.HIGH_QUALITY,
-      );
-      recordingRef.current = recording;
+      if (!(await ensureMicPermission())) return;
+      await setVoiceChatSession();
+      await recorder.prepareToRecordAsync();
+      recorder.record();
       setRecordState('recording');
       setScoreResult(null);
     } catch (e) {
       console.error('Start pron recording error', e);
     }
-  }, []);
+  }, [recorder]);
 
   const stopAndScore = useCallback(async () => {
-    if (!recordingRef.current) return;
     setRecordState('processing');
     try {
-      await recordingRef.current.stopAndUnloadAsync();
-      const uri = recordingRef.current.getURI();
-      recordingRef.current = null;
+      await recorder.stop();
+      const uri = recorder.uri;
+      await setPlaybackSession();
       if (!uri || !phrase) { setRecordState('idle'); return; }
       const result = await onScore(uri, phrase);
       setScoreResult(result);
@@ -143,7 +139,19 @@ export default function PronunciationPanel({
     } finally {
       setRecordState('idle');
     }
-  }, [phrase, onScore]);
+  }, [phrase, onScore, recorder]);
+
+  const [listening, setListening] = useState(false);
+  const playModel = async () => {
+    if (listening || !phrase) return;
+    setListening(true);
+    try {
+      const uri = await speak(phrase);
+      if (uri) await playUri(uri).finished;
+    } finally {
+      setListening(false);
+    }
+  };
 
   const handleRecordBtn = () => {
     if (recordState === 'recording') stopAndScore();
@@ -168,7 +176,7 @@ export default function PronunciationPanel({
 
         <View style={pp.cardRow}>
           <TouchableOpacity
-            onPress={() => speak(phrase)}
+            onPress={playModel}
             style={[pp.listenBtn, { backgroundColor: C.primarySubtle }]}
             disabled={ttsLoading || !phrase}
           >

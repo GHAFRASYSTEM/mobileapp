@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { ScrollView, View, Text, StyleSheet, TouchableOpacity, Linking } from 'react-native';
 import { useColors } from '@/constants/Colors';
 import { Ionicons } from '@expo/vector-icons';
 import AppHeader from '@/components/Headers/AppHeader';
@@ -10,6 +10,9 @@ import { buildSchedule } from '../(community)/eventCalendar';
 import AnnouncementList from '@/components/Lists/AnnouncementList';
 import { useAnnouncements } from '@/hooks/useAnnouncements';
 import { useNotifications } from '@/context/NotificationContext';
+import { useAppConfig } from '@/context/AppConfigContext';
+import { useFrenchProgress } from '@/hooks/french/useFrenchProgress';
+import StreakCard from '@/components/French/StreakCard';
 
 function getUpcomingMeeting(year) {
   const today = new Date();
@@ -18,10 +21,9 @@ function getUpcomingMeeting(year) {
   return schedule.find(m => m.date >= today) ?? null;
 }
 
-// ✅ Updated to Ionicons names
 const quickActions = [
   
-  { icon: 'card', label: 'My Account', route: '/(card)' },
+  { icon: 'card', label: 'My Account', route: '/(tabs)/(card)', requiresCard: true },
   { icon: 'people', label: 'About Us', route: '/(tabs)/(more)/aboutus' },
   { icon: 'play', label: 'Learn', route: '/(tabs)/(learn)' },
   { icon: 'compass', label: 'Explore', route: '/(tabs)/(community)' },
@@ -33,6 +35,9 @@ export default function HomeScreen() {
   const insets  = useSafeAreaInsets();
   const {status, requestPermission} = useNotifications();
   const { data: announcements, loading, error } = useAnnouncements();
+  const { card_section_enabled } = useAppConfig();
+  const { progress } = useFrenchProgress();
+  const actions = quickActions.filter(a => !a.requiresCard || card_section_enabled);
 
   const upcoming = getUpcomingMeeting(new Date().getFullYear());
 
@@ -48,10 +53,12 @@ export default function HomeScreen() {
   <TouchableOpacity
     activeOpacity={0.9}
     onPress={async () => {
-      const granted = await requestPermission();
-      if (!granted && status === 'denied') {
+      if (status === 'denied') {
+        // The OS won't show the prompt again — send them to Settings
         Linking.openSettings();
+        return;
       }
+      await requestPermission();
     }}
     style={[
       styles.notifBanner,
@@ -82,8 +89,8 @@ export default function HomeScreen() {
         )}
 
         {/* Quick Actions */}
-        <View style={styles.grid}>
-          {quickActions.map(a => (
+        <View style={[styles.grid, actions.length < 4 && { justifyContent: 'flex-start', gap: '2.66%' }]}>
+          {actions.map(a => (
             <TouchableOpacity
               key={a.label}
               style={[
@@ -115,7 +122,11 @@ export default function HomeScreen() {
           ))}
         </View>
 
-        <Text style={[styles.sectionTitle, { color: C.textPrimary }]}>
+        <View style={{ marginTop: -12, marginBottom: 24 }}>
+          <StreakCard progress={progress} onPress={() => router.push('/(tabs)/(learn)')} />
+        </View>
+
+        <Text style={[styles.sectionTitle, { color: C.textPrimary, marginTop: 0 }]}>
           Announcements
         </Text>
 

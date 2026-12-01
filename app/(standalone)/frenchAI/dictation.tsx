@@ -17,7 +17,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { Audio } from 'expo-av';
+import { playUri, stopPlayback } from '@/utils/audio';
 import * as LegacyFS from 'expo-file-system/legacy';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -36,7 +36,7 @@ export default function DictationScreen() {
   const [passageText, setPassageText] = useState<string | null>(null);
   const [attempt, setAttempt] = useState('');
   const [result, setResult] = useState<DictationCheckResult | null>(null);
-  const [sound, setSound] = useState<Audio.Sound | null>(null);
+  const [audioUri, setAudioUri] = useState<string | null>(null);
 
   const { generatePassage, generateLoading, check, checkLoading } = useDictation();
 
@@ -51,12 +51,11 @@ export default function DictationScreen() {
 
   const playAudio = async (audioBase64: string) => {
     try {
-      if (sound) await sound.unloadAsync();
+      stopPlayback();
       const fileUri = `${LegacyFS.cacheDirectory}dictation-${Date.now()}.mp3`;
       await LegacyFS.writeAsStringAsync(fileUri, audioBase64, { encoding: LegacyFS.EncodingType.Base64 });
-      const { sound: s } = await Audio.Sound.createAsync({ uri: fileUri });
-      setSound(s);
-      await s.playAsync();
+      setAudioUri(fileUri);
+      playUri(fileUri);
     } catch (e) {
       console.error('Dictation audio playback error', e);
     }
@@ -77,7 +76,7 @@ export default function DictationScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <StatusBar barStyle="light-content" backgroundColor={C.header} />
+      <StatusBar barStyle="light-content" />
       <FrenchAIHeader paddingTop={insets.top} title="Dictation" subtitle="Listen & write what you hear" onBack={() => router.back()} />
 
       <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }}>
@@ -92,7 +91,7 @@ export default function DictationScreen() {
         {passageText && (
           <>
             <TouchableOpacity
-              onPress={() => sound?.replayAsync()}
+              onPress={() => { if (audioUri) playUri(audioUri); }}
               style={{ borderWidth: 1, borderColor: C.border, borderRadius: 12, paddingVertical: 12, alignItems: 'center', flexDirection: 'row', justifyContent: 'center', gap: 8 }}
             >
               <Ionicons name="volume-high-outline" size={18} color={C.textPrimary} />

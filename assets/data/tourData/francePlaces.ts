@@ -1,531 +1,1120 @@
-// francePlaces.ts
-import type { PlaceItem } from "@/assets/data/tourData/tourTypes";
+// francePlaces.ts — generated from curated content + Wikipedia / Wikimedia Commons
+// (photos are freely licensed; credit: Wikimedia Commons contributors).
+// Prices are approximate — always check the official site before visiting.
+import type { PlaceItem } from './tourTypes';
 
 export const FRANCE_PLACES: PlaceItem[] = [
   {
-    id: "eiffel-tower",
-    name: "Eiffel Tower",
-    location: "Paris, Île-de-France",
-    type: "History",
-    emoji: "🗼",
-    rating: 4.9,
-    reviews: 87400,
-    country: "france",
-    gradientColors: ["#1a1a2e", "#4a4a8a"],
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/1280px-Tour_Eiffel_Wikimedia_Commons.jpg",
-    desc: "Built in 1889 as the entrance arch to the World's Fair, the Eiffel Tower stands 330 metres tall and remains the world's most visited paid monument. At night its 20,000 sparkling lights create one of the most iconic light shows on Earth — visible across all of Paris.",
-    gallery: [
-      {
-        caption: "Eiffel Tower from Trocadéro",
-        imageUrl:
-          "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/1280px-Tour_Eiffel_Wikimedia_Commons.jpg",
-      },
-      {
-        caption: "Eiffel Tower at night with light show",
-        imageUrl:
-          "https://www.pariscityvision.com/library/image/5165.jpg",
-      },
-      {
-        caption: "View from the Seine river at dusk",
-        imageUrl:
-          "https://media.istockphoto.com/id/1498516775/photo/the-eiffel-tower-in-paris-france-at-sunset.jpg?s=612x612&w=0&k=20&c=V4StdESr6-QQWOjXm6R8b1T-_slWLxasMnN6SWdV9ko=",
-      },
-      {
-        caption: "Champ de Mars gardens below the tower",
-        imageUrl:
-          "https://www.civitatis.com/f/francia/paris/guia/campo-marte.jpg",
-      },
+    "id": "eiffel-tower",
+    "name": "Eiffel Tower",
+    "location": "7th arrondissement, Paris",
+    "type": "Landmark",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
     ],
-    chips: ["📍 7th arr., Paris", "⏱ 2–3 hrs", "💰 €27.50 top", "🚇 Bir-Hakeim RER"],
-    tips: [
-      "Book tickets online months in advance — queues without a booking can be 3+ hours",
-      "The best free view of the tower is from the Trocadéro esplanade across the Seine",
-      "Come after 9pm for the hourly light show — absolutely breathtaking",
-      "Level 1 has a glass floor walkway added in 2014 — not for the faint-hearted",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/1280px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "desc": "Built by Gustave Eiffel for the 1889 World's Fair, the 330-metre iron tower is the symbol of Paris and one of the most visited monuments in the world. Lifts and stairs climb to three levels with views across the city, and it sparkles with lights every hour after dark.",
+    "gallery": [
+      {
+        "caption": "Eiffel Tower",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/1280px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "The Eiffel Tower in Night View",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Eiffel_tower_by_Loki.jpg/1280px-Eiffel_tower_by_Loki.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "First drawing of the Eiffel Tower by Maurice Koechlin including size comparison with other",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Maurice_koechlin_pylone.jpg/500px-Maurice_koechlin_pylone.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Caricature of Gustave Eiffel comparing the Eiffel tower to the Pyramids, published in Le T",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Caricature_Gustave_Eiffel.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled"
+      },
+      {
+        "caption": "A 1918 calligram by Guillaume Apollinaire: Salut monde dont je suis la langue éloquente qu",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Guillaume_Apollinaire_Calligramme.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled"
+      },
+      {
+        "caption": "Foundations of the Eiffel Tower, photographed in 1887",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Les_fondations_de_la_Tour_Eiffel%2C_ma%C3%A7onneries.jpg/500px-Les_fondations_de_la_Tour_Eiffel%2C_ma%C3%A7onneries.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
     ],
-  },
-
-  {
-    id: "mont-saint-michel",
-    name: "Mont Saint-Michel",
-    location: "Normandy",
-    type: "History",
-    emoji: "⛪",
-    rating: 4.9,
-    reviews: 31200,
-    country: "france",
-    gradientColors: ["#1a2e3a", "#3a7a9c"],
-    imageUrl:
-      "https://www.le-mont-saint-michel.com/app/uploads/2024/02/mont-saint-michel-nuit.jpeg",
-    desc: "Rising from a tidal island in Normandy, this UNESCO World Heritage medieval abbey has been a pilgrimage site since the 8th century. At high tide the sea encircles the mount completely, cutting it off from the mainland in a scene that appears almost supernatural.",
-    gallery: [
-      {
-        caption: "Mont Saint-Michel at high tide",
-        imageUrl:
-          "https://normandygiteholidays.com/wp-content/uploads/2019/01/1547917825.jpg",
-      },
-      {
-        caption: "Aerial view of the island abbey",
-        imageUrl:
-          "https://myfrenchcountryhomemagazine.com/wp-content/uploads/2021/09/msm-featured.jpg",
-      },
-      {
-        caption: "Medieval streets inside the mount",
-        imageUrl:
-          "https://www.ot-montsaintmichel.com/en/wp-content/uploads/sites/2/2020/05/%C2%A9audic2417-47-960x1200.jpg",
-      },
-      {
-        caption: "The abbey spire and golden archangel statue",
-        imageUrl:
-          "https://upload.wikimedia.org/wikipedia/commons/8/8f/Statue_of_Saint_Michael_and_the_dragon_%28Spire_of_Mont_Saint-Michel_Abbey%29_PA00110460_%284%29.jpg",
-      },
+    "duration": "2–3 hours",
+    "entry": "Paid; book online (summit ticket approx. €35)",
+    "bestTime": "Evening, for sunset and the hourly sparkle",
+    "hours": "Daily, about 9:30–23:45",
+    "gettingThere": "Métro Bir-Hakeim (line 6) or RER C Champ de Mars",
+    "tips": [
+      "Book tickets weeks ahead — queues without a booking are long",
+      "The best free view is from the Trocadéro across the Seine",
+      "Take the stairs to level 2 for a cheaper ticket and shorter queue"
     ],
-    chips: ["📍 Normandy, Manche", "⏱ Half–Full day", "💰 €13 abbey", "🚌 4h from Paris"],
-    tips: [
-      "Check tide tables before visiting — the dramatic 'island' effect only happens at high tide",
-      "Arrive early morning to explore the cobbled streets before tour groups arrive at 10am",
-      "The abbey's Gothic halls and cloisters are staggering — hire an audio guide",
-      "Stay overnight to see the mount lit up at night after day visitors leave — magical",
-    ],
-  },
-
-  {
-    id: "palace-of-versailles",
-    name: "Palace of Versailles",
-    location: "Versailles, Île-de-France",
-    type: "History",
-    emoji: "👑",
-    rating: 4.8,
-    reviews: 54600,
-    country: "france",
-    gradientColors: ["#4a3a00", "#c8a800"],
-    imageUrl:
-      "https://cdn-imgix.headout.com/media/images/00a87210d0b9efdc10c1230b916c105f-269-paris-paris--palace-of-versailles-01.jpg",
-    desc: "The pinnacle of French royal opulence, Versailles was home to Louis XIV and 20,000 courtiers. The Hall of Mirrors — 357 mirrors reflecting 20,000 candles — has no equal in the world. The 800-hectare gardens with their musical fountain shows are as monumental as the palace itself.",
-    gallery: [
-      {
-        caption: "Versailles palace facade and gardens",
-        imageUrl:
-          "https://c8.alamy.com/comp/2DM06TF/gardens-and-facade-of-the-palace-of-versailles-a-royal-chateau-in-versailles-france-2DM06TF.jpg",
-      },
-      {
-        caption: "Hall of Mirrors — 357 mirrors, 20,000 candles",
-        imageUrl:
-          "https://www.hotel-roys-versailles.com/wp-content/uploads/roys-versailles/blog/hotel-des-roys-versailles-galerie-des-glaces.webp",
-      },
-      {
-        caption: "Grand Canal and formal gardens",
-        imageUrl:
-          "https://www.versailles-tourisme.com/medias/images/prestataires/multitailles/640x480_149008-vgp_0524_31.jpg",
-      },
-      {
-        caption: "Marie Antoinette's Hamlet at the Petit Trianon",
-        imageUrl:
-          "https://www.francetraveltips.com/wp-content/uploads/2017/03/Versailles-Empress-Bedroom-at-Petit-Trianon.jpg",
-      },
-    ],
-    chips: ["📍 Versailles, 20km from Paris", "⏱ Full day", "💰 €20 palace", "🚇 RER C 40min"],
-    tips: [
-      "Book the 'Musical Fountain Show' on Saturdays (Apr–Oct) — the gardens come alive with music",
-      "Rent a golf cart or bike to cover the 800-hectare gardens — they are enormous",
-      "Visit on a Tuesday — it's one of the quieter weekdays after the Monday closure",
-      "Don't miss Marie Antoinette's Petit Trianon and Hamlet — a surreal pastoral escape",
-    ],
-  },
-
-  {
-    id: "gorges-du-verdon",
-    name: "Gorges du Verdon",
-    location: "Provence-Alpes-Côte d'Azur",
-    type: "Nature",
-    emoji: "🏞️",
-    rating: 4.8,
-    reviews: 18700,
-    country: "france",
-    gradientColors: ["#003333", "#00897b"],
-    imageUrl:
-      "https://www.rivieraloisirs.com/public/uploads/2020/04/gorges-du-verdon-iStock-474863300-1024x683.jpg",
-    desc: "Europe's answer to the Grand Canyon — 25 km long, up to 700 metres deep, carved by a river so turquoise it looks like liquid glass. Kayak through towering limestone walls, drive the legendary Route des Crêtes, or hike the Sentier Martel trail to views that will stop you in your tracks.",
-    gallery: [
-      {
-        caption: "Gorges du Verdon — turquoise river from the rim",
-        imageUrl:
-          "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Verdon_Gorge_1.jpg/1280px-Verdon_Gorge_1.jpg",
-      },
-      {
-        caption: "Kayaking through the canyon walls",
-        imageUrl:
-          "https://images.squarespace-cdn.com/content/v1/54acc4b9e4b017b15a9f362a/1497298648040-R4CA9CFX9Z3KN7ZW1E31/labyrinth-canyon-0980-min.jpg",
-      },
-      {
-        caption: "Lac de Sainte-Croix — turquoise reservoir at canyon end",
-        imageUrl:
-          "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/ca/d7/23/scorci.jpg?w=1200&h=-1&s=1",
-      },
-      {
-        caption: "Moustiers-Sainte-Marie village above the gorge",
-        imageUrl:
-          "https://images.ctfassets.net/43cg184ejz07/1hfIaYGyJC42dGnr8IMWTQ/25155d384a4de8a1f9a8d90ea078b98d/Moustiers.fr.jpg?fm=jpg&w=1024&h=683&fit=fill",
-      },
-    ],
-    chips: ["📍 Alpes-de-Haute-Provence", "⏱ Full day+", "💰 Free entry", "🚗 1.5h from Nice"],
-    tips: [
-      "Rent a kayak or pedal boat at the Galetas Bridge — the only way to truly feel the canyon walls",
-      "Drive the Route des Crêtes (D23) for the most dramatic rim views — stop at Point Sublime",
-      "Swim in Lac de Sainte-Croix at the western end — the water is warm and impossibly blue",
-      "Stay in Moustiers-Sainte-Marie, one of France's most beautiful villages, for a perfect base",
-    ],
+    "coords": {
+      "lat": 48.85822,
+      "lon": 2.2945
+    },
+    "website": "https://www.toureiffel.paris"
   },
   {
-    id: "annecy",
-    name: "Annecy Old Town & Lake",
-    location: "Haute-Savoie, Auvergne-Rhône-Alpes",
-    type: "Nature",
-    emoji: "🏔️",
-    rating: 4.8,
-    reviews: 22100,
-    country: "france",
-    gradientColors: ["#002244", "#0077b6"],
-    imageUrl:
-      "https://frenchmoments.eu/wp-content/uploads/2014/05/Annecy-Old-Town-copyright-French-Moments.jpg",
-    desc: "Called the Venice of the Alps, Annecy pairs a pastel-coloured medieval old town with the purest lake in Europe, ringed by snow-capped mountains. Canal bridges draped in flowers, a 12th-century island prison, and crystal-clear aquamarine waters make this the most romantic town in France.",
-    gallery: [
-      {
-        caption: "Annecy old town canals with Alps backdrop",
-        imageUrl:
-          "https://media.houseandgarden.co.uk/photos/658161a32268d27b8458fd3f/1:1/w_4438,h_4438,c_limit/1091721158",
-      },
-      {
-        caption: "Palais de l'Île — 12th century island prison",
-        imageUrl:
-          "https://frenchmoments.eu/wp-content/uploads/2014/05/Annecy-Palais-de-lIle-03-copyright-French-Moments.jpg",
-      },
-      {
-        caption: "Lake Annecy — Europe's cleanest lake",
-        imageUrl:
-          "https://gites-production-wr-wp.s3.eu-central-1.amazonaws.com/uploads/sites/2/2023/05/Luchtfoto-van-het-Meer-van-Annecy-in-de-zomer-L-scaled-1-1328x640.jpg",
-      },
-      {
-        caption: "Pont des Amours — the famous Lovers' Bridge",
-        imageUrl:
-          "https://www.locationlacannecy.fr/blog/wp-content/uploads/elementor/thumbs/Pont-damour-annecy-rizrqo688dbvytotxwog74h2m7sdj2q5n5wvxcprvo.jpg",
-      },
+    "id": "mont-saint-michel",
+    "name": "Mont-Saint-Michel",
+    "location": "Normandy",
+    "type": "History",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
     ],
-    chips: ["📍 Haute-Savoie, Alps", "⏱ Full day+", "💰 Free old town", "🚆 2h from Lyon"],
-    tips: [
-      "Visit the Tuesday and Friday markets in the old town for the best local cheeses and charcuterie",
-      "Rent a paddleboard or take a boat tour — the lake views of the Alps are otherworldly",
-      "Paragliding from Forclaz above the lake is the most spectacular way to see Annecy — bookable locally",
-      "Arrive in June for the legendary Annecy International Animation Film Festival",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Mont-Saint-Michel_vu_du_ciel.jpg/1280px-Mont-Saint-Michel_vu_du_ciel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "A medieval abbey crowning a rocky island in a vast bay, Mont-Saint-Michel seems to float on the water at high tide. Winding streets lead up to the Gothic abbey with views over some of the strongest tides in Europe.",
+    "gallery": [
+      {
+        "caption": "Mont-Saint-Michel",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Mont-Saint-Michel_vu_du_ciel.jpg/1280px-Mont-Saint-Michel_vu_du_ciel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Mont-Saint-Michel",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Mont-Saint-Michel_vu_du_ciel.jpg/1280px-Mont-Saint-Michel_vu_du_ciel.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Bayeux Tapestry scenes 16 and 17: William and Harold at Mont-Saint-Michel (at top centre),",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/BayeuxTapestryScene16_17.png/500px-BayeuxTapestryScene16_17.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Mont-Saint-Michel at low tide in November 2005",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/MtStMichel_avion.jpg/1280px-MtStMichel_avion.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "The Mont-Saint-Michel in 2014 with the new bridge",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Mont_St_Michel_%2B_Jet%C3%A9e_par_Mar%C3%A9e_haute.JPG/1280px-Mont_St_Michel_%2B_Jet%C3%A9e_par_Mar%C3%A9e_haute.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Two bombards abandoned by English forces and currently on display.",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Cannons_abandonded_by_Thomas_Scalles_at_Mont_Saint-Michel.jpg/1280px-Cannons_abandonded_by_Thomas_Scalles_at_Mont_Saint-Michel.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
     ],
+    "duration": "Half to full day",
+    "entry": "Village free; abbey paid (approx. €13)",
+    "bestTime": "Spring and autumn; high spring tides",
+    "hours": "Abbey daily, about 9:30–18:00 (longer in summer)",
+    "gettingThere": "Train to Rennes or Pontorson, then shuttle bus to the causeway",
+    "tips": [
+      "Check tide times — the spring high tides are spectacular",
+      "Arrive early or stay late to avoid crowds",
+      "Try the famous fluffy omelette at La Mère Poulard"
+    ],
+    "coords": {
+      "lat": 48.636,
+      "lon": -1.511
+    },
+    "website": "https://www.abbaye-mont-saint-michel.fr"
   },
-
   {
-    id: "carcassonne",
-    name: "Cité de Carcassonne",
-    location: "Occitanie",
-    type: "History",
-    emoji: "🏰",
-    rating: 4.7,
-    reviews: 19800,
-    country: "france",
-    gradientColors: ["#3a1a00", "#8b5e3c"],
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/2/25/1_carcassonne_aerial_2016.jpg",
-    desc: "The world's largest and best-preserved medieval fortified city — 3 km of double walls, 52 towers, and a castle within a castle. This UNESCO World Heritage walled city looks exactly as it did in the Middle Ages and stands as one of the great achievements of European military architecture.",
-    gallery: [
-      {
-        caption: "Carcassonne — the complete medieval city from the south",
-        imageUrl:
-          "https://visit-carcassonne.com/cdn/shop/collections/medieval-cite-of-carcassonne.png?v=1753446348",
-      },
-      {
-        caption: "Double ramparts and towers at dusk",
-        imageUrl:
-          "https://www.visit-occitanie.com/uploads/sites/2/2021/1/la-cite-de-carcassonne-la-nuit_hjrivas-de-pixabay.jpg",
-      },
-      {
-        caption: "Château Comtal inside the walled city",
-        imageUrl:
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNzfdpD_ZZPfvZUOiodqvcEf6uT7fmdKi3DA&s",
-      },
-      {
-        caption: "Medieval streets of the Cité",
-        imageUrl:
-          "https://loveincorporated.blob.core.windows.net/contentimages/gallery/d5d69fe5-14e5-423d-8df9-ddb9bb608a1e-medievalcities-york.jpg",
-      },
+    "id": "palace-of-versailles",
+    "name": "Palace of Versailles",
+    "location": "Versailles, Île-de-France",
+    "type": "History",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
     ],
-    chips: ["📍 Occitanie, southern France", "⏱ Half–Full day", "💰 €12 castle", "🚆 4.5h from Paris TGV"],
-    tips: [
-      "Walk the outer ramparts at sunset when the crowds thin and the light turns the stone gold",
-      "Book the Château Comtal guided tour — the history of sieges and Cathars is extraordinary",
-      "July 14th (Bastille Day) sees Carcassonne host one of France's most spectacular fireworks shows",
-      "Stay in the lower Bastide Saint-Louis (new town) — accommodation inside the Cité is expensive",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Versailles_Palace_%28FRA%29_%E2%80%93_Equestrian_Olympic_Venue.jpg/1280px-Versailles_Palace_%28FRA%29_%E2%80%93_Equestrian_Olympic_Venue.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "The royal palace of Louis XIV, with the dazzling Hall of Mirrors, royal apartments and 800 hectares of formal gardens and fountains. Marie-Antoinette's estate and the Trianon palaces sit in the park.",
+    "gallery": [
+      {
+        "caption": "Palace of Versailles",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Versailles_Palace_%28FRA%29_%E2%80%93_Equestrian_Olympic_Venue.jpg/1280px-Versailles_Palace_%28FRA%29_%E2%80%93_Equestrian_Olympic_Venue.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Palace of Versailles",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Versailles_Palace_%28FRA%29_%E2%80%93_Equestrian_Olympic_Venue.jpg/1280px-Versailles_Palace_%28FRA%29_%E2%80%93_Equestrian_Olympic_Venue.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Palace of Versailles",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Chateau_Versailles_Galerie_des_Glaces.jpg/1280px-Chateau_Versailles_Galerie_des_Glaces.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Palace of Versailles",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Chateau_de_Versailles_1668_Pierre_Patel.jpg/1280px-Chateau_de_Versailles_1668_Pierre_Patel.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Palace of Versailles",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Chateau_de_Versailles_1675FXD.jpg/1280px-Chateau_de_Versailles_1675FXD.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Versailles around 1682, engraving by Adam Perelle",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/General_view_of_Versailles_in_circa_1682_by_Adam_Perelle.png/1280px-General_view_of_Versailles_in_circa_1682_by_Adam_Perelle.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
     ],
+    "duration": "Full day",
+    "entry": "Paid; passport ticket approx. €32",
+    "bestTime": "Weekday mornings; summer weekends for fountain shows",
+    "hours": "Tue–Sun, about 9:00–18:30 (closed Mondays)",
+    "gettingThere": "RER C to Versailles Château Rive Gauche, about 40 minutes from Paris",
+    "tips": [
+      "Book a timed ticket — it's essential",
+      "Rent a bike or golf cart to explore the huge gardens",
+      "Free entry on the first Sunday from November to March"
+    ],
+    "coords": {
+      "lat": 48.8047,
+      "lon": 2.1203
+    },
+    "website": "https://www.chateauversailles.fr"
   },
-
   {
-    id: "provence-lavender",
-    name: "Provence Lavender Fields",
-    location: "Provence, Alpes-de-Haute-Provence",
-    type: "Nature",
-    emoji: "💜",
-    rating: 4.9,
-    reviews: 14300,
-    country: "france",
-    gradientColors: ["#2d0060", "#9b59b6"],
-    imageUrl:
-      "https://www.lelongweekend.com/wp-content/uploads/2020/06/DSC03193-1024x682.jpg",
-    desc: "The Plateau de Valensole in July is one of the most breathtaking natural spectacles in Europe — endless rows of purple lavender rolling toward limestone hills, buzzing with bees, and filling the air with a scent so intense it feels like a dream. Van Gogh and Cézanne came here for a reason.",
-    gallery: [
-      {
-        caption: "Valensole Plateau in full bloom — July",
-        imageUrl:
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_HtG1pP6d3u9g4ybVKDqythmAWvI4niRv9A&s",
-      },
-      {
-        caption: "Lavender rows at sunrise, Luberon",
-        imageUrl:
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7G5F6K2KreHPudvyPw4TWWBzZIfV4QiEL1g&s",
-      },
-      {
-        caption: "Sénanque Abbey surrounded by lavender",
-        imageUrl:
-          "https://luxeadventuretraveler.com/wp-content/uploads/2012/07/Jdombs-Travels-Abbey-3.jpg",
-      },
-      {
-        caption: "Lavender distillery at Manosque",
-        imageUrl:
-          "https://uk.destinationluberon.com/image/116812-normal-500-300-5:3.webp",
-      },
+    "id": "gorges-du-verdon",
+    "name": "Gorges du Verdon",
+    "location": "Provence-Alpes-Côte d'Azur",
+    "type": "Nature",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
     ],
-    chips: ["📍 Valensole & Luberon, Provence", "⏱ Full day", "💰 Free fields", "🚗 1.5h from Aix-en-Provence"],
-    tips: [
-      "Peak bloom is late June to mid-July — the exact week varies by year, check local forecasts",
-      "Go at 6am for empty fields, perfect golden light, and misty morning atmosphere",
-      "The Sénanque Abbey (near Gordes) framed by lavender is the single most photographed scene in Provence",
-      "Visit a lavender distillery — the essential oil extraction process in July is fascinating",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Verdon_Gorge_1.jpg/1280px-Verdon_Gorge_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Europe's grandest canyon, with limestone walls up to 700 metres high above turquoise water. Drive the dramatic rim roads, hike the Sentier Blanc-Martel or rent a pedal boat on the Lac de Sainte-Croix.",
+    "gallery": [
+      {
+        "caption": "Gorges du Verdon",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Verdon_Gorge_1.jpg/1280px-Verdon_Gorge_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Gorges du Verdon",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Verdon_Gorge_1.jpg/1280px-Verdon_Gorge_1.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "The Verdon Gorge seen from the Trescaïre viewpoint",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Verdon_Trescaire.jpg/1280px-Verdon_Trescaire.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "A view of the Verdon Gorge from the Falaise de l'Escalès",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Falaise_de_l%27Escal%C3%A8s-Route_des_Cr%C3%AAtes-Gorges_du_Verdon.jpg/1280px-Falaise_de_l%27Escal%C3%A8s-Route_des_Cr%C3%AAtes-Gorges_du_Verdon.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Dam of Sainte-Croix, seen from the Low-Gorges of Baudinard",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/BarrageSte-Croix2.jpg/500px-BarrageSte-Croix2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "View of the entrance to the Verdon Gorge with the Lake of Sainte-Croix in the foreground.",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Aerial_view_of_the_outlet_of_the_Verdon_gorge.jpg/1280px-Aerial_view_of_the_outlet_of_the_Verdon_gorge.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
     ],
+    "duration": "1–2 days",
+    "entry": "Free; boat hire paid",
+    "bestTime": "May–Sep",
+    "hours": "Open all the time",
+    "gettingThere": "Best by car; about 2 hours from Marseille or Nice",
+    "tips": [
+      "Rent a pedal boat at the bridge near Lac de Sainte-Croix",
+      "Drive the Route des Crêtes for the best viewpoints",
+      "Visit the pretty village of Moustiers-Sainte-Marie"
+    ],
+    "coords": {
+      "lat": 43.73778,
+      "lon": 6.36389
+    }
   },
-
   {
-    id: "colmar",
-    name: "Colmar — Little Venice of Alsace",
-    location: "Alsace, Grand Est",
-    type: "Lifestyle",
-    emoji: "🍷",
-    rating: 4.8,
-    reviews: 16500,
-    country: "france",
-    gradientColors: ["#3a0011", "#c0392b"],
-    imageUrl:
-      "https://image.jimcdn.com/app/cms/image/transf/none/path/sa6549607c78f5c11/image/ieddf14d3fb4320f6/version/1521120743/little-venice-colmar-france.jpg",
-    desc: "Colmar is what every fairy-tale European town wishes it could be — half-timbered houses in candy colours reflected in the canal of Petite Venise, flower boxes overflowing from every window, and wine that rivals Burgundy. At Christmas it transforms into arguably the most beautiful Christmas market in the world.",
-    gallery: [
-      {
-        caption: "Petite Venise — the iconic canal quarter",
-        imageUrl:
-          "https://res.cloudinary.com/hzekpb1cg/image/upload/q_95,f_auto/s3/public/prod/2023-12/petite-venise-barque-lauch.jpg",
-      },
-      {
-        caption: "Half-timbered houses on Rue des Marchands",
-        imageUrl:
-          "https://media01.stockfood.com/largepreviews/MjE3NDc2ODU0NA==/70153824-Rue-des-Marchands-Half-timbered-houses-in-the-old-town-of-Colmar-Colmar-Alsace-France.jpg",
-      },
-      {
-        caption: "Colmar Christmas market in winter",
-        imageUrl:
-          "https://www.museeduvin-colmar.fr/wp-content/uploads/2024/06/thio-noel-colmar-aaa-nis-for-1600x900-1.jpg",
-      },
-      {
-        caption: "Alsace wine tasting in a Winstub",
-        imageUrl:
-          "https://static.visit.alsace/wp-content/uploads/lei/pictures/222000136-restaurant-winstub-au-bon-pichet-1-1600x900.jpg",
-      },
+    "id": "annecy",
+    "name": "Annecy",
+    "location": "Haute-Savoie, Alps",
+    "type": "Lifestyle",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
     ],
-    chips: ["📍 Colmar, Alsace", "⏱ Full day", "💰 Free to walk", "🚆 2.5h from Paris TGV"],
-    tips: [
-      "Rent a flat-bottom boat in Petite Venise for the most magical perspective of the coloured houses",
-      "Visit the Unterlinden Museum — home to the extraordinary Isenheim Altarpiece (1515)",
-      "Drive the Route des Vins d'Alsace — 170 km of vineyards connecting Strasbourg to Colmar",
-      "Arrive in late November for one of Europe's most spectacular Christmas markets — 5 separate markets in the old town",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Pr%C3%A9fecture_de_Haute-Savoie_%28Annecy%29_%28cropped%29.JPG/1280px-Pr%C3%A9fecture_de_Haute-Savoie_%28Annecy%29_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Called the 'Venice of the Alps', Annecy has canals, flower-filled bridges and a medieval old town beside one of Europe's cleanest lakes, ringed by mountains. Swim, cycle or cruise around the lake.",
+    "gallery": [
+      {
+        "caption": "Annecy",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Pr%C3%A9fecture_de_Haute-Savoie_%28Annecy%29_%28cropped%29.JPG/1280px-Pr%C3%A9fecture_de_Haute-Savoie_%28Annecy%29_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Annecy",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Lac_d%27Annecy.jpg/1280px-Lac_d%27Annecy.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Annecy",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Pr%C3%A9fecture_de_Haute-Savoie_%28Annecy%29_%28cropped%29.JPG/1280px-Pr%C3%A9fecture_de_Haute-Savoie_%28Annecy%29_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Annecy",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Annecy%2C_France_%2837635411615%29.jpg/1280px-Annecy%2C_France_%2837635411615%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Annecy",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Annecy_%2816424794220%29.jpg/1280px-Annecy_%2816424794220%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "The Hôtel de Ville",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Annecy_Town_Hall.jpg/1280px-Annecy_Town_Hall.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
     ],
+    "duration": "1–2 days",
+    "entry": "Free",
+    "bestTime": "May–Sep",
+    "hours": "Open all the time",
+    "gettingThere": "Train to Annecy via Lyon or Geneva",
+    "tips": [
+      "Cycle the lakeside path to Talloires",
+      "Photograph the Palais de l'Isle from the canal bridges",
+      "Try a tartiflette — a local cheese dish"
+    ],
+    "coords": {
+      "lat": 45.916,
+      "lon": 6.133
+    }
   },
-
   {
-    id: "dune-du-pilat",
-    name: "Dune du Pilat",
-    location: "Arcachon, Nouvelle-Aquitaine",
-    type: "Nature",
-    emoji: "🏜️",
-    rating: 4.7,
-    reviews: 12400,
-    country: "france",
-    gradientColors: ["#7a4f00", "#e8a020"],
-    imageUrl:
-      "https://i0.wp.com/whats-the-plan.com/wp-content/uploads/2026/01/Randonnee-Dune-du-Pilat-Nouvelle-Aquitaine.jpg?resize=1024%2C683&ssl=1",
-    desc: "Europe's tallest sand dune — 110 metres high, 3 km long — sits at the edge of a pine forest facing the Atlantic Ocean. Climb barefoot through the soft sand and reach a summit where the ocean stretches left, the green forest spreads right, and the Arcachon Bay glitters below. Nothing in Europe looks like this.",
-    gallery: [
-      {
-        caption: "Dune du Pilat — Europe's tallest dune",
-        imageUrl:
-          "https://upload.wikimedia.org/wikipedia/commons/d/d4/DunePyla.JPG",
-      },
-      {
-        caption: "View from the summit over the Atlantic Ocean",
-        imageUrl:
-          "https://www.biscagrandslacs.com/sites/default/files/styles/ogimage/public/medias/images/dune-du-pilat-gironde.jpg.webp?itok=evmGzlXJ",
-      },
-      {
-        caption: "The dune edge meets the pine forest",
-        imageUrl:
-          "https://www.domainedelaforge.com/en/images/1741609490/landscape-large/histoire-dune-pilat-jpg.jpg",
-      },
-      {
-        caption: "Arcachon Bay and oyster beds at low tide",
-        imageUrl:
-          "https://img.mauritius-images.com/OTON/cprev/09181654.jpg/save_as_name/mauritius%20images%20-%2009181654%20-%20France%2C%20New%20Aquitaine%2C%20Arcachon%20Bay%2C%20Cap%20Ferret%2C%20oyster%20farming.jpg",
-      },
+    "id": "carcassonne",
+    "name": "Cité de Carcassonne",
+    "location": "Aude, Occitanie",
+    "type": "History",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
     ],
-    chips: ["📍 Arcachon, Gironde", "⏱ Half day", "💰 Free (parking fee)", "🚆 1h from Bordeaux"],
-    tips: [
-      "Climb in the early morning before the midday sun makes the sand too hot to walk barefoot",
-      "The descent is steep — most people slide down on their bottoms; it's as fun as it sounds",
-      "Combine with oyster tasting in the Arcachon village of Gujan-Mestras on the same day",
-      "Paragliding from the top is legal and spectacular — several operators are based at the dune",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/1_carcassonne_aerial_2016.jpg/1280px-1_carcassonne_aerial_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "A fortified medieval city with double walls and 52 towers on a hill above the River Aude. Walk the ramparts, explore the castle and get lost in the cobbled lanes of this UNESCO World Heritage Site.",
+    "gallery": [
+      {
+        "caption": "Cité de Carcassonne",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/1_carcassonne_aerial_2016.jpg/1280px-1_carcassonne_aerial_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Cité de Carcassonne",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/1_carcassonne_aerial_2016.jpg/1280px-1_carcassonne_aerial_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "View of the ramparts in 1851, prior to their restoration",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/The_Ramparts_of_Carcassonne_MET_DP150967.jpg/1280px-The_Ramparts_of_Carcassonne_MET_DP150967.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "The restored city, painted c. 1900 by Émile Roumens",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Beaux-Arts_de_Carcassonne_-_La_Cit%C3%A9_de_Carcassonne_-_Emile_Roumens.jpg/1280px-Beaux-Arts_de_Carcassonne_-_La_Cit%C3%A9_de_Carcassonne_-_Emile_Roumens.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Cité de Carcassonne",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Ciudadela%2C_Carcasona%2C_Francia%2C_2023-01-07%2C_DD_216-218_HDR.jpg/1280px-Ciudadela%2C_Carcasona%2C_Francia%2C_2023-01-07%2C_DD_216-218_HDR.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
     ],
+    "duration": "Half day",
+    "entry": "City free; castle and ramparts paid (approx. €11)",
+    "bestTime": "Spring and autumn; evenings when lit up",
+    "hours": "Château daily, about 10:00–18:30",
+    "gettingThere": "Train to Carcassonne, then walk or shuttle up to the Cité",
+    "tips": [
+      "Visit early or at night when it's quieter",
+      "The view from the Pont Vieux is the classic photo",
+      "Try cassoulet, the regional speciality"
+    ],
+    "coords": {
+      "lat": 43.20662,
+      "lon": 2.36398
+    },
+    "website": "https://www.remparts-carcassonne.fr"
   },
-
   {
-    id: "etretat",
-    name: "Étretat Cliffs",
-    location: "Normandy, Seine-Maritime",
-    type: "Nature",
-    emoji: "🌊",
-    rating: 4.7,
-    reviews: 9800,
-    country: "france",
-    gradientColors: ["#003366", "#1a6699"],
-    imageUrl:
-      "https://www.francetraveltips.com/wp-content/uploads/2018/07/Falaise-dAval-Etretat-J.-Chung.jpg",
-    desc: "The chalk cliffs of Étretat — immortalised by Monet and Guy de Maupassant — arch dramatically into the English Channel, pierced by natural sea arches carved over millennia. The Porte d'Aval arch and the soaring Aiguille rock needle are among the most painted and photographed coastal scenes in Europe.",
-    gallery: [
-      {
-        caption: "Porte d'Aval arch and the Aiguille needle",
-        imageUrl:
-          "https://www.shutterstock.com/image-photo/framed-perspective-needle-aval-arch-600nw-2763758655.jpg",
-      },
-      {
-        caption: "Étretat beach and chalk cliffs from below",
-        imageUrl:
-          "https://media.istockphoto.com/id/2255850388/photo/%C3%A9tretat-white-chalk-cliffs-and-natural-rock-arch-aerial-view.jpg?s=612x612&w=0&k=20&c=UommimjrkiQUkpRdR8MEm9oJ3mlq8lvTR1rUxXb6H4o=",
-      },
-      {
-        caption: "Sunset over the Falaise d'Aval arch",
-        imageUrl:
-          "https://en.normandie-tourisme.fr/app/uploads/2023/05/aiguille-creuse-etretat-rochagneux-fotolia-com.jpg",
-      },
-      {
-        caption: "Étretat village and market square",
-        imageUrl:
-          "https://www.lehavre-etretat-tourisme.com/uploads/2020/04/etretat_0000-00_village-d-etretat_vincent-rustuel-1024x682.jpg",
-      },
+    "id": "provence-lavender",
+    "name": "Valensole Lavender Fields",
+    "location": "Valensole, Provence",
+    "type": "Nature",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
     ],
-    chips: ["📍 Normandy coast, Seine-Maritime", "⏱ Half–Full day", "💰 Free", "🚗 3h from Paris"],
-    tips: [
-      "Hike the Falaise d'Aval path to the top of the arch — the view down is vertiginous and extraordinary",
-      "Come at low tide to walk under the arch on the beach — check local tide tables",
-      "The Jardins d'Étretat above the village have modern sculpted gardens with cliff views — worth the entry fee",
-      "Visit on a weekday in May or September to avoid the summer crowds on the pebble beach",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Lavender_fileds_in_Valensole.jpg/1280px-Lavender_fileds_in_Valensole.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Each summer the Valensole plateau turns purple with endless rows of lavender, often next to golden sunflowers. Villages sell lavender honey, soaps and oils during the season.",
+    "gallery": [
+      {
+        "caption": "Valensole Lavender Fields",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Lavender_fileds_in_Valensole.jpg/1280px-Lavender_fileds_in_Valensole.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Valensole Lavender Fields",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Lavender_fileds_in_Valensole.jpg/1280px-Lavender_fileds_in_Valensole.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Lavender stripes somewhere between Valensole and Moustiers Sainte Marie Proven",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Lavender_stripes_somewhere_between_Valensole_and_Moustiers-Sainte-Marie_-_Provence%2C_France_-_30_June_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+        "caption": "Lavender fileds in Valensole",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Lavender_fileds_in_Valensole.jpg/1280px-Lavender_fileds_in_Valensole.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "caption": "Champ de lavande à Valensole (2)",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Champ_de_lavande_%C3%A0_Valensole_%282%29.jpg/1280px-Champ_de_lavande_%C3%A0_Valensole_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "caption": "Champ de lavande à Valensole (3)",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Champ_de_lavande_%C3%A0_Valensole_%283%29.jpg/1280px-Champ_de_lavande_%C3%A0_Valensole_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
     ],
+    "duration": "Half day",
+    "entry": "Free (stay on paths)",
+    "bestTime": "Late June to mid-July",
+    "hours": "Best at sunrise or sunset",
+    "gettingThere": "By car, about 1.5 hours from Marseille or Aix-en-Provence",
+    "tips": [
+      "Visit before the harvest in late July",
+      "Don't walk through the rows — farmers ask visitors to respect the crop",
+      "Stop in Valensole village for lavender honey"
+    ],
+    "coords": {
+      "lat": 43.8389,
+      "lon": 5.9844
+    }
   },
-
   {
-    id: "chamonix",
-    name: "Chamonix & Mont Blanc",
-    location: "Haute-Savoie, French Alps",
-    type: "Nature",
-    emoji: "🏔️",
-    rating: 4.9,
-    reviews: 27600,
-    country: "france",
-    gradientColors: ["#1a2e4a", "#4a90d9"],
-    imageUrl:
-      "https://alpina-relocation.fr/wp-content/uploads/2025/07/Chamonix-Mont-Blanc-Featured-Image-copyright-French-Moments.jpg",
-    desc: "Home to Europe's highest peak (4,808 m) and the most extreme mountain landscape on the continent. The Aiguille du Midi cable car lifts you to 3,842 metres in 20 minutes — above the clouds — for a 360° panorama of the Alps that is genuinely life-changing. World capital of alpinism and adventure sports.",
-    gallery: [
-      {
-        caption: "Chamonix valley and Mont Blanc massif",
-        imageUrl:
-          "https://cdn.prod.website-files.com/67293151b30f60a50b802423/679101e9085142b84827a772_Massif%20du%20Mont-Blanc%20-%20Les%20Aiglons.webp",
-      },
-      {
-        caption: "Aiguille du Midi cable car station at 3,842m",
-        imageUrl:
-          "https://www.chamonix.net/sites/default/files/images/aig-du-midi/aiguille-du-midi-cable-car-photo.jpg",
-      },
-      {
-        caption: "Mer de Glace glacier — France's largest",
-        imageUrl:
-          "https://iugs-geoheritage.org/wp-content/uploads/2024/07/112-1-Mer-Glace.jpg",
-      },
-      {
-        caption: "Skiing the Vallée Blanche — 20km off-piste run",
-        imageUrl:
-          "https://www.chamonix.net/sites/default/files/post-gallery/vallee-blanche-yan-2023-1.jpg",
-      },
+    "id": "colmar",
+    "name": "Colmar",
+    "location": "Alsace",
+    "type": "Culture",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
     ],
-    chips: ["📍 Chamonix, Haute-Savoie", "⏱ 2+ days", "💰 €65 Aiguille cable car", "🚆 1h from Geneva"],
-    tips: [
-      "Book the Aiguille du Midi cable car weeks ahead — it sells out and the weather window matters",
-      "The Vallée Blanche off-piste ski run (20 km) is one of the greatest ski experiences on Earth — hire a guide",
-      "Take the Montenvers train to the Mer de Glace glacier and walk inside the ice caves",
-      "Summer hiking (July–September) on the Tour du Mont Blanc trails offers views without ski crowds",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/View_of_%C3%89glise_Saint-Martin_%2843833049001%29.jpg/1280px-View_of_%C3%89glise_Saint-Martin_%2843833049001%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "A fairy-tale town of half-timbered houses painted in bright colours along flower-lined canals. The Little Venice quarter, wine route and famous Christmas market make Colmar a highlight of Alsace.",
+    "gallery": [
+      {
+        "caption": "Colmar",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/View_of_%C3%89glise_Saint-Martin_%2843833049001%29.jpg/1280px-View_of_%C3%89glise_Saint-Martin_%2843833049001%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Colmar",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/View_of_%C3%89glise_Saint-Martin_%2843833049001%29.jpg/1280px-View_of_%C3%89glise_Saint-Martin_%2843833049001%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Colmar",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Colmar_-_29072016_%2829248801280%29.jpg/1280px-Colmar_-_29072016_%2829248801280%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Colmar",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Th%C3%A9%C3%A2tre_municipal_de_Colmar_en_2013_3.jpg/500px-Th%C3%A9%C3%A2tre_municipal_de_Colmar_en_2013_3.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Colmar",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Mus%C3%A9e_d%27Unterlinden_Colmar.jpg/1280px-Mus%C3%A9e_d%27Unterlinden_Colmar.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Colmar",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Colmar_%28Haut-Rhin%29_-_Mus%C3%A9e_Bartholdi_%2830_rue_des_Marchands%29.jpg/1280px-Colmar_%28Haut-Rhin%29_-_Mus%C3%A9e_Bartholdi_%2830_rue_des_Marchands%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
     ],
+    "duration": "1 day",
+    "entry": "Free",
+    "bestTime": "December for Christmas markets; summer for flowers",
+    "hours": "Open all the time",
+    "gettingThere": "Train from Strasbourg in about 30 minutes",
+    "tips": [
+      "Take a small boat tour through Little Venice",
+      "Combine with Strasbourg and the Alsace Wine Route",
+      "Try flammekueche (Alsatian tart)"
+    ],
+    "coords": {
+      "lat": 48.0817,
+      "lon": 7.3556
+    }
   },
-
   {
-    id: "loire-chateaux",
-    name: "Châteaux of the Loire Valley",
-    location: "Centre-Val de Loire",
-    type: "History",
-    emoji: "🏯",
-    rating: 4.8,
-    reviews: 23400,
-    country: "france",
-    gradientColors: ["#2e3a00", "#6b8e23"],
-    imageUrl:
-      "https://gobargingwp-s3.s3.eu-west-1.amazonaws.com/wp-content/uploads/2022/11/Chateau-de-Chenonceau-in-the-Loire-Valley.jpg",
-    desc: "The Loire Valley's 300+ châteaux are the ultimate expression of French Renaissance power and elegance. Chambord's double-helix staircase (attributed to Leonardo da Vinci) and Chenonceau spanning the River Cher on arched bridges are among the most beautiful buildings ever constructed in Europe.",
-    gallery: [
-      {
-        caption: "Château de Chambord — François I's hunting lodge",
-        imageUrl:
-          "https://rachelsruminations.com/wp-content/uploads/2024/10/Chambord-side-view.jpg",
-      },
-      {
-        caption: "Château de Chenonceau spanning the River Cher",
-        imageUrl:
-          "https://thumbs.dreamstime.com/b/chateau-de-chenonceau-french-castle-spanning-river-cher-near-chenonceaux-village-loire-valley-france-view-small-165234465.jpg",
-      },
-      {
-        caption: "Château d'Amboise above the Loire River",
-        imageUrl:
-          "https://loirelovers.fr/wp-content/uploads/2022/11/chateau-amboise-castle-visit.jpeg",
-      },
-      {
-        caption: "Loire Valley vineyards at harvest time",
-        imageUrl:
-          "https://www.destination-angers.com/app/uploads/destination-angers-tourisme/2022/08/thumbs/vignoble-savennieres-640x640.jpg",
-      },
+    "id": "dune-du-pilat",
+    "name": "Dune du Pilat",
+    "location": "Arcachon Bay, Gironde",
+    "type": "Nature",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
     ],
-    chips: ["📍 Loire Valley, Centre-Val de Loire", "⏱ 2–3 days", "💰 €14–17 per château", "🚆 1h from Paris"],
-    tips: [
-      "Rent a bike in Blois or Amboise — the châteaux are connected by quiet lanes perfect for cycling",
-      "Chenonceau is the most beautiful single château — go at opening time (9am) before tour coaches arrive",
-      "Chambord's rooftop terrace gives an extraordinary view of 365 chimneys — book a rooftop tour",
-      "Visit in September for the harvest season — Loire wines (Vouvray, Sancerre, Muscadet) are exceptional",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/DunePyla.JPG/1280px-DunePyla.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Europe's tallest sand dune, rising more than 100 metres between pine forest and the Atlantic. Climb the stairs for a spectacular view over the ocean and Arcachon Bay, especially at sunset.",
+    "gallery": [
+      {
+        "caption": "Dune du Pilat",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/DunePyla.JPG/1280px-DunePyla.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Dune of Pilat, viewed from the South. On the left, the Atlantic Ocean; to the north, in th",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/DunePyla.JPG/1280px-DunePyla.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Aerial view of the Dune of Pilat",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/DunePyla2.jpg/500px-DunePyla2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Visitors enjoying the scenery of the Landes from the eastern side and on the crest",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Dune_du_Pyla_-_33.jpg/1280px-Dune_du_Pyla_-_33.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Dune du Pilat",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Paragliding_Dune_de_Pilat.jpg/250px-Paragliding_Dune_de_Pilat.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Dune du Pilat",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Paragliding_Dune_de_Pilat_2.jpg/250px-Paragliding_Dune_de_Pilat_2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
     ],
+    "duration": "2–3 hours",
+    "entry": "Free (car park paid)",
+    "bestTime": "May–Sep; sunset",
+    "hours": "Open all the time",
+    "gettingThere": "Train to Arcachon from Bordeaux, then bus or bike",
+    "tips": [
+      "Use the summer staircase to climb",
+      "Bring water and sun protection",
+      "Try oysters from Arcachon Bay afterwards"
+    ],
+    "coords": {
+      "lat": 44.59,
+      "lon": -1.21167
+    }
   },
+  {
+    "id": "etretat",
+    "name": "Étretat Cliffs",
+    "location": "Normandy coast",
+    "type": "Nature",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Vue_d%27%C3%89tretat.jpg/1280px-Vue_d%27%C3%89tretat.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Dramatic white chalk cliffs and natural arches rise from the sea at Étretat, inspiring painters like Monet. Clifftop paths lead to the Porte d'Aval arch and the Aiguille needle.",
+    "gallery": [
+      {
+        "caption": "Étretat Cliffs",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Vue_d%27%C3%89tretat.jpg/1280px-Vue_d%27%C3%89tretat.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Étretat Cliffs",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Vue_d%27%C3%89tretat.jpg/1280px-Vue_d%27%C3%89tretat.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "One of the chalk cliffs in Étretat: Porte d'Amont",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Porte_d%27Amont_%28%C3%89tretat%29.jpg/1280px-Porte_d%27Amont_%28%C3%89tretat%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Panorama of the cliffs at Porte d'Aval",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Porte_d%27Aval_%28Vue_depuis_la_Manneporte%29.jpg/1280px-Porte_d%27Aval_%28Vue_depuis_la_Manneporte%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "The old Covered Market in Étretat",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fb/Old_Covered_Market_in_Etretat_May_2012.jpg/1280px-Old_Covered_Market_in_Etretat_May_2012.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Chapelle Notre-Dame de la Garde",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Etretat_Chapelle_Notre-Dame_de_la_Garde.jpg/1280px-Etretat_Chapelle_Notre-Dame_de_la_Garde.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "Half day",
+    "entry": "Free",
+    "bestTime": "Spring to autumn; sunset",
+    "hours": "Open all the time",
+    "gettingThere": "Train to Le Havre, then bus to Étretat",
+    "tips": [
+      "Walk up both sides for different views of the arches",
+      "Wear good shoes — the paths can be slippery",
+      "Check tides before walking on the beach"
+    ],
+    "coords": {
+      "lat": 49.71,
+      "lon": 0.21
+    }
+  },
+  {
+    "id": "chamonix",
+    "name": "Chamonix-Mont-Blanc",
+    "location": "Haute-Savoie, Alps",
+    "type": "Nature",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Chamonix_valley_from_la_Fl%C3%A9g%C3%A8re%2C2010_07.JPG/1280px-Chamonix_valley_from_la_Fl%C3%A9g%C3%A8re%2C2010_07.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "At the foot of Mont Blanc, western Europe's highest mountain, Chamonix is famous for skiing, hiking and the Aiguille du Midi cable car rising to 3,842 metres for breathtaking glacier views.",
+    "gallery": [
+      {
+        "caption": "Chamonix-Mont-Blanc",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Chamonix_valley_from_la_Fl%C3%A9g%C3%A8re%2C2010_07.JPG/1280px-Chamonix_valley_from_la_Fl%C3%A9g%C3%A8re%2C2010_07.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Chamonix-Mont-Blanc",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Chamonix_valley_from_la_Fl%C3%A9g%C3%A8re%2C2010_07.JPG/1280px-Chamonix_valley_from_la_Fl%C3%A9g%C3%A8re%2C2010_07.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Horace Bénédict de Saussure, with Jacques Balmat (left) who points towards the summit of M",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/The_Saussure_monument%2C_Chamonix.jpg/1280px-The_Saussure_monument%2C_Chamonix.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Chamonix Valley: crossing the glacier on foot (between 1902 and 1904)",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Zentralbibliothek_Z%C3%BCrich_-_Vall%C3%A9e_de_Chamonix_Travers%C3%A9e_de_la_Mer_de_Glace_-_400017818.jpg/1280px-Zentralbibliothek_Z%C3%BCrich_-_Vall%C3%A9e_de_Chamonix_Travers%C3%A9e_de_la_Mer_de_Glace_-_400017818.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Front and façade of the Chamonix-Mont-Blanc railway station.",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Gare_de_Chamonix_-_Mont-Blanc.JPG/1280px-Gare_de_Chamonix_-_Mont-Blanc.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Panorama of the Chamonix Valley",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Chamonix_panorama_Aiguille_du_Midi.jpeg/1280px-Chamonix_panorama_Aiguille_du_Midi.jpeg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "2–3 days",
+    "entry": "Town free; cable cars paid",
+    "bestTime": "Dec–Apr for skiing; Jun–Sep for hiking",
+    "hours": "Cable cars from about 8:00, weather permitting",
+    "gettingThere": "Train via Saint-Gervais, or bus from Geneva airport",
+    "tips": [
+      "Check the weather before buying cable car tickets",
+      "Bring warm layers — it's cold at the top even in summer",
+      "The Montenvers train goes to the Mer de Glace glacier"
+    ],
+    "coords": {
+      "lat": 45.9231,
+      "lon": 6.8697
+    }
+  },
+  {
+    "id": "loire-chateaux",
+    "name": "Château de Chambord",
+    "location": "Loire Valley",
+    "type": "History",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Aerial_image_of_Ch%C3%A2teau_de_Chambord_%28view_from_the_southeast%29.jpg/1280px-Aerial_image_of_Ch%C3%A2teau_de_Chambord_%28view_from_the_southeast%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "The largest of the Loire Valley châteaux, Chambord was built for King François I with a famous double-helix staircase possibly inspired by Leonardo da Vinci. It sits in a walled forest park.",
+    "gallery": [
+      {
+        "caption": "Château de Chambord",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Aerial_image_of_Ch%C3%A2teau_de_Chambord_%28view_from_the_southeast%29.jpg/1280px-Aerial_image_of_Ch%C3%A2teau_de_Chambord_%28view_from_the_southeast%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Château de Chambord",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Aerial_image_of_Ch%C3%A2teau_de_Chambord_%28view_from_the_southeast%29.jpg/1280px-Aerial_image_of_Ch%C3%A2teau_de_Chambord_%28view_from_the_southeast%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Plan of the château as engraved by Jacques Androuet du Cerceau (1576)",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/ChambordGrundriss.png/1280px-ChambordGrundriss.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "The château and decorative moat viewed from the north-west (2015)",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Ch%C3%A2teau_de_Chambord_-_19-08-2015_-_Arnaud_Scherer.jpg/1280px-Ch%C3%A2teau_de_Chambord_-_19-08-2015_-_Arnaud_Scherer.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "The elaborately developed roofline. The keep's façade is asymmetrical, with the exception",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/ChambordRoof.jpg/500px-ChambordRoof.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "The double-spiral staircase",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Escalier-central-de-face.jpg/1280px-Escalier-central-de-face.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "Half day",
+    "entry": "Paid (approx. €16)",
+    "bestTime": "Apr–Oct",
+    "hours": "Daily, about 9:00–18:00",
+    "gettingThere": "Train to Blois, then shuttle bus in season",
+    "tips": [
+      "Climb the double staircase to the roof terraces",
+      "Rent a bike to explore the park",
+      "Combine with other châteaux like Chenonceau"
+    ],
+    "coords": {
+      "lat": 47.61611,
+      "lon": 1.51722
+    },
+    "website": "https://www.chambord.org"
+  },
+  {
+    "id": "louvre",
+    "name": "Louvre Museum",
+    "location": "1st arrondissement, Paris",
+    "type": "Culture",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Louvre_Museum_Wikimedia_Commons.jpg/1280px-Louvre_Museum_Wikimedia_Commons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "The world's most visited museum, in a former royal palace, holds the Mona Lisa, the Venus de Milo and thousands of masterpieces. The glass pyramid entrance is one of Paris's most recognisable sights.",
+    "gallery": [
+      {
+        "caption": "Louvre Museum",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Louvre_Museum_Wikimedia_Commons.jpg/1280px-Louvre_Museum_Wikimedia_Commons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Louvre Museum",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Louvre_Museum_Wikimedia_Commons.jpg/1280px-Louvre_Museum_Wikimedia_Commons.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Aerial view of the Tuileries Gardens on the left, with the Louvre Palace on the right (201",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Paris_-_Orthophotographie_-_2018_-_Palais_du_Louvre_02.jpg/1280px-Paris_-_Orthophotographie_-_2018_-_Palais_du_Louvre_02.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Below-ground portions of the medieval Louvre are still visible.[22]: 32",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Donjon_chateau_louvre.JPG/500px-Donjon_chateau_louvre.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Antonio Canova's Psyche Revived by Cupid's Kiss was commissioned in 1787 and donated in 18",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Amor-Psyche-Canova-JBU02.JPG/1280px-Amor-Psyche-Canova-JBU02.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "The Venus de Milo was added to the Louvre's collection during the reign of Louis XVIII.",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/MG-Paris-Aphrodite_of_Milos_edited.jpg/1280px-MG-Paris-Aphrodite_of_Milos_edited.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "3–4 hours",
+    "entry": "Paid; book a timed slot (approx. €22)",
+    "bestTime": "Weekday mornings or late openings",
+    "hours": "Wed–Mon, about 9:00–18:00 (closed Tuesdays)",
+    "gettingThere": "Métro Palais-Royal–Musée du Louvre (lines 1, 7)",
+    "tips": [
+      "Book online — timed tickets are required",
+      "Free for under-26s from the EU",
+      "Use the Carrousel entrance for shorter queues"
+    ],
+    "coords": {
+      "lat": 48.8611,
+      "lon": 2.3358
+    },
+    "website": "https://www.louvre.fr"
+  },
+  {
+    "id": "notre-dame",
+    "name": "Notre-Dame de Paris",
+    "location": "Île de la Cité, Paris",
+    "type": "History",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Notre-Dame_de_Paris%2C_4_October_2017.jpg/1280px-Notre-Dame_de_Paris%2C_4_October_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "The Gothic cathedral reopened in December 2024 after five years of restoration following the 2019 fire. Admire the rose windows, the restored spire and the flying buttresses beside the Seine.",
+    "gallery": [
+      {
+        "caption": "Notre-Dame de Paris",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Notre-Dame_de_Paris%2C_4_October_2017.jpg/1280px-Notre-Dame_de_Paris%2C_4_October_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Notre-Dame de Paris",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Notre-Dame_de_Paris%2C_4_October_2017.jpg/1280px-Notre-Dame_de_Paris%2C_4_October_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "The Cathedral in 1699",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/ND_de_Paris_1699.jpg/1280px-ND_de_Paris_1699.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "The church restored by Viollet-le-Duc (1860s)",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/%C3%89douard_Baldus_-_Notre-Dame_de_Paris.jpg/1280px-%C3%89douard_Baldus_-_Notre-Dame_de_Paris.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Henri Matisse, Notre-Dame de Paris, 1937, etching",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Henri_Matisse_La_Cit%C3%A9%E2%80%93Notre-Dame_Etching_1937.jpg/1280px-Henri_Matisse_La_Cit%C3%A9%E2%80%93Notre-Dame_Etching_1937.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Cathedral fire (April 15 2019)",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Notre_Dame_on_fire_15042019-1.jpg/1280px-Notre_Dame_on_fire_15042019-1.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "1–2 hours",
+    "entry": "Cathedral free (towers paid)",
+    "bestTime": "Early morning to avoid queues",
+    "hours": "Daily, about 7:50–19:00",
+    "gettingThere": "Métro Cité (line 4) or RER B/C Saint-Michel–Notre-Dame",
+    "tips": [
+      "Reserve a free time slot online to skip the queue",
+      "Walk around to the garden behind the cathedral",
+      "Visit Sainte-Chapelle nearby for stunning stained glass"
+    ],
+    "coords": {
+      "lat": 48.85306,
+      "lon": 2.35
+    },
+    "website": "https://www.notredamedeparis.fr"
+  },
+  {
+    "id": "sacre-coeur",
+    "name": "Sacré-Cœur & Montmartre",
+    "location": "18th arrondissement, Paris",
+    "type": "Landmark",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Le_sacre_coeur.jpg/1280px-Le_sacre_coeur.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "The white-domed basilica sits at the top of Montmartre hill with one of the best free views over Paris. Around it, artists paint in Place du Tertre and charming streets lead past cafés and vineyards.",
+    "gallery": [
+      {
+        "caption": "Sacré-Cœur & Montmartre",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Le_sacre_coeur.jpg/1280px-Le_sacre_coeur.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Sacré-Cœur & Montmartre",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Le_sacre_coeur.jpg/1280px-Le_sacre_coeur.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Alexandre Legentil (photo by Nadar)",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Legentil%2C_Alexandre%2C_Nadar%2C_Gallica.jpg/1280px-Legentil%2C_Alexandre%2C_Nadar%2C_Gallica.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Sacré-Cœur & Montmartre",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Louis-%C3%89mile_Durandelle%2C_Construction_du_Sacr%C3%A9-C%C5%93ur%2C_1882.jpg/960px-Louis-%C3%89mile_Durandelle%2C_Construction_du_Sacr%C3%A9-C%C5%93ur%2C_1882.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Sacré-Cœur & Montmartre",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Cl%C3%A9ment_Maurice_Paris_en_plein_air%2C_BUC%2C_1897%2C161_Le_Sacr%C3%A9-C%C5%93ur.jpg/960px-Cl%C3%A9ment_Maurice_Paris_en_plein_air%2C_BUC%2C_1897%2C161_Le_Sacr%C3%A9-C%C5%93ur.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Sacré-Cœur & Montmartre",
+        "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4f/75-Paris-Funiculaire_et_Basilique_du_Sacr%C3%A9-Coeur_de_Montmartre-ND.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled"
+      }
+    ],
+    "duration": "2–3 hours",
+    "entry": "Basilica free; dome paid",
+    "bestTime": "Sunset for the view",
+    "hours": "Basilica daily, about 6:30–22:30",
+    "gettingThere": "Métro Anvers (line 2), then funicular or stairs",
+    "tips": [
+      "Take the funicular to save the climb",
+      "Watch out for street hustlers at the bottom of the steps",
+      "Wander Rue de l'Abreuvoir for classic Paris photos"
+    ],
+    "coords": {
+      "lat": 48.8867,
+      "lon": 2.3431
+    },
+    "website": "https://www.sacre-coeur-montmartre.com"
+  },
+  {
+    "id": "pont-du-gard",
+    "name": "Pont du Gard",
+    "location": "Gard, Occitanie",
+    "type": "History",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Pont_du_Gard_BLS.jpg/1280px-Pont_du_Gard_BLS.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "A 2,000-year-old Roman aqueduct bridge, nearly 50 metres high, crossing the Gardon river. It's the tallest Roman aqueduct bridge still standing, with a museum and river beaches for swimming in summer.",
+    "gallery": [
+      {
+        "caption": "Pont du Gard",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Pont_du_Gard_BLS.jpg/1280px-Pont_du_Gard_BLS.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Pont du Gard",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Pont_du_Gard_BLS.jpg/1280px-Pont_du_Gard_BLS.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Pont du Gard's stone blocks, some of which weigh up to six tons, were precisely cut to fit",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Pont_du_Gard_HDR.jpg/1280px-Pont_du_Gard_HDR.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Pont du Gard viewed from Gardon river",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Pont_du_Gard_HDR_2.jpg/1280px-Pont_du_Gard_HDR_2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Pont du Gard viewed from adjacent bridge",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Pont_du_Gard_pont_moderne.jpg/1280px-Pont_du_Gard_pont_moderne.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Cross section of the Pont du Gard (right) and the 18th-century bridge built alongside (lef",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Cross_section_Pont_du_Gard_1875.jpg/500px-Cross_section_Pont_du_Gard_1875.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "Half day",
+    "entry": "Paid site entry (approx. €10 per person)",
+    "bestTime": "May–Sep; swimming in summer",
+    "hours": "Daily, about 9:00–19:00 (varies by season)",
+    "gettingThere": "About 30 minutes by car from Avignon or Nîmes",
+    "tips": [
+      "Bring swimwear — the river below is great on hot days",
+      "Walk across the lower level of the bridge",
+      "Visit the museum to learn how it was built"
+    ],
+    "coords": {
+      "lat": 43.94722,
+      "lon": 4.53556
+    },
+    "website": "https://www.pontdugard.fr"
+  },
+  {
+    "id": "calanques",
+    "name": "Calanques National Park",
+    "location": "Marseille to Cassis",
+    "type": "Nature",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/En-Vau_calanque_4.jpg/1280px-En-Vau_calanque_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Steep white limestone cliffs and turquoise inlets stretch along the coast between Marseille and Cassis. Hike to secluded coves like Sugiton and En-Vau, or see them by boat.",
+    "gallery": [
+      {
+        "caption": "Calanques National Park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/En-Vau_calanque_4.jpg/1280px-En-Vau_calanque_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Calanques National Park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/En-Vau_calanque_4.jpg/1280px-En-Vau_calanque_4.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Calanques National Park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Calanque_de_Sugiton_vue_d%27en_haut.JPG/960px-Calanque_de_Sugiton_vue_d%27en_haut.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Calanques National Park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/2015-30-04-Les-Calanques_0064.jpg/250px-2015-30-04-Les-Calanques_0064.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Calanques National Park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Vue_de_la_calanque_d%27En-Vau.jpg/960px-Vue_de_la_calanque_d%27En-Vau.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Calanques National Park",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Calanques_depuis_le_sentier_de_randonn%C3%A9e.jpg/960px-Calanques_depuis_le_sentier_de_randonn%C3%A9e.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "Half to full day",
+    "entry": "Free",
+    "bestTime": "Apr–Jun and Sep–Oct",
+    "hours": "Open; some areas close on high fire-risk days in summer",
+    "gettingThere": "Bus from Marseille to Luminy, or boat from Cassis",
+    "tips": [
+      "Check if trails are open in summer due to fire risk",
+      "Bring lots of water — there are no shops in the coves",
+      "Boat tours from Cassis are easiest for families"
+    ],
+    "coords": {
+      "lat": 43.21667,
+      "lon": 5.46667
+    },
+    "website": "https://www.calanques-parcnational.fr"
+  },
+  {
+    "id": "rocamadour",
+    "name": "Rocamadour",
+    "location": "Lot, Occitanie",
+    "type": "History",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Rocamadour%2C_Lot%2C_Midi-Pyr%C3%A9n%C3%A9es%2C_france.jpg/1280px-Rocamadour%2C_Lot%2C_Midi-Pyr%C3%A9n%C3%A9es%2C_france.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "A medieval pilgrimage village clinging to a 120-metre cliff above a canyon. Climb the Grand Escalier to its chapels and sanctuary, with a castle and ramparts at the top.",
+    "gallery": [
+      {
+        "caption": "Rocamadour",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Rocamadour%2C_Lot%2C_Midi-Pyr%C3%A9n%C3%A9es%2C_france.jpg/1280px-Rocamadour%2C_Lot%2C_Midi-Pyr%C3%A9n%C3%A9es%2C_france.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Rocamadour",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Rocamadour%2C_Lot%2C_Midi-Pyr%C3%A9n%C3%A9es%2C_france.jpg/1280px-Rocamadour%2C_Lot%2C_Midi-Pyr%C3%A9n%C3%A9es%2C_france.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Alleged fragment of Durandal in Rocamadour",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Rocam_durandal_082005.jpg/1280px-Rocam_durandal_082005.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Rocamadour",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Rocamadour2_082005.jpg/1280px-Rocamadour2_082005.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Chapelle de l'Hospitalet",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Chapelle_de_l%27Hospitalet_in_Rocamadour.jpg/1280px-Chapelle_de_l%27Hospitalet_in_Rocamadour.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Lower village",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Rocamadour%27s_Porte_Basse.jpg/1280px-Rocamadour%27s_Porte_Basse.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "Half day",
+    "entry": "Village free; ramparts small fee",
+    "bestTime": "Spring and autumn",
+    "hours": "Open all the time; shops daytime",
+    "gettingThere": "By car, or train to Rocamadour-Padirac station",
+    "tips": [
+      "The view from L'Hospitalet is the best photo spot",
+      "Lifts save the climb if needed",
+      "Visit the Gouffre de Padirac cave nearby"
+    ],
+    "coords": {
+      "lat": 44.8003,
+      "lon": 1.6186
+    }
+  },
+  {
+    "id": "nice-promenade",
+    "name": "Promenade des Anglais",
+    "location": "Nice, Côte d'Azur",
+    "type": "Lifestyle",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/CollineDuChateau_NiceFrance2022.png/1280px-CollineDuChateau_NiceFrance2022.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "The famous 7 km seafront promenade curves along the blue Baie des Anges in Nice. Stroll, cycle or relax on the pebble beaches, then explore the colourful old town and Cours Saleya market.",
+    "gallery": [
+      {
+        "caption": "Promenade des Anglais",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/CollineDuChateau_NiceFrance2022.png/1280px-CollineDuChateau_NiceFrance2022.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Promenade des Anglais at sunset, from the Colline du Château",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/CollineDuChateau_NiceFrance2022.png/1280px-CollineDuChateau_NiceFrance2022.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Promenade des Anglais, next to the beach",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Promenade_des_Anglais_in_Nice.jpg/1280px-Promenade_des_Anglais_in_Nice.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Beachfront",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Beach%2C_Nice_France.JPG/1280px-Beach%2C_Nice_France.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "Half day",
+    "entry": "Free",
+    "bestTime": "May–Oct",
+    "hours": "Open all the time",
+    "gettingThere": "Train or tram to central Nice; airport tram line 2",
+    "tips": [
+      "Climb Castle Hill for the classic view over the bay",
+      "Try socca, a chickpea pancake from Nice",
+      "Bring water shoes — the beaches are pebbly"
+    ],
+    "coords": {
+      "lat": 43.695,
+      "lon": 7.265
+    }
+  },
+  {
+    "id": "strasbourg-cathedral",
+    "name": "Strasbourg Cathedral",
+    "location": "Strasbourg, Alsace",
+    "type": "History",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Strasbourg_Cathedral_Exterior_-_Diliff.jpg/1280px-Strasbourg_Cathedral_Exterior_-_Diliff.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "A masterpiece of Gothic architecture in pink sandstone, once the world's tallest building. Inside, the astronomical clock comes to life every day, and the platform offers views across the old town.",
+    "gallery": [
+      {
+        "caption": "Strasbourg Cathedral",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Strasbourg_Cathedral_Exterior_-_Diliff.jpg/1280px-Strasbourg_Cathedral_Exterior_-_Diliff.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Strasbourg Cathedral",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Strasbourg_Cathedral_Exterior_-_Diliff.jpg/1280px-Strasbourg_Cathedral_Exterior_-_Diliff.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Strasbourg Cathedral",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Figure_3_la_tour_de_crois%C3%A9e_en_forme_de_mitre%2C_dessin_de_la_cath%C3%A9drale_en_1671%2C_d%C3%A9tail.jpg/330px-Figure_3_la_tour_de_crois%C3%A9e_en_forme_de_mitre%2C_dessin_de_la_cath%C3%A9drale_en_1671%2C_d%C3%A9tail.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Strasbourg Cathedral",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Vo%C3%BBte_crypte_Cath%C3%A9drale_Notre-Dame_de_Strasbourg_nov_2014_02.jpg/960px-Vo%C3%BBte_crypte_Cath%C3%A9drale_Notre-Dame_de_Strasbourg_nov_2014_02.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Strasbourg Cathedral",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/130901_strassburger_muenster_401.jpg/960px-130901_strassburger_muenster_401.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Drawing A′, c. 1260. One of the oldest surviving architectural drawings of the cathedral.",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Dessin_A%27.jpg/500px-Dessin_A%27.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "1–2 hours",
+    "entry": "Cathedral free; platform small fee",
+    "bestTime": "December for the Christmas market",
+    "hours": "Daily, about 8:30–18:45",
+    "gettingThere": "Tram to Langstross or Broglie in Strasbourg",
+    "tips": [
+      "See the astronomical clock procession at 12:30",
+      "Climb the platform for the view over the rooftops",
+      "Explore Petite France quarter nearby"
+    ],
+    "coords": {
+      "lat": 48.58167,
+      "lon": 7.75083
+    },
+    "website": "https://www.cathedrale-strasbourg.fr"
+  },
+  {
+    "id": "arc-de-triomphe",
+    "name": "Arc de Triomphe",
+    "location": "8th arrondissement, Paris",
+    "type": "Landmark",
+    "country": "france",
+    "gradientColors": [
+      "#0B2545",
+      "#13315C"
+    ],
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Arc_de_Triomphe_-_Ao%C3%BBt_2026.jpg/1280px-Arc_de_Triomphe_-_Ao%C3%BBt_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "desc": "Napoleon's triumphal arch stands at the top of the Champs-Élysées above the Tomb of the Unknown Soldier. Climb to the rooftop for views down twelve avenues radiating from the Étoile.",
+    "gallery": [
+      {
+        "caption": "Arc de Triomphe",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Arc_de_Triomphe_-_Ao%C3%BBt_2026.jpg/1280px-Arc_de_Triomphe_-_Ao%C3%BBt_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      },
+      {
+        "caption": "Arc de Triomphe",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Arc_de_Triomphe_-_Ao%C3%BBt_2026.jpg/1280px-Arc_de_Triomphe_-_Ao%C3%BBt_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Avenues radiate from the Arc de Triomphe at the Place Charles de Gaulle. Paving stones tra",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Paris_-_Orthophotographie_-_2018_-_Place_Charles-de-Gaulle_02.jpg/1280px-Paris_-_Orthophotographie_-_2018_-_Place_Charles-de-Gaulle_02.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "The Battle of Austerlitz, 2 December 1805, painting by François Gérard displayed in the Ga",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/La_bataille_d%27Austerlitz._2_decembre_1805_%28Fran%C3%A7ois_G%C3%A9rard%29.jpg/1280px-La_bataille_d%27Austerlitz._2_decembre_1805_%28Fran%C3%A7ois_G%C3%A9rard%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Arc de Triomphe",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Barri%C3%A8re_de_l%27%C3%A9toile%2C_QB.244a_%28cropped%29.jpg/960px-Barri%C3%A8re_de_l%27%C3%A9toile%2C_QB.244a_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      },
+      {
+        "caption": "Arc de Triomphe",
+        "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Funerailles_de_l%27Empereur_Napoleon.png/960px-Funerailles_de_l%27Empereur_Napoleon.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      }
+    ],
+    "duration": "1–2 hours",
+    "entry": "Paid rooftop access (approx. €16)",
+    "bestTime": "Sunset; evening flame ceremony at 18:30",
+    "hours": "Daily, about 10:00–23:00",
+    "gettingThere": "Métro Charles de Gaulle–Étoile (lines 1, 2, 6) — use the underground passage",
+    "tips": [
+      "Never cross the roundabout — use the pedestrian tunnel",
+      "See the flame rekindled daily at 18:30",
+      "Walk down the Champs-Élysées afterwards"
+    ],
+    "coords": {
+      "lat": 48.87378,
+      "lon": 2.29503
+    },
+    "website": "https://www.paris-arc-de-triomphe.fr"
+  }
 ];

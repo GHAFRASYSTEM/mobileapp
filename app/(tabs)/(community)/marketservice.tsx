@@ -2,6 +2,8 @@ import { StyleSheet, Text, View, ScrollView, TouchableOpacity } from 'react-nati
 import React, { useState } from 'react'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useColors } from '@/constants/Colors'
+import EmojiIcon, { stripEmoji } from '@/components/ui/EmojiIcon';
+import { Ionicons } from '@expo/vector-icons';
 
 type Tab = 'services' | 'products'
 
@@ -67,7 +69,7 @@ const marketservice = () => {
 
       {/* Empty state */}
       <View style={[styles.emptyCard, { backgroundColor: C.surface, borderColor: C.border }]}>
-        <Text style={styles.emptyIllustration}>🛍️</Text>
+        <Ionicons name="bag-handle-outline" size={44} color={C.textMuted} style={{ marginBottom: 8 }} />
         <Text style={[styles.emptyTitle, { color: C.textPrimary }]}>
           No {activeTab === 'services' ? 'Services' : 'Products'} Listed
         </Text>
@@ -85,7 +87,7 @@ const marketservice = () => {
           { label: 'Cities', value: '—', icon: '📍' },
         ].map((stat) => (
           <View key={stat.label} style={[styles.statCard, { backgroundColor: C.surface, borderColor: C.border }]}>
-            <Text style={styles.statIcon}>{stat.icon}</Text>
+            <EmojiIcon emoji={stat.icon} size={20} color={C.primary} />
             <Text style={[styles.statValue, { color: C.textPrimary }]}>{stat.value}</Text>
             <Text style={[styles.statLabel, { color: C.textMuted }]}>{stat.label}</Text>
           </View>

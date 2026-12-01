@@ -39,7 +39,7 @@ export default function Lightbox({
   return (
     <Modal visible={visible} animationType="fade" statusBarTranslucent>
       <View style={styles.root}>
-        <StatusBar barStyle="light-content" backgroundColor="#000" />
+        <StatusBar barStyle="light-content" />
 
         {/* Top bar */}
         <SafeAreaView>

@@ -1,3 +1,4 @@
+import { useNotificationNudge } from '@/hooks/useNotificationNudge';
 import React from 'react';
 import {
   View, Text, StyleSheet, ScrollView, StatusBar,
@@ -13,16 +14,17 @@ import AttendanceHistoryList from '@/components/Lists/AttendanceHistoryList';
 import { useAttendance } from '@/hooks/attendance/useAttendance';
 
 export default function AttendanceScreen() {
+  useNotificationNudge('attendance');
   const C      = useColors();
   const insets = useSafeAreaInsets();
   const {
     year, current, history, loading, refreshing, meetingError, historyError,
-    code, setCode, phase, feedback, submit, refresh, retryLoad, clearFeedback,
+    phase, feedback, submit, refresh, retryLoad, clearFeedback,
   } = useAttendance();
 
   return (
     <View style={[styles.root, { backgroundColor: C.background }]}>
-      <StatusBar barStyle="light-content" backgroundColor={C.header} />
+      <StatusBar barStyle="light-content" />
       <ScreenHeader title="Attendance" showBack backRoute="/(tabs)/(community)" />
 
       {loading ? (
@@ -50,8 +52,6 @@ export default function AttendanceScreen() {
             {current ? (
               <AttendanceStatusCard
                 current={current}
-                code={code}
-                onChangeCode={setCode}
                 phase={phase}
                 feedback={feedback}
                 onSubmit={submit}

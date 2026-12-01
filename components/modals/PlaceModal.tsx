@@ -1,417 +1,165 @@
-// ─────────────────────────────────────────────
-//  PlaceModal.tsx  –  Bottom-sheet modal for place detail
-// ─────────────────────────────────────────────
-import type { PlaceItem } from "@/assets/data/tourData/tourTypes";
-import { useColors } from "@/constants/Colors";
-import { LinearGradient } from "expo-linear-gradient";
-import React from "react";
-import {
-  Dimensions,
-  Image,
-  Modal,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+// Place details: swipeable photo gallery, visitor info, map + website.
+import React, { useState } from 'react';
+import { Linking, Modal, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useColors } from '@/constants/Colors';
+import type { PlaceItem } from '@/assets/data/tourData/tourTypes';
 
-const { width: SCREEN_W } = Dimensions.get("window");
+type IconName = React.ComponentProps<typeof Ionicons>['name'];
+type Props = { place: PlaceItem | null; visible: boolean; onClose: () => void };
 
-interface Props {
-  place: PlaceItem | null;
-  visible: boolean;
-  onClose: () => void;
+function openMaps(p: PlaceItem) {
+  const q = p.coords ? `${p.coords.lat},${p.coords.lon}` : encodeURIComponent(`${p.name}, ${p.location}`);
+  const label = encodeURIComponent(p.name);
+  const url = Platform.OS === 'ios'
+    ? `http://maps.apple.com/?q=${label}&ll=${q}`
+    : `https://www.google.com/maps/search/?api=1&query=${q}`;
+  Linking.openURL(url).catch(() => Linking.openURL(`https://www.google.com/maps/search/?api=1&query=${q}`));
 }
 
 export default function PlaceModal({ place, visible, onClose }: Props) {
   const C = useColors();
-
+  const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const [page, setPage] = useState(0);
   if (!place) return null;
 
-  const isGhana = place.country === "ghana";
+  const photos = place.gallery.length ? place.gallery : [{ caption: place.name, imageUrl: place.imageUrl }];
+  const accent = place.country === 'ghana' ? '#006B3F' : '#002395';
 
-  const stripeColors: [string, string, string] = isGhana
-    ? ["#CE1126", "#FCD116", "#006B3F"]
-    : ["#002395", "#FFFFFF", "#ED2939"];
-
-  const badgeBg = isGhana ? C.primarySubtle : C.blueSubtle;
-  const badgeText = isGhana ? C.primary : C.blue;
-  const ctaBg = isGhana ? C.primary : C.blue;
-  const tipsBorderColor = isGhana ? C.gold : C.blue;
-
-  const ratingStars = "★★★★★".slice(0, Math.round(Number(place.rating)));
+  const facts: { icon: IconName; label: string; value: string }[] = [
+    { icon: 'time-outline',     label: 'Time needed',   value: place.duration },
+    { icon: 'ticket-outline',   label: 'Entry',         value: place.entry },
+    { icon: 'sunny-outline',    label: 'Best time',     value: place.bestTime },
+    { icon: 'alarm-outline',    label: 'Opening hours', value: place.hours },
+  ];
 
   return (
-    <Modal
-      visible={visible}
-      transparent
-      animationType="slide"
-      statusBarTranslucent
-      onRequestClose={onClose}
-    >
-      {/* ── Dim overlay: only tapping THIS backdrop closes the modal ── */}
-      <View style={styles.overlay}>
-        <Pressable style={styles.backdropHitArea} onPress={onClose} />
-
-        {/* ── Sheet: sits above the backdrop, does NOT propagate taps up ── */}
-        <View style={[styles.sheet, { backgroundColor: C.background }]}>
-          {/* Drag Handle */}
-          <View style={[styles.handle, { backgroundColor: C.border }]} />
-
-          {/* ── Scrollable Content ── */}
-          <ScrollView
-            showsVerticalScrollIndicator={false}
-            bounces
-            nestedScrollEnabled       // ← critical on Android
-            keyboardShouldPersistTaps="handled"
-            contentContainerStyle={styles.scrollContent}
-          >
-            {/* Hero Image */}
-            <View style={styles.heroWrap}>
-              <Image
-                source={{ uri: place.imageUrl }}
-                style={styles.heroImage}
-                resizeMode="cover"
-              />
-
-              <LinearGradient
-                colors={stripeColors}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-                style={styles.countryStripe}
-              />
-
-              <TouchableOpacity
-                style={styles.closeBtn}
-                onPress={onClose}
-                hitSlop={12}
-              >
-                <Text style={styles.closeBtnText}>✕</Text>
-              </TouchableOpacity>
-
-              <LinearGradient
-                colors={["transparent", "rgba(0,0,0,0.35)"]}
-                style={styles.heroOverlay}
-              />
-            </View>
-
-            {/* Main Content */}
-            <View style={styles.body}>
-              {/* Pre-title */}
-              <Text style={[styles.preTitle, { color: C.textMuted }]}>
-                {place.pretitle ??
-                  (isGhana
-                    ? `🇬🇭 Ghana · ${place.type}`
-                    : `🇫🇷 France · ${place.type}`)}
-              </Text>
-
-              {/* Title */}
-              <Text style={[styles.title, { color: C.textPrimary }]}>
-                {place.name}
-              </Text>
-
-              {/* Rating */}
-              <View style={styles.ratingRow}>
-                <Text style={[styles.stars, { color: C.gold }]}>
-                  {ratingStars}
-                </Text>
-                <Text style={[styles.ratingCount, { color: C.textMuted }]}>
-                  {"  "}
-                  {typeof place.reviews === "number"
-                    ? `${place.reviews.toLocaleString()} reviews`
-                    : place.reviews}
-                </Text>
-
-                <View
-                  style={[
-                    styles.badge,
-                    { backgroundColor: badgeBg, marginLeft: "auto" },
-                  ]}
-                >
-                  <Text style={[styles.badgeText, { color: badgeText }]}>
-                    {isGhana ? "🇬🇭 Ghana" : "🇫🇷 France"}
-                  </Text>
+    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose} onShow={() => setPage(0)}>
+      <View style={{ flex: 1, backgroundColor: C.background }}>
+        <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 40 }} showsVerticalScrollIndicator={false}>
+          {/* Gallery */}
+          <View style={{ height: 340, backgroundColor: place.gradientColors[0] }}>
+            <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false}
+              onMomentumScrollEnd={e => setPage(Math.round(e.nativeEvent.contentOffset.x / width))}>
+              {photos.map((ph, i) => (
+                <View key={i} style={{ width, height: 340 }}>
+                  <Image source={{ uri: ph.imageUrl }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} cachePolicy="memory-disk" />
+                  <LinearGradient colors={['rgba(0,0,0,0.35)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0.6)']} style={StyleSheet.absoluteFill} />
+                  {ph.caption !== place.name && <Text style={styles.caption} numberOfLines={2}>{ph.caption}</Text>}
                 </View>
+              ))}
+            </ScrollView>
+            <TouchableOpacity onPress={onClose} style={[styles.close, { top: Platform.OS === 'ios' ? 14 : insets.top + 10 }]} accessibilityLabel="Close">
+              <Ionicons name="close" size={22} color="#fff" />
+            </TouchableOpacity>
+            {photos.length > 1 && (
+              <View style={styles.dots}>
+                {photos.map((_, i) => <View key={i} style={[styles.dot, i === page && styles.dotActive]} />)}
               </View>
+            )}
+          </View>
 
-              {/* Description */}
-              <Text style={[styles.desc, { color: C.textSecondary }]}>
-                {place.desc}
-              </Text>
-
-              {/* Gallery */}
-              <Text style={[styles.sectionLabel, { color: C.textPrimary }]}>
-                📸 Gallery
-              </Text>
-              <View style={styles.galleryGrid}>
-                {place.gallery.map((g, i) => (
-                  <View key={i} style={styles.galleryItem}>
-                    <Image
-                      source={{ uri: g.imageUrl }}
-                      style={styles.galleryImage}
-                      resizeMode="cover"
-                    />
-                    <LinearGradient
-                      colors={["transparent", "rgba(0,0,0,0.65)"]}
-                      style={styles.galleryCapOverlay}
-                    >
-                      <Text style={styles.galleryCaption}>{g.caption}</Text>
-                    </LinearGradient>
-                  </View>
-                ))}
+          <View style={{ padding: 18, gap: 16 }}>
+            <View style={{ gap: 6 }}>
+              <View style={styles.row}>
+                <View style={[styles.pill, { backgroundColor: `${accent}18` }]}><Text style={[styles.pillText, { color: accent }]}>{place.country === 'ghana' ? 'Ghana' : 'France'}</Text></View>
+                <View style={[styles.pill, { backgroundColor: C.surface, borderWidth: 1, borderColor: C.border }]}><Text style={[styles.pillText, { color: C.textSecondary }]}>{place.type}</Text></View>
               </View>
-
-              {/* Practical Info */}
-              <Text style={[styles.sectionLabel, { color: C.textPrimary }]}>
-                🧭 Practical Info
-              </Text>
-              <View style={styles.chipsRow}>
-                {place.chips.map((chip, i) => (
-                  <View
-                    key={i}
-                    style={[
-                      styles.chip,
-                      { backgroundColor: C.surface, borderColor: C.border },
-                    ]}
-                  >
-                    <Text style={[styles.chipText, { color: C.textSecondary }]}>
-                      {chip}
-                    </Text>
-                  </View>
-                ))}
+              <Text style={[styles.title, { color: C.textPrimary }]}>{place.name}</Text>
+              <View style={styles.row}>
+                <Ionicons name="location-outline" size={15} color={C.textMuted} />
+                <Text style={{ color: C.textMuted, fontSize: 14, flex: 1 }}>{place.location}</Text>
               </View>
-
-              {/* Tips */}
-              <View
-                style={[
-                  styles.tipsBox,
-                  {
-                    backgroundColor: C.surface,
-                    borderLeftColor: tipsBorderColor,
-                  },
-                ]}
-              >
-                <Text style={[styles.tipsTitle, { color: C.textPrimary }]}>
-                  💡 Local Tips
-                </Text>
-                {place.tips.map((tip, i) => (
-                  <View key={i} style={styles.tipRow}>
-                    <Text style={[styles.tipArrow, { color: C.textMuted }]}>
-                      →
-                    </Text>
-                    <Text style={[styles.tipText, { color: C.textSecondary }]}>
-                      {tip}
-                    </Text>
-                  </View>
-                ))}
-              </View>
-
-              <View style={{ height: 40 }} />
             </View>
-          </ScrollView>
-        </View>
+
+            <View style={styles.actions}>
+              <Action icon="navigate-outline" label="Open in Maps" onPress={() => openMaps(place)} primary color={accent} />
+              {place.website && <Action icon="globe-outline" label="Official site" onPress={() => Linking.openURL(place.website!)} color={accent} />}
+            </View>
+
+            <Text style={[styles.desc, { color: C.textSecondary }]}>{place.desc}</Text>
+
+            <View style={styles.grid}>
+              {facts.map(f => (
+                <View key={f.label} style={[styles.fact, { backgroundColor: C.surface, borderColor: C.border }]}>
+                  <Ionicons name={f.icon} size={18} color={accent} />
+                  <Text style={[styles.factLabel, { color: C.textMuted }]}>{f.label}</Text>
+                  <Text style={[styles.factValue, { color: C.textPrimary }]}>{f.value}</Text>
+                </View>
+              ))}
+            </View>
+
+            <Card title="Getting there" icon="bus-outline" accent={accent}>
+              <Text style={[styles.body, { color: C.textSecondary }]}>{place.gettingThere}</Text>
+            </Card>
+
+            <Card title="Good to know" icon="bulb-outline" accent={accent}>
+              {place.tips.map((t, i) => (
+                <View key={i} style={styles.tip}>
+                  <Ionicons name="checkmark-circle" size={16} color={accent} style={{ marginTop: 1 }} />
+                  <Text style={[styles.body, { color: C.textSecondary, flex: 1 }]}>{t}</Text>
+                </View>
+              ))}
+            </Card>
+
+            <Text style={[styles.credit, { color: C.textMuted }]}>
+              Photos: Wikimedia Commons contributors. Prices and hours are approximate — check the official site before you go.
+            </Text>
+          </View>
+        </ScrollView>
       </View>
     </Modal>
   );
 }
 
+function Action({ icon, label, onPress, primary, color }: { icon: IconName; label: string; onPress: () => void; primary?: boolean; color: string }) {
+  const C = useColors();
+  return (
+    <TouchableOpacity onPress={onPress} style={[styles.action, primary ? { backgroundColor: color } : { borderWidth: 1.5, borderColor: color, backgroundColor: C.surface }]}>
+      <Ionicons name={icon} size={17} color={primary ? '#fff' : color} />
+      <Text style={[styles.actionText, { color: primary ? '#fff' : color }]}>{label}</Text>
+    </TouchableOpacity>
+  );
+}
+
+function Card({ title, icon, accent, children }: { title: string; icon: IconName; accent: string; children: React.ReactNode }) {
+  const C = useColors();
+  return (
+    <View style={[styles.card, { backgroundColor: C.surface, borderColor: C.border }]}>
+      <View style={[styles.row, { marginBottom: 8 }]}>
+        <Ionicons name={icon} size={17} color={accent} />
+        <Text style={[styles.cardTitle, { color: C.textPrimary }]}>{title}</Text>
+      </View>
+      {children}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    backgroundColor: "rgba(0,0,0,0.62)",
-    justifyContent: "flex-end",
-  },
-
-  // Full-screen invisible tap target BEHIND the sheet → closes modal
-  backdropHitArea: {
-    ...StyleSheet.absoluteFillObject,
-  },
-
-  sheet: {
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    maxHeight: "92%",
-    // ← overflow:hidden REMOVED: it clips the ScrollView's touch responder on Android
-  },
-
-  scrollContent: {
-    paddingBottom: 30,
-  },
-
-  handle: {
-    width: 40,
-    height: 4,
-    borderRadius: 2,
-    alignSelf: "center",
-    marginTop: 12,
-    marginBottom: 8,
-  },
-
-  // Hero
-  heroWrap: {
-    position: "relative",
-    height: 260,
-  },
-  heroImage: {
-    width: "100%",
-    height: "100%",
-  },
-  heroOverlay: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: 80,
-  },
-  countryStripe: {
-    height: 6,
-    width: "100%",
-    position: "absolute",
-    bottom: 0,
-  },
-  closeBtn: {
-    position: "absolute",
-    top: 14,
-    right: 14,
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: "rgba(0,0,0,0.45)",
-    alignItems: "center",
-    justifyContent: "center",
-    zIndex: 10,
-  },
-  closeBtnText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "700",
-  },
-
-  // Body
-  body: {
-    paddingHorizontal: 20,
-    paddingTop: 10,
-    paddingBottom: 20,
-  },
-
-  preTitle: {
-    fontSize: 11,
-    fontWeight: "700",
-    textTransform: "uppercase",
-    letterSpacing: 1,
-    marginBottom: 6,
-  },
-  title: {
-    fontFamily: "PlayfairDisplay-Bold",
-    fontSize: 24,
-    fontWeight: "900",
-    lineHeight: 30,
-    marginBottom: 8,
-  },
-  ratingRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 16,
-  },
-  stars: { fontSize: 15 },
-  ratingCount: { fontSize: 13 },
-  badge: {
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    borderRadius: 20,
-  },
-  badgeText: {
-    fontSize: 11.5,
-    fontWeight: "600",
-  },
-  desc: {
-    fontSize: 15,
-    lineHeight: 23,
-    marginBottom: 24,
-  },
-  sectionLabel: {
-    fontSize: 13.5,
-    fontWeight: "700",
-    marginBottom: 10,
-  },
-
-  // Gallery
-  galleryGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 10,
-    marginBottom: 24,
-  },
-  galleryItem: {
-    width: (SCREEN_W - 50) / 2,
-    height: 110,
-    borderRadius: 14,
-    overflow: "hidden",
-    position: "relative",
-  },
-  galleryImage: {
-    width: "100%",
-    height: "100%",
-  },
-  galleryCapOverlay: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    paddingHorizontal: 10,
-    paddingBottom: 8,
-    paddingTop: 24,
-  },
-  galleryCaption: {
-    color: "#fff",
-    fontSize: 11,
-    fontWeight: "600",
-    textShadowColor: "rgba(0,0,0,0.6)",
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 3,
-  },
-
-  // Chips & Tips
-  chipsRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8,
-    marginBottom: 24,
-  },
-  chip: {
-    borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 13,
-    paddingVertical: 7,
-  },
-  chipText: {
-    fontSize: 12.5,
-    fontWeight: "500",
-  },
-
-  tipsBox: {
-    borderRadius: 14,
-    padding: 16,
-    marginBottom: 24,
-    borderLeftWidth: 4,
-  },
-  tipsTitle: {
-    fontSize: 13,
-    fontWeight: "700",
-    marginBottom: 10,
-  },
-  tipRow: {
-    flexDirection: "row",
-    gap: 8,
-    paddingVertical: 5,
-  },
-  tipArrow: { fontSize: 13 },
-  tipText: {
-    fontSize: 13.5,
-    flex: 1,
-    lineHeight: 19,
-  },
-
+  caption:    { position: 'absolute', left: 16, right: 16, bottom: 28, color: '#fff', fontSize: 12.5 },
+  close:      { position: 'absolute', right: 14, width: 38, height: 38, borderRadius: 19, backgroundColor: 'rgba(0,0,0,0.45)', alignItems: 'center', justifyContent: 'center' },
+  dots:       { position: 'absolute', bottom: 10, alignSelf: 'center', flexDirection: 'row', gap: 6 },
+  dot:        { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.5)' },
+  dotActive:  { width: 18, backgroundColor: '#fff' },
+  row:        { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  pill:       { borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4 },
+  pillText:   { fontSize: 12, fontWeight: '700' },
+  title:      { fontSize: 26, fontWeight: '900', letterSpacing: -0.4 },
+  actions:    { flexDirection: 'row', gap: 10 },
+  action:     { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 14, paddingVertical: 13 },
+  actionText: { fontSize: 14.5, fontWeight: '700' },
+  desc:       { fontSize: 15, lineHeight: 23 },
+  grid:       { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 },
+  fact:       { width: '48.5%', borderRadius: 16, borderWidth: 1, padding: 13, gap: 4 },
+  factLabel:  { fontSize: 11.5, fontWeight: '600', marginTop: 2 },
+  factValue:  { fontSize: 13.5, fontWeight: '700', lineHeight: 18 },
+  card:       { borderRadius: 16, borderWidth: 1, padding: 14 },
+  cardTitle:  { fontSize: 15, fontWeight: '800' },
+  body:       { fontSize: 14, lineHeight: 21 },
+  tip:        { flexDirection: 'row', gap: 8, marginBottom: 8 },
+  credit:     { fontSize: 11.5, lineHeight: 16, textAlign: 'center' },
 });

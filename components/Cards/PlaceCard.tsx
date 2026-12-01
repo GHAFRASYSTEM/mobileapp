@@ -1,205 +1,78 @@
-// ─────────────────────────────────────────────
-//  PlaceCard.tsx  –  Horizontal scroll card for a place/attraction
-// ─────────────────────────────────────────────
-import type { PlaceItem } from "@/assets/data/tourData/tourTypes";
-import { useColors } from "@/constants/Colors";
-import { LinearGradient } from "expo-linear-gradient";
-import React from "react";
-import {
-  Image,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+// Place card: full-bleed photo, soft gradient, name + quick facts.
+import React from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
+import { useColors } from '@/constants/Colors';
+import type { PlaceItem } from '@/assets/data/tourData/tourTypes';
 
-interface Props {
-  item: PlaceItem;
-  onPress: (id: string) => void;
-}
+type Props = { item: PlaceItem; onPress: (id: string) => void; variant?: 'featured' | 'list' };
 
-export default function PlaceCard({ item, onPress }: Props) {
+export default function PlaceCard({ item, onPress, variant = 'list' }: Props) {
   const C = useColors();
-
-  const isGhana = item.country === "ghana";
-  const badgeStyle = isGhana
-    ? { bg: C.primarySubtle, text: C.primary }
-    : { bg: C.blueSubtle, text: C.blue };
+  const featured = variant === 'featured';
 
   return (
     <Pressable
-      style={({ pressed }) => [
-        styles.card,
-        { backgroundColor: C.surface, opacity: pressed ? 0.93 : 1 },
-      ]}
       onPress={() => onPress(item.id)}
+      style={({ pressed }) => [featured ? styles.featured : styles.list, { opacity: pressed ? 0.92 : 1 }]}
+      accessibilityRole="button"
+      accessibilityLabel={`${item.name}, ${item.location}`}
     >
-      {/* Hero Image */}
-      <View style={styles.heroWrap}>
-        <Image
-          source={{ uri: item.imageUrl }}
-          style={styles.heroImage}
-          resizeMode="cover"
-        />
-
-        {/* Dark overlay for better text visibility */}
-        <LinearGradient
-          colors={["transparent", "rgba(0,0,0,0.45)"]}
-          style={styles.imageOverlay}
-        />
-
-        {/* Type label bottom-left */}
-        <View style={styles.typeBadge}>
-          <Text style={styles.typeLabel}>{item.type}</Text>
+      <View style={[styles.imageWrap, featured ? { height: 300 } : { height: 190 }, { backgroundColor: item.gradientColors[0] }]}>
+        <Image source={{ uri: item.imageUrl }} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} cachePolicy="memory-disk" />
+        <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.75)']} style={styles.shade} />
+        <View style={styles.topRow}>
+          <View style={styles.tag}><Text style={styles.tagText}>{item.type}</Text></View>
+          <View style={[styles.country, { backgroundColor: item.country === 'ghana' ? '#006B3F' : '#002395' }]}>
+            <Text style={styles.countryText}>{item.country === 'ghana' ? 'GHANA' : 'FRANCE'}</Text>
+          </View>
         </View>
-
-        {/* Country flag emoji top-right */}
-        <View style={styles.countryBadge}>
-          <Text style={styles.countryEmoji}>
-            {isGhana ? "🇬🇭" : "🇫🇷"}
-          </Text>
-        </View>
-      </View>
-
-      {/* Card Body */}
-      <View style={styles.body}>
-        <Text style={[styles.name, { color: C.textPrimary }]} numberOfLines={2}>
-          {item.name}
-        </Text>
-        <Text style={[styles.location, { color: C.textMuted }]}>
-          📍 {item.location}
-        </Text>
-
-        {/* Rating row */}
-        <View style={styles.ratingRow}>
-          <Text style={[styles.star, { color: C.gold }]}>★</Text>
-          <Text style={[styles.ratingNum, { color: C.textPrimary }]}>
-            {item.rating}
-          </Text>
-          <Text style={[styles.ratingCount, { color: C.textMuted }]}>
-            {"  "}
-            {typeof item.reviews === "number"
-              ? `(${item.reviews.toLocaleString()})`
-              : `(${item.reviews})`}
-          </Text>
-
-          {/* Type badge on the right */}
-          <View
-            style={[
-              styles.badge,
-              { backgroundColor: badgeStyle.bg, marginLeft: "auto" },
-            ]}
-          >
-            <Text style={[styles.badgeText, { color: badgeStyle.text }]}>
-              {item.type}
-            </Text>
+        <View style={styles.titleBox}>
+          <Text style={styles.name} numberOfLines={2}>{item.name}</Text>
+          <View style={styles.locRow}>
+            <Ionicons name="location-outline" size={13} color="rgba(255,255,255,0.9)" />
+            <Text style={styles.loc} numberOfLines={1}>{item.location}</Text>
           </View>
         </View>
       </View>
+
+      {!featured && (
+        <View style={[styles.meta, { backgroundColor: C.surface, borderColor: C.border }]}>
+          <Meta icon="time-outline" text={item.duration} />
+          <Meta icon="calendar-outline" text={item.bestTime} />
+        </View>
+      )}
     </Pressable>
   );
 }
 
+function Meta({ icon, text }: { icon: React.ComponentProps<typeof Ionicons>['name']; text: string }) {
+  const C = useColors();
+  return (
+    <View style={styles.metaItem}>
+      <Ionicons name={icon} size={14} color={C.primary} />
+      <Text style={[styles.metaText, { color: C.textSecondary }]} numberOfLines={1}>{text}</Text>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  card: {
-    width: 200,
-    borderRadius: 18,
-    overflow: "hidden",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.12,
-    shadowRadius: 12,
-    elevation: 5,
-  },
-  heroWrap: {
-    position: "relative",
-    height: 140,
-  },
-  heroImage: {
-    width: "100%",
-    height: "100%",
-  },
-  imageOverlay: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-  },
-
-  // Badges
-  typeBadge: {
-    position: "absolute",
-    bottom: 10,
-    left: 10,
-    backgroundColor: "rgba(0,0,0,0.65)",
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 6,
-  },
-  typeLabel: {
-    color: "#fff",
-    fontSize: 10,
-    fontWeight: "700",
-    textTransform: "uppercase",
-    letterSpacing: 0.5,
-  },
-  countryBadge: {
-    position: "absolute",
-    top: 10,
-    right: 10,
-    backgroundColor: "rgba(255,255,255,0.9)",
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    alignItems: "center",
-    justifyContent: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.2,
-    shadowRadius: 3,
-  },
-  countryEmoji: {
-    fontSize: 16,
-  },
-
-  // Body
-  body: {
-    padding: 12,
-  },
-  name: {
-    fontFamily: "PlayfairDisplay-Bold",
-    fontSize: 14.5,
-    fontWeight: "700",
-    lineHeight: 19,
-    marginBottom: 4,
-  },
-  location: {
-    fontSize: 12,
-    marginBottom: 8,
-  },
-  ratingRow: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  star: {
-    fontSize: 14,
-    marginRight: 2,
-  },
-  ratingNum: {
-    fontSize: 13,
-    fontWeight: "600",
-  },
-  ratingCount: {
-    fontSize: 11.5,
-  },
-  badge: {
-    paddingHorizontal: 9,
-    paddingVertical: 2.5,
-    borderRadius: 20,
-  },
-  badgeText: {
-    fontSize: 10,
-    fontWeight: "600",
-  },
+  featured:    { width: 250, borderRadius: 22, overflow: 'hidden' },
+  list:        { borderRadius: 20, overflow: 'hidden' },
+  imageWrap:   { width: '100%', justifyContent: 'flex-end' },
+  shade:       { ...StyleSheet.absoluteFill, top: '35%' },
+  topRow:      { position: 'absolute', top: 12, left: 12, right: 12, flexDirection: 'row', justifyContent: 'space-between' },
+  tag:         { backgroundColor: 'rgba(255,255,255,0.92)', borderRadius: 10, paddingHorizontal: 9, paddingVertical: 4 },
+  tagText:     { color: '#1A1A18', fontSize: 11, fontWeight: '700' },
+  country:     { borderRadius: 10, paddingHorizontal: 8, paddingVertical: 4 },
+  countryText: { color: '#fff', fontSize: 10, fontWeight: '800', letterSpacing: 0.8 },
+  titleBox:    { padding: 14, gap: 4 },
+  name:        { color: '#fff', fontSize: 19, fontWeight: '800' },
+  locRow:      { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  loc:         { color: 'rgba(255,255,255,0.9)', fontSize: 12.5, flex: 1 },
+  meta:        { flexDirection: 'row', gap: 14, paddingHorizontal: 14, paddingVertical: 11, borderWidth: 1, borderTopWidth: 0, borderBottomLeftRadius: 20, borderBottomRightRadius: 20 },
+  metaItem:    { flexDirection: 'row', alignItems: 'center', gap: 5, flexShrink: 1 },
+  metaText:    { fontSize: 12.5 },
 });

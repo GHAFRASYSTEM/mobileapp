@@ -38,7 +38,7 @@ export function DonationTab() {
         <View style={[styles.accent, { backgroundColor: C.gold }]} />
         <View style={styles.infoBody}>
           <Text style={[styles.infoTitle, { color: C.textPrimary }]}>
-            Support GHAFRA 🤝
+            Support GHAFRA
           </Text>
           <Text style={[styles.infoSub, { color: C.textSecondary }]}>
             Your generosity powers real change — from community events and cultural 
@@ -112,7 +112,7 @@ your support helps us serve anyone in need — no membership required, no bounda
           borderColor:     C.borderFocus,
         }]}>
           <Text style={[styles.successText, { color: C.textSuccess }]}>
-            🎉 Thank you for your donation!
+            Thank you for your donation!
           </Text>
         </View>
       )}

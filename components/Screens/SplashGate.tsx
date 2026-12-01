@@ -51,7 +51,7 @@ export function SplashGate() {
 
   return (
     <Animated.View
-      style={[StyleSheet.absoluteFillObject, { opacity: fadeOut, zIndex: 999 }]}
+      style={[StyleSheet.absoluteFill, { opacity: fadeOut, zIndex: 999 }]}
       pointerEvents="none"
     >
       {/* Layer 1: Independence Arch — full screen base */}
@@ -71,7 +71,7 @@ export function SplashGate() {
       {/* Layer 3: Kente — tiled over everything, barely visible */}
       <ImageBackground
         source={KenteImg}
-        style={StyleSheet.absoluteFillObject}
+        style={StyleSheet.absoluteFill}
         resizeMode="repeat"
         imageStyle={{ opacity: 0.18 }}
       />
@@ -141,14 +141,14 @@ function PulsingDots() {
 const styles = StyleSheet.create({
   // Layer 1: full-screen base
   baseImage: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     width: '100%',
     height: '100%',
   },
 
   // Layer 2: Eiffel — tall, anchored bottom-right, ghosted
   eiffelImage: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     width: '100%',
     height: '100%',
     opacity: 0.42,
@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
 
   // Layer 4: Dark green wash
   greenOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(1, 15, 7, 0.74)',
   },
 

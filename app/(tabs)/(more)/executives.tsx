@@ -17,7 +17,7 @@ export default function ExecutivesScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: C.background }]}>
-      <StatusBar barStyle="light-content" backgroundColor={C.header} />
+      <StatusBar barStyle="light-content" />
 
       <ScreenHeader
         variant="page"

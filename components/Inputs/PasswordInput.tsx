@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, Pressable, StyleSheet } from 'react-native';
+import type { TextInputInstance } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useColors } from '@/constants/Colors';
 
@@ -9,7 +10,7 @@ interface Props {
   onBlur: () => void;
   onSubmitEditing: () => void;
   error?: string | null;
-  inputRef?: React.RefObject<TextInput | null>;
+  inputRef?: React.Ref<TextInputInstance>;
 }
 
 export function PasswordInput({ value, onChangeText, onBlur, onSubmitEditing, error, inputRef }: Props) {
