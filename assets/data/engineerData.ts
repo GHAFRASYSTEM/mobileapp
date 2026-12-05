@@ -38,30 +38,6 @@ fullBio: 'AgyemangDev holds a BSc in Computer Science from KNUST and an ongoing 
     email: 'gyamfiagyemang999@gmail.com',
     portfolio: 'https://agyemangdev-portfolio.vercel.app/',
   },
-  {
-    id: 'kelvin-asante',
-    name: 'Asante Kelvin Junior',
-    role: 'Web Full-Stack Developer',
-    avatar: require('../images/engineers/kelvin.jpg'),
-    shortBio: "Full-stack web developer building GHAFRA's web platform, from the interface to the server.",
-    fullBio: "Kelvin is a full-stack web developer on the GHAFRA tech team. He works across the front end and the back end of GHAFRA's web platform, turning the association's needs into reliable features for members and administrators.",
-    contributions: [
-      "Full-stack development of GHAFRA's web platform",
-      'Building and connecting web features to the GHAFRA backend',
-    ],
-  },
-  {
-    id: 'nutifafa-dziedzoave',
-    name: 'Dziedzoave Nutifafa Adzo',
-    role: 'Web Frontend Developer',
-    avatar: require('../images/engineers/nutifafa.jpg'),
-    shortBio: "Frontend developer crafting clean, easy-to-use web interfaces for GHAFRA.",
-    fullBio: "Nutifafa is a frontend developer on the GHAFRA tech team. She focuses on the look and feel of GHAFRA's web interfaces, making pages clear, responsive and pleasant to use for members and administrators alike.",
-    contributions: [
-      "Frontend development of GHAFRA's admin dashboard",
-      'Building responsive, accessible web interfaces',
-    ],
-  },
  {
   "id": "2",
   "name": "Derrick Marfo",
@@ -114,5 +90,29 @@ fullBio: 'AgyemangDev holds a BSc in Computer Science from KNUST and an ongoing 
     github: 'https://github.com/tonyadjei',
     email: 'tonyteyeadjei@gmail.com',
     portfolio: '',
-  }
+  },
+    {
+    id: 'kelvin-asante',
+    name: 'Asante Kelvin Junior',
+    role: 'Web Full-Stack Developer',
+    avatar: require('../images/engineers/kelvin.jpg'),
+    shortBio: "Full-stack web developer building GHAFRA's web platform, from the interface to the server.",
+    fullBio: "Kelvin is a full-stack web developer on the GHAFRA tech team. He works across the front end and the back end of GHAFRA's web platform, turning the association's needs into reliable features for members and administrators.",
+    contributions: [
+      "Full-stack development of GHAFRA's web platform",
+      'Building and connecting web features to the GHAFRA backend',
+    ],
+  },
+  {
+    id: 'nutifafa-dziedzoave',
+    name: 'Dziedzoave Nutifafa Adzo',
+    role: 'Web Frontend Developer',
+    avatar: require('../images/engineers/nutifafa.jpg'),
+    shortBio: "Frontend developer crafting clean, easy-to-use web interfaces for GHAFRA.",
+    fullBio: "Nutifafa is a frontend developer on the GHAFRA tech team. She focuses on the look and feel of GHAFRA's web interfaces, making pages clear, responsive and pleasant to use for members and administrators alike.",
+    contributions: [
+      "Frontend development of GHAFRA's admin dashboard",
+      'Building responsive, accessible web interfaces',
+    ],
+  },
 ];
