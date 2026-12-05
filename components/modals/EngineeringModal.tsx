@@ -90,7 +90,7 @@ export default function EngineerModal({ engineer, visible, onClose, C }: Props) 
           {/* Avatar */}
           <View style={[styles.avatarOuter, { borderColor: C.gold }]}>
             <View style={[styles.avatarInner, { borderColor: C.surface }]}>
-              <Image source={{ uri: engineer.avatar }} style={styles.avatar} />
+              <Image source={typeof engineer.avatar === 'number' ? engineer.avatar : { uri: engineer.avatar }} style={styles.avatar} />
             </View>
           </View>
 

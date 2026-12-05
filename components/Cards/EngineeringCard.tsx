@@ -75,7 +75,7 @@ export default function EngineerCard({ engineer, onPress, C, index }: Props) {
 
         {/* Avatar with gold halo */}
         <View style={[styles.avatarRing, { borderColor: C.gold }]}>
-          <Image source={{ uri: engineer.avatar }} style={styles.avatar} />
+          <Image source={typeof engineer.avatar === 'number' ? engineer.avatar : { uri: engineer.avatar }} style={styles.avatar} />
         </View>
 
         {/* Text */}

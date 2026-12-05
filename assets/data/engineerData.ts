@@ -3,8 +3,8 @@ export type Engineer = {
   id: string;
   name: string;
   role: string;
-  /** remote URL or local require() path */
-  avatar: string;
+  /** local require() image, or a remote URL */
+  avatar: number | string;
   /** 1-2 sentence teaser shown on the card */
   shortBio: string;
   /** Full paragraph shown in the modal */
@@ -21,8 +21,8 @@ export const ENGINEERS: Engineer[] = [
   {
     id: 'agyemang-dev',
     name: 'GYAMFI Nana Agyemang (AgyemangDev)',
-    role: 'Lead Full-Stack Engineer',
-    avatar: 'https://media.licdn.com/dms/image/v2/D4E35AQHjbaBBxsc3Gw/profile-framedphoto-shrink_800_800/B4EZvcFcYiIEAg-/0/1768923973451?e=1780272000&v=beta&t=MhmqTWL_VKpZmsmdLgT8DQUToJIvWCm1uFRY6RzF6_U',
+    role: 'CTO & Full-Stack Developer',
+    avatar: require('../images/engineers/agyemang.jpg'),
     shortBio:
       "Led mobile & backend engineering — architecting the systems that power GHAFRA's core digital infrastructure.",
 fullBio: 'AgyemangDev holds a BSc in Computer Science from KNUST and an ongoing MSc in Software Engineering from Junia, France. He is the Lead Technical Officer of HostelHubb, a platform simplifying campus life for university students across Ghana. His expertise lies in mobile and web system architecture — he has worked across multiple startups, helping bring their ideas to life and strengthening their digital presence.',
@@ -38,11 +38,35 @@ fullBio: 'AgyemangDev holds a BSc in Computer Science from KNUST and an ongoing 
     email: 'gyamfiagyemang999@gmail.com',
     portfolio: 'https://agyemangdev-portfolio.vercel.app/',
   },
+  {
+    id: 'kelvin-asante',
+    name: 'Asante Kelvin Junior',
+    role: 'Web Full-Stack Developer',
+    avatar: require('../images/engineers/kelvin.jpg'),
+    shortBio: "Full-stack web developer building GHAFRA's web platform, from the interface to the server.",
+    fullBio: "Kelvin is a full-stack web developer on the GHAFRA tech team. He works across the front end and the back end of GHAFRA's web platform, turning the association's needs into reliable features for members and administrators.",
+    contributions: [
+      "Full-stack development of GHAFRA's web platform",
+      'Building and connecting web features to the GHAFRA backend',
+    ],
+  },
+  {
+    id: 'nutifafa-dziedzoave',
+    name: 'Dziedzoave Nutifafa Adzo',
+    role: 'Web Frontend Developer',
+    avatar: require('../images/engineers/nutifafa.jpg'),
+    shortBio: "Frontend developer crafting clean, easy-to-use web interfaces for GHAFRA.",
+    fullBio: "Nutifafa is a frontend developer on the GHAFRA tech team. She focuses on the look and feel of GHAFRA's web interfaces, making pages clear, responsive and pleasant to use for members and administrators alike.",
+    contributions: [
+      "Frontend development of GHAFRA's admin dashboard",
+      'Building responsive, accessible web interfaces',
+    ],
+  },
  {
   "id": "2",
   "name": "Derrick Marfo",
   "role": "Software Engineer & AI Specialist",
-  "avatar": "https://media.licdn.com/dms/image/v2/D5603AQG-_voWV55OlA/profile-displayphoto-crop_800_800/B56ZpjQwk8HIAI-/0/1762601930578?e=1781136000&v=beta&t=hAoqW-8vi0p6QpY9GezNI4Ahy25SprswrVrJeJxR5o8",
+  "avatar": require('../images/engineers/derrick.jpg'),
   "shortBio": "Computer science graduate and AI master's student building scalable systems and intelligent applications across web and mobile platforms.",
   "fullBio": "Derrick is a software engineer with a strong foundation in computer science and a growing specialization in artificial intelligence. Currently pursuing a master's in AI, he focuses on building intelligent systems, scalable web applications, and data-driven solutions. He has experience working across frontend and backend technologies, integrating APIs, and developing platforms that support real-time data flow. His work also explores machine learning models and AI-driven features to enhance user experience and system capabilities.",
   "contributions": [
@@ -60,7 +84,7 @@ fullBio: 'AgyemangDev holds a BSc in Computer Science from KNUST and an ongoing 
   "id": "alpatson-dev",
   "name": "Alpatson Cobbina Siaw",
   "role": "Full-Stack Developer",
-  "avatar": "https://media.licdn.com/dms/image/v2/D4E03AQEFz6mmohKvSQ/profile-displayphoto-crop_800_800/B4EZntitlLGcAI-/0/1760626924403?e=1781136000&v=beta&t=D5YoOkXSTN1P5k7bnT3EjQJSSlY10It_k3PYfjmszZU",
+  "avatar": require('../images/engineers/alpatson.jpg'),
   "shortBio": "Software engineering student and chess enthusiast focused on building high-performance full-stack applications with strategic precision.",
   "fullBio": "Alpatson is a software engineering student with three years of experience transitioning from a backend-focused background into comprehensive full-stack development. Much like his approach to chess, he views coding as a series of strategic maneuvers, prioritizing efficiency and long-term scalability in every build. He thrives on solving complex technical puzzles and is currently honing his expertise in modern web frameworks and cloud-integrated systems.",
   "contributions": [
@@ -78,7 +102,7 @@ fullBio: 'AgyemangDev holds a BSc in Computer Science from KNUST and an ongoing 
     id: '123',
     name: 'Anthony Teye-Adjei',
     role: 'Software Developer',
-    avatar: 'https://2.gravatar.com/avatar/9004ef53f0abf295a0ac4ad6fee9be0c3a5898936370700064dfb2c9c712bd34?size=512',
+    avatar: require('../images/engineers/anthony.jpg'),
     shortBio:
       "Building solutions for a better tomorrow with technology.",
     fullBio:
